@@ -14,7 +14,13 @@ def kernel(system_calls):
             "scope":"Syscall interface draft; does not build a kernel"}
 def driver(device,registers):
     if not isinstance(device,str) or not device:raise ValueError("Missing device")
-    if len(set(registers))!=len(registers):raise ValueError("Duplicate register name")
+    if not isinstance(registers, dict) or not all(isinstance(name, str) and name.strip() for name in registers):
+        raise ValueError("Expected a register map with nonempty names")
+    offsets = list(registers.values())
+    if any(type(offset) is not int or offset < 0 for offset in offsets):
+        raise ValueError("Register offsets must be nonnegative integers")
+    if len(set(offsets)) != len(offsets):
+        raise ValueError("Duplicate register offset")
     return {"device":device,"register_map":[{"name":k,"offset":v} for k,v in sorted(registers.items())],
             "scope":"Driver interface specification, not a kernel driver"}
 def hardware(requirements,available):
@@ -133,7 +139,14 @@ TOOLS={"061":kernel,"064":driver,"065":hardware,"066":gpu,"068":storage,
 def selftest():
     import tempfile
     assert kernel(["read","write"])["syscalls"][0]["name"]=="read"
-    assert driver("demo",{"cmd":0})["register_map"][0]["offset"]==0
+    assert driver("demo",{"cmd":0,"status":4})["register_map"][0]["offset"]==0
+    for registers in ({"cmd":0,"status":0}, {"cmd":-1}, {"cmd":True}, {"cmd":"0"}, ["cmd"]):
+        try:
+            driver("demo", registers)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid register map was accepted")
     assert hardware({"ram":16},{"ram":32})["compatible"]
     assert gpu([1,2],[3,4])["dot_product"]==11
     assert storage([1,2],4)["allocated_bytes"]==8

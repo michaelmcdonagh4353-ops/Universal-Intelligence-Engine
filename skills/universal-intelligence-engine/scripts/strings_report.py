@@ -6,11 +6,16 @@ import pathlib
 import re
 import tempfile
 import hashlib
+from itertools import islice, zip_longest
 
 MAX_FILE_BYTES=16*1024*1024
 MAX_MATCHES=2000
 MAX_TEXT=160
-SECRET_MARKERS=re.compile(r"(?:password|passwd|api[-_]?key|secret|authorization|access[-_]?token|bearer\s)",re.I)
+SECRET_MARKERS=re.compile(
+    r"(?:password|passwd|api[-_]?key|secret|authorization|access[-_]?token|bearer\s|\btoken\b\s*['\"]?\s*[:=])",
+    re.I,
+)
+TOKEN_SHAPES=re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|(?:AKIA|ASIA)[A-Z0-9]{16})\b")
 
 def index_strings(path,min_chars=5):
     if type(min_chars)!=int or not 4<=min_chars<=40:
@@ -25,19 +30,24 @@ def index_strings(path,min_chars=5):
         ("ascii",re.compile(rb"[\x20-\x7e]{"+str(min_chars).encode()+rb",}")),
         ("utf16le",re.compile(rb"(?<![\x20-\x7e])(?:[\x20-\x7e]\x00){"+str(min_chars).encode()+rb",}"))
     ]
+    # Share the result budget while both encodings have matches; either encoding
+    # can use the remaining slots when the other is exhausted.
+    iterators = (pattern.finditer(content) for _, pattern in patterns)
+    selected = list(islice(
+        ((patterns[index][0], match)
+         for pair in zip_longest(*iterators)
+         for index, match in enumerate(pair) if match is not None),
+        MAX_MATCHES + 1,
+    ))
+    truncated = len(selected) > MAX_MATCHES
     matches=[]
-    truncated=False
-    for encoding,pattern in patterns:
-        for match in pattern.finditer(content):
-            raw=match.group()
-            text=raw.decode("utf-16le" if encoding=="utf16le" else "ascii",errors="replace")
-            redacted=bool(SECRET_MARKERS.search(text))
-            if len(matches)>=MAX_MATCHES:
-                truncated=True
-                break
-            matches.append({"offset":match.start(),"encoding":encoding,"length":len(text),
-                            "text":"[REDACTED: possible credential]" if redacted else text[:MAX_TEXT],
-                            "redacted":redacted})
+    for encoding, match in selected[:MAX_MATCHES]:
+        raw=match.group()
+        text=raw.decode("utf-16le" if encoding=="utf16le" else "ascii")
+        redacted=bool(SECRET_MARKERS.search(text) or TOKEN_SHAPES.search(text))
+        matches.append({"offset":match.start(),"encoding":encoding,"length":len(text),
+                        "text":"[REDACTED: possible credential]" if redacted else text[:MAX_TEXT],
+                        "redacted":redacted})
     matches.sort(key=lambda row:(row["offset"],row["encoding"]))
     return {"schema_version":1,"source":{"filename":source.name,
            "bytes":len(content),"sha256":hashlib.sha256(content).hexdigest()},
@@ -58,6 +68,20 @@ def selftest():
         assert any(x["text"]=="Example path" and x["encoding"]=="utf16le" for x in r["matches"])
         assert len(r["source"]["sha256"])==64
         assert index_strings(f)==r
+        f.write_bytes((b"ordinary ASCII\x00" * (MAX_MATCHES + 5)) +
+                      "UTF-16 trailing sample".encode("utf-16le") + b"\x00")
+        crowded=index_strings(f)
+        assert crowded["truncated"] and crowded["count"]==MAX_MATCHES
+        assert any(row["text"]=="UTF-16 trailing sample" and row["encoding"]=="utf16le"
+                   for row in crowded["matches"])
+        credentials=["token=fictional-value", "ghp_"+("X"*36), "AKIA"+("X"*16),
+                     "unlabeled github_pat_"+("X"*30)]
+        for encoding in ("ascii", "utf-16le"):
+            f.write_bytes(b"\x00\x00".join(value.encode(encoding) for value in credentials))
+            hits=index_strings(f)["matches"]
+            expected="utf16le" if encoding=="utf-16le" else encoding
+            assert sum(hit["encoding"]==expected and hit["redacted"] for hit in hits)==len(credentials)
+            assert all(value not in hit["text"] for value in credentials for hit in hits)
         try:index_strings(f,3)
         except ValueError:pass
         else:raise AssertionError("Invalid lower string bound was accepted")

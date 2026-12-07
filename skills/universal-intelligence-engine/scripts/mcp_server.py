@@ -127,9 +127,13 @@ def dispatch(request):
             value = json.dumps(result, ensure_ascii=False, allow_nan=False)
             if len(value.encode("utf-8")) > MAX_RESULT_BYTES:
                 raise ValueError("Result exceeds 4 MB limit")
-            response(request_id, {"content": [{"type":"text","text":value}], "isError":False})
-        except (ValueError, TypeError, OSError, SyntaxError, KeyError, OverflowError, ZeroDivisionError, sqlite3.Error) as exc:
-            response(request_id, {"content": [{"type":"text","text":str(exc)}], "isError":True})
+            outcome = {"content": [{"type":"text","text":value}], "isError":False}
+        except Exception as exc:
+            # A tool failure must not terminate the transport or expose a traceback.
+            expected = (ValueError, TypeError, OSError, SyntaxError, KeyError, ArithmeticError, sqlite3.Error)
+            message = str(exc) if isinstance(exc, expected) else f"Tool failed ({type(exc).__name__})"
+            outcome = {"content": [{"type":"text","text":message}], "isError":True}
+        response(request_id, outcome)
         return
     if request_id is not None:
         response(request_id, error={"code":-32601, "message":"Method not found"})

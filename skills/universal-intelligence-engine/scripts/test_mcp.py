@@ -397,3 +397,23 @@ replies = list(map(json.loads, proc.stdout.splitlines()))
 assert [reply["error"]["code"] for reply in replies[:-1]] == [-32700, -32700, -32600]
 assert replies[-1] == {"jsonrpc": "2.0", "id": 75, "result": {}}
 print("PASS: malformed and oversized frames do not derail subsequent requests")
+
+# An invalid call and an unexpected tool exception must not end a session.
+requests = [tool_call(81, "uie_006", 42), tool_call(82, "uie_032", 0, 0, 2, 3),
+            {"jsonrpc": "2.0", "id": 83, "method": "ping"}]
+proc = subprocess.run([sys.executable, str(script)],
+                      input="".join(json.dumps(req) + "\n" for req in requests),
+                      capture_output=True, text=True, timeout=15)
+assert proc.returncode == 0, proc.stderr
+replies = {reply["id"]: reply["result"] for reply in map(json.loads, proc.stdout.splitlines())}
+assert replies[81]["isError"] and "as text" in replies[81]["content"][0]["text"]
+assert not replies[82]["isError"] and replies[83] == {}
+
+# Inject an internal error without relying on a specific unsafe input path.
+from unittest.mock import patch
+import mcp_server
+with patch.dict(mcp_server.OPERATIONS, {"006": lambda: object().missing}), patch.object(mcp_server, "response") as send:
+    mcp_server.dispatch(tool_call(84, "uie_006"))
+    send.assert_called_once_with(84, {"content": [{"type":"text","text":"Tool failed (AttributeError)"}],
+                                    "isError":True})
+print("PASS: isolated MCP tool errors leave subsequent calls working")

@@ -40,6 +40,12 @@ def analyze(directory,limit=MAX_FILES):
         package_data=json.loads(package.read_text(encoding="utf-8-sig"))
         if not isinstance(package_data,dict):
             raise ValueError("Invalid package manifest")
+    dependencies = {}
+    for group in ("dependencies", "devDependencies"):
+        values = package_data.get(group, {})
+        if not isinstance(values, dict):
+            raise ValueError(f"Expected package.json {group} to be an object")
+        dependencies.update(values)
     modules=[];truncated=False;issues=[]
     for file in discover(root):
         if len(modules)>=limit:
@@ -69,9 +75,7 @@ def analyze(directory,limit=MAX_FILES):
         "package":{"name":package_data.get("name"),"type":package_data.get("type"),
                    "main":package_data.get("main"),"exports":package_data.get("exports"),
                    "scripts":sorted(package_data.get("scripts",{})) if isinstance(package_data.get("scripts",{}),dict) else []},
-        "electron_candidate":bool(package_data.get("main")) and
-            ("electron" in package_data.get("dependencies",{}) or
-             "electron" in package_data.get("devDependencies",{})),
+        "electron_candidate":bool(package_data.get("main")) and "electron" in dependencies,
         "files_scanned":len(modules),
         "imports_detected":sum(len(module["imports"]) for module in modules),
         "modules":modules,"issues":issues,"truncated":truncated,
@@ -98,6 +102,15 @@ def selftest():
         limited=analyze(root,1)
         assert limited["files_scanned"]==1 and limited["truncated"]
         assert {item["specifier"] for module in data["modules"] for item in module["imports"]}=={"path","./local","./other","optional"}
+        for group in ("dependencies", "devDependencies"):
+            for bad in (None, [], "electron"):
+                (root/"package.json").write_text(json.dumps({group: bad}), encoding="utf-8")
+                try:
+                    analyze(root)
+                except ValueError as exc:
+                    assert str(exc) == f"Expected package.json {group} to be an object"
+                else:
+                    raise AssertionError("Invalid dependency group was accepted")
     print("PASS: JavaScript/Electron import inventory and safe project limits")
 
 def main():

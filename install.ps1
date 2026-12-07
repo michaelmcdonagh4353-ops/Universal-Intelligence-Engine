@@ -9,6 +9,13 @@ if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
     throw "Install Rust and Cargo from https://rustup.rs"
 }
 
+$Python = Get-Command python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $Python) {
+    throw "Python 3.11 or newer is required on PATH as python. Installation verification cannot be skipped."
+}
+& $Python.Source -c "import sys; sys.exit(sys.version_info < (3, 11))"
+if ($LASTEXITCODE -ne 0) { throw "Python 3.11 or newer is required on PATH as python" }
+
 cargo test --locked
 if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 
@@ -28,50 +35,33 @@ Copy-Item "target/release/uie.exe" "$Destination/scripts/uie.exe" -Force
 if ($LASTEXITCODE -ne 0) { throw "Executable verification failed" }
 
 Copy-Item "skills/universal-intelligence-engine/scripts/*.py" "$Destination/scripts/" -Force
-if (Get-Command python -ErrorAction SilentlyContinue) {
-    python "$Destination/scripts/engineering_extra.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
-    python "$Destination/scripts/engineering_seven.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Seventh batch verification failed" }
-    python "$Destination/scripts/engineering_six.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Sixth batch engineering verification failed" }
-    python "$Destination/scripts/engineering_five.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Fifth batch engineering verification failed" }
-    python "$Destination/scripts/engineering_four.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
-    python "$Destination/scripts/engineering_next.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
-    python "$Destination/scripts/binary_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Binary reporting verification failed" }
-    python "$Destination/scripts/wasm_sections.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "WebAssembly section verification failed" }
-    python "$Destination/scripts/strings_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "String index verification failed" }
-    python "$Destination/scripts/sections_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Section metadata verification failed" }
-    python "$Destination/scripts/dependency_inventory.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Dependency inventory test failed" }
-    python "$Destination/scripts/js_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "JS inventory failed" }
-    python "$Destination/scripts/javascript_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "JS import report verification failed" }
-    python "$Destination/scripts/project_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Project scan verification failed" }
-    if ($LASTEXITCODE -ne 0) { throw "Project report verification failed" }
-    if ($LASTEXITCODE -ne 0) { throw "Project scanner verification failed" }
-    python "$Destination/scripts/investigate.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Investigation verification failed" }
-    python "$Destination/scripts/investigate.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Investigation verification failed" }
-    python "$Destination/scripts/source_report.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Source report verification failed" }
-    python "$Destination/scripts/binary_compare.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Binary comparison verification failed" }
-    python "$Destination/scripts/archive_audit.py" --test
-    if ($LASTEXITCODE -ne 0) { throw "Binary reporting verification failed" }
-    python "$Destination/scripts/uie_tools.py" test
-    if ($LASTEXITCODE -ne 0) { throw "Unified tool CLI verification failed" }
-    python "$Destination/scripts/test_mcp.py"
-    if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
+$Verification = [ordered]@{
+    "engineering_extra.py" = @("test")
+    "engineering_seven.py" = @("test")
+    "engineering_six.py" = @("test")
+    "engineering_five.py" = @("test")
+    "engineering_four.py" = @("test")
+    "engineering_next.py" = @("test")
+    "binary_report.py" = @("--test")
+    "wasm_sections.py" = @("--test")
+    "strings_report.py" = @("--test")
+    "sections_report.py" = @("--test")
+    "dependency_inventory.py" = @("--test")
+    "js_report.py" = @("--test")
+    "javascript_report.py" = @("--test")
+    "project_report.py" = @("--test")
+    "investigate.py" = @("--test")
+    "source_report.py" = @("--test")
+    "binary_compare.py" = @("--test")
+    "archive_audit.py" = @("--test")
+    "uie_tools.py" = @("test")
+    "test_mcp.py" = @()
+    "test_defensive.py" = @()
+    "test_toolbox.py" = @()
+}
+foreach ($Script in $Verification.Keys) {
+    $CheckArguments = $Verification[$Script]
+    & $Python.Source (Join-Path "$Destination/scripts" $Script) @CheckArguments
+    if ($LASTEXITCODE -ne 0) { throw "Installed skill verification failed: $Script" }
 }
 Write-Host "Skill installed: $Destination"

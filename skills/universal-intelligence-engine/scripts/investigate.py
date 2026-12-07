@@ -12,7 +12,6 @@ import archive_audit
 import binary_report
 import source_report
 import sections_report
-import sections_report
 
 MAX_FILE_SIZE = 1024 * 1024 * 1024
 
@@ -25,18 +24,19 @@ def investigate(path, include_entries=False):
     core=binary_report.inspect_file(str(target))
     analyses={"file":core["analysis"]}
     if target.suffix.lower() == ".py":
-        analyses["python_source"]=source_report.report(str(target))
+        try:
+            analyses["python_source"]=source_report.report(str(target))
+        except SyntaxError as exc:
+            analyses["python_source"]={"available":False,"reason":"Python syntax error",
+                                       "line":exc.lineno,"column":exc.offset}
+        except ValueError as exc:
+            analyses["python_source"]={"available":False,"reason":str(exc)}
     format_name=core["analysis"].get("format","")
     if format_name in ("ELF", "PE") and core["analysis"].get("valid_header"):
         try:
             analyses["sections"]=sections_report.section_report(str(target))["analysis"]
-        except ValueError as exc:
-            analyses["sections"]={"available":False,"reason":str(exc)}
-    if format_name in ("PE", "ELF") and core["analysis"].get("valid_header"):
-        try:
-            analyses["sections"]=sections_report.section_report(str(target))["analysis"]
         except (ValueError, OSError) as exc:
-            analyses["section_analysis_warning"]=str(exc)[:200]
+            analyses["sections"]={"available":False,"reason":str(exc)[:200]}
     if format_name in ("ZIP","APK","Python wheel"):
         audit=archive_audit.audit_archive(str(target))
         if not include_entries:
@@ -86,7 +86,16 @@ def selftest():
         pe.write_bytes(raw)
         assert investigate(pe)["analyses"]["sections"]["sections"][0]["name"]==".text"
 
-        sections_report.selftest()
+        from unittest.mock import patch
+        with patch.object(sections_report, "section_report", wraps=sections_report.section_report) as sections:
+            investigate(pe)
+            sections.assert_called_once_with(str(pe.resolve()))
+        broken=root/"broken.py"
+        broken.write_text("def broken(:\n    pass\n",encoding="utf-8")
+        partial=investigate(broken)
+        assert partial["source"]["filename"] == broken.name and "file" in partial["analyses"]
+        assert partial["analyses"]["python_source"]["available"] is False
+        assert partial["analyses"]["python_source"]["line"] == 1
     print("PASS: unified investigation for Python, ZIP archives and WebAssembly")
 
 def main():

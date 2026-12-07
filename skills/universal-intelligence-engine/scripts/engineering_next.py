@@ -14,6 +14,8 @@ import tempfile
 import time
 
 def feature_intelligence(text):
+    if not isinstance(text, str):
+        raise ValueError("Expected feature requirements as text")
     lines = [line.strip().lstrip("-* ").strip() for line in text.splitlines()]
     features = [line for line in lines if line and not line.startswith("#")]
     if len(features) > 500:
