@@ -74,6 +74,8 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
     python "$Destination/scripts/dependency_inventory.py" --test
     if ($LASTEXITCODE -ne 0) { throw "Dependency inventory test failed" }
     python "$Destination/scripts/js_report.py" --test
+    if ($LASTEXITCODE -ne 0) { throw "JS inventory failed" }
+    python "$Destination/scripts/javascript_report.py" --test
     if ($LASTEXITCODE -ne 0) { throw "JS import report verification failed" }
     python "$Destination/scripts/project_report.py" --test
     if ($LASTEXITCODE -ne 0) { throw "Project scan verification failed" }
