@@ -13,6 +13,7 @@ jobs:
       - run: cargo build --release
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_next.py test
+      - run: python3 skills/universal-intelligence-engine/scripts/engineering_four.py test
       - run: python3 skills/universal-intelligence-engine/scripts/test_mcp.py
       - run: python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering.py 032 "[0,0,2,3]"
