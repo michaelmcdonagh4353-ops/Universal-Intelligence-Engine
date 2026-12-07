@@ -5,8 +5,8 @@ A modular Rust and Python engineering toolkit with a registry of 100 proposed ca
 ## Implementation status
 
 - **1** initial Rust file-signature identifier (File Genome).
-- **43** partial Python tools with bounded executable operations.
-- **56** planned tools without executable implementations.
+- **99** partial Python tools with bounded executable operations.
+- **0** unimplemented registry entries. **This does not mean the 100 advanced engines are fully implemented.**
 
 Partial tools are not complete implementations of their advanced original specifications.
 See [the capability catalogue](docs/CATALOGUE.md) and registry/tools.json for exact scope.
@@ -70,6 +70,10 @@ The MCP server is experimental, not a hardened service, and must not be offered 
 python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
 python3 skills/universal-intelligence-engine/scripts/engineering_next.py test
 python3 skills/universal-intelligence-engine/scripts/engineering_four.py test
+python3 skills/universal-intelligence-engine/scripts/engineering_five.py test
+python3 skills/universal-intelligence-engine/scripts/engineering_six.py test
+python3 skills/universal-intelligence-engine/scripts/engineering_seven.py test
+python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
 python3 skills/universal-intelligence-engine/scripts/test_mcp.py
 cargo test --locked
 ```
