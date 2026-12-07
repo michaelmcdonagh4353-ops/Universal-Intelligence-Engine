@@ -16,7 +16,7 @@ MAX_COMPRESSION_RATIO = 1000
 
 def normalized_entry(name):
     """Return a neutral slash-separated path without changing filesystem state."""
-    if not isinstance(name, str) or not name or "\\x00" in name:
+    if not isinstance(name, str) or not name or "\x00" in name:
         raise ValueError("Empty or malformed archive path")
     standard = name.replace("\\\\", "/").replace("\\", "/")
     if standard.startswith("/") or standard.startswith("//"):
