@@ -44,7 +44,7 @@ def corpus():
 
     zipped = io.BytesIO()
     with zipfile.ZipFile(zipped, "w") as archive:
-        archive.writestr("sample.txt", "owned test fixture")
+        archive.writestr(zipfile.ZipInfo("sample.txt"), "owned test fixture")
     return {
         "sample.exe": (bytes(pe), sections_report.section_report),
         "sample.elf": (bytes(elf), sections_report.section_report),
