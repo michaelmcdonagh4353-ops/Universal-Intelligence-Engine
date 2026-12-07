@@ -20,6 +20,7 @@ import investigate
 import project_report
 import sections_report
 import strings_report
+import wasm_sections
 
 TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,6 +55,7 @@ def selftest():
     project_report.selftest()
     sections_report.selftest()
     strings_report.selftest()
+    wasm_sections.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
     assert engineering.stats([1,2,3])["mean"] == 2
     assert len(engineering.terrain(4,5,0.1)) == 5
@@ -86,6 +88,8 @@ def main():
     source.add_argument("path", help="Python file")
     inquiry = commands.add_parser("investigate", help="Unified read-only file investigation")
     inquiry.add_argument("path", help="Local file")
+    wasm = commands.add_parser("wasm-sections", help="Read-only WebAssembly section metadata")
+    wasm.add_argument("path", help="WebAssembly module")
     section = commands.add_parser("sections", help="Read-only PE ELF section metadata")
     section.add_argument("path", help="PE or ELF file")
     strings = commands.add_parser("strings", help="Bounded read-only printable-string index")
@@ -111,6 +115,8 @@ def main():
             print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
         elif args.command == "strings":
             print(json.dumps(strings_report.index_strings(args.path), indent=2, sort_keys=True))
+        elif args.command == "wasm-sections":
+            print(json.dumps(wasm_sections.section_report(args.path), indent=2, sort_keys=True))
         elif args.command == "sections":
             print(json.dumps(sections_report.section_report(args.path), indent=2, sort_keys=True))
         elif args.command == "investigate":
