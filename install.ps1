@@ -27,7 +27,7 @@ $Destination = Join-Path $SkillDirectory "universal-intelligence-engine"
 New-Item -ItemType Directory -Force "$Destination/scripts" | Out-Null
 New-Item -ItemType Directory -Force "$Destination/references" | Out-Null
 
-Copy-Item "skills/universal-intelligence-engine/SKILL.md" $Destination -Force
+Copy-Item "LICENSE", "skills/universal-intelligence-engine/SKILL.md" $Destination -Force
 Copy-Item "skills/universal-intelligence-engine/references/*" "$Destination/references" -Recurse -Force
 Copy-Item "target/release/uie.exe" "$Destination/scripts/uie.exe" -Force
 

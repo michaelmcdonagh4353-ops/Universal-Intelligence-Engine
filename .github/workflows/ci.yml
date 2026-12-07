@@ -59,6 +59,7 @@ jobs:
         shell: bash
         run: |
           bash install.sh "$RUNNER_TEMP/uie-skill-test"
+          cmp LICENSE "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/LICENSE"
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" toolbox list
           python3 "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" run 032 "[0,0,2,3]"
@@ -73,6 +74,7 @@ jobs:
         shell: pwsh
         run: |
           ./install.ps1 -SkillDirectory "$env:RUNNER_TEMP/uie-skill-test"
+          if ((Get-FileHash LICENSE).Hash -ne (Get-FileHash "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/LICENSE").Hash) { throw "Packaged licence differs from the repository" }
           & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" toolbox list
           if ($LASTEXITCODE -ne 0) { throw "Installed toolbox invocation failed" }
           python "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test

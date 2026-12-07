@@ -15,7 +15,7 @@ cargo test --locked
 cargo build --release --locked
 
 mkdir -p "$DEST/scripts" "$DEST/references"
-cp skills/universal-intelligence-engine/SKILL.md "$DEST/"
+cp LICENSE skills/universal-intelligence-engine/SKILL.md "$DEST/"
 cp -R skills/universal-intelligence-engine/references/. "$DEST/references/"
 cp target/release/uie "$DEST/scripts/uie"
 chmod +x "$DEST/scripts/uie"
