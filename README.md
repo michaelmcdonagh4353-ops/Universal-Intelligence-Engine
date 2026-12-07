@@ -102,6 +102,7 @@ uie report PATH                 # SHA-256-backed ELF/PE/Mach-O/WASM/ZIP/APK meta
 uie audit-archive ZIP_OR_APK    # archive path, duplicate name, symlink and size warning checks
 uie compare BEFORE AFTER       # binary change location, changed chunks and file hashes
 uie source-report PYTHON_FILE  # Python AST definitions, imports and approximate call graph
+uie investigate FILE           # automatic safe format/source/archive report
 ```
 
 Reports are machine-readable JSON. SHA-256 values identify the exact input bytes. Archive audit checks metadata, not CRC or decompressed file contents. Static source analysis cannot resolve dynamic calls. Binary comparison is byte-level and not equivalent to decompilation, interactive debugging or behavioural equivalence. MCP exposure requires `UIE_WORKSPACE` and rejects out-of-workspace file paths. These safeguards are limited to the program's own checks and are not OS-level sandboxing.
@@ -109,3 +110,9 @@ Reports are machine-readable JSON. SHA-256 values identify the exact input bytes
 ## Comparison criteria
 
 A claim of outperforming another tool requires reproducible benchmark datasets, an identical permitted test scope, feature-by-feature comparisons, measured accuracy and speed, and security tests. No across-the-board superiority claim is made here. The 99 partial capability implementations remain partial.
+
+## One-command investigation
+
+`uie investigate FILE` generates a structured read-only report with the file's SHA-256 digest and available format metadata. Python files additionally receive an AST definition/call report; ZIP and APK files receive an archive risk-marker audit. No input is executed or extracted. `uie investigate FILE` is also available through the workspace-scoped MCP tool `uie_investigate`.
+
+The implementation currently focuses on deterministic static analysis. It does not reproduce commercial reverse-engineering products, decrypt DRM, reconstruct full original source, or guarantee application-level equivalence. Full advanced engines in the capability catalogue remain outside this release's verified scope.
