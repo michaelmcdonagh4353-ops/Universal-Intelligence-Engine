@@ -83,4 +83,28 @@ with tempfile.TemporaryDirectory() as tmp:
                                    capture_output=True, text=True, timeout=15, env=workspace_env)
     assert denied_archive.returncode == 0
     assert json.loads(denied_archive.stdout)["result"]["isError"]
-print("PASS: MCP protocol, binary reporting, archive audit and workspace boundaries")
+with tempfile.TemporaryDirectory() as tmp:
+    left = pathlib.Path(tmp) / "left.bin"
+    right = pathlib.Path(tmp) / "right.bin"
+    outside = script
+    left.write_bytes(b"AA00")
+    right.write_bytes(b"AA01")
+    workspace_env["UIE_WORKSPACE"] = tmp
+    compare_request = {"jsonrpc":"2.0", "id":10, "method":"tools/call",
+                       "params":{"name":"uie_binary_compare",
+                                 "arguments":{"arguments":[str(left), str(right)]}}}
+    result = subprocess.run([sys.executable,str(script)],
+                            input=json.dumps(compare_request)+"\n",
+                            capture_output=True, text=True, timeout=15, env=workspace_env)
+    assert result.returncode == 0, result.stderr
+    answer = json.loads(result.stdout)["result"]
+    assert not answer["isError"], answer
+    detail = json.loads(answer["content"][0]["text"])
+    assert detail["first_different_byte"] == 3 and not detail["identical"]
+    compare_request["params"]["arguments"]["arguments"] = [str(left), str(outside)]
+    blocked = subprocess.run([sys.executable,str(script)],
+                             input=json.dumps(compare_request)+"\n",
+                             capture_output=True,text=True,timeout=15,env=workspace_env)
+    assert blocked.returncode == 0
+    assert json.loads(blocked.stdout)["result"]["isError"]
+print("PASS: MCP protocol, workspace limits, binary reports, archive audit and binary comparison")
