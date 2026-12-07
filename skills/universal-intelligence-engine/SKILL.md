@@ -46,3 +46,11 @@ Do not claim planned capabilities are implemented.
 ## Engineering operations
 
 Python 3 runtime: scripts/engineering.py accepts a tool ID and JSON argument array. Supported IDs: 032, 047, 074, 091. These are partial implementations.
+
+## Additional bounded engineering operations
+
+Requires Python 3. Run `python3 scripts/engineering_extra.py test` to test. Run `python3 scripts/engineering_extra.py TOOL_ID JSON_ARRAY` to execute.
+
+Supported IDs: 001, 003, 005, 010, 015, 030, 033, 053, 077, 086, 095, 098, 099, 100.
+
+These implement narrow subsets of the proposed capabilities. Validate local file permissions. The plugin validator checks manifests without executing plugins. Backups refuse to overwrite files.
