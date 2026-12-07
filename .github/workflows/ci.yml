@@ -11,6 +11,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: python3 benchmarks/benchmark_uie.py --repetitions 2
       - run: python3 scripts/verify_install_manifest.py
+      - run: python3 scripts/generate_catalogue.py --check
       - run: cargo test
       - run: cargo build --release
       - name: Test unified native CLI from checkout

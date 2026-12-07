@@ -1,15 +1,25 @@
 # Universal Intelligence Engine
 
-A modular Rust and Python engineering toolkit with a registry of 100 proposed capabilities.
+An offline toolkit for inspecting files and projects without executing the code you inspect.
+Start with archive metadata, byte-level comparisons, hashes, Python source reports,
+or project inventory. The separate toolbox covers integrity manifests, lockfile diffs,
+test report summaries, and other engineering utilities.
 
-## Implementation status
+| If you want to… | Start with |
+| --- | --- |
+| Understand one file | `uie investigate FILE` |
+| Check archive metadata | `uie audit-archive FILE` |
+| Compare two binaries | `uie compare BEFORE AFTER` |
+| Inventory a project | `uie scan-project DIRECTORY` |
+| Inspect JS imports or Electron IPC references | `uie js-report DIRECTORY` or `uie electron-report DIRECTORY` |
+| Compare lockfiles, make integrity manifests, or summarize tests | [The 50-command toolbox](docs/TOOLBOX.md) |
 
-- **1** initial Rust file-signature identifier (File Genome).
-- **99** partial Python tools with bounded executable operations.
-- **0** unimplemented registry entries. **This does not mean the 100 advanced engines are fully implemented.**
-
-Partial tools are not complete implementations of their advanced original specifications.
-See [the capability catalogue](docs/CATALOGUE.md) and registry/tools.json for exact scope.
+The [numbered catalogue](docs/CATALOGUE.md) is separate. It documents one native
+file-signature identifier and 99 bounded Python operations. A **partial** entry is
+callable for its stated scope; it is not a complete implementation of the original
+proposal. Numeric IDs are unchanged. See the [agent guide](skills/universal-intelligence-engine/SKILL.md)
+for command selection or run `python3 scripts/generate_catalogue.py --check` to verify
+the generated references.
 
 ## Requirements
 
@@ -161,3 +171,4 @@ For files recognized as PE or ELF, `uie investigate FILE` now attempts bounded s
 Run `uie toolbox list` to discover 50 offline tools for data conversion, artifact
 integrity, dependency and release work, build analysis, and privacy. See the
 [toolbox guide](docs/TOOLBOX.md) for commands, examples, and limits.
+\n## Licence status\n\nThis repository currently includes no licence file. No licence has been selected in this repository.\n

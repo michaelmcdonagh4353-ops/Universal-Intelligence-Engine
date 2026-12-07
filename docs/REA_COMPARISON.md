@@ -1,8 +1,10 @@
 # REA comparison and verification matrix
 
-This project is **not yet superior to REA in every category**. REA (Reverse Engineer Anything, [morluto/rea](https://github.com/morluto/rea)) provides an agent-facing workflow for native applications, JavaScript/Electron packages and runtime behaviour. UIE currently has bounded, offline static operations, not an equivalent full workflow.
+This is a scope comparison, not a benchmark or a claim of parity with
+[REA (Reverse Engineer Anything)](https://github.com/morluto/rea).
+UIE provides bounded, offline static analysis; the table lists what its own tests cover and what is out of scope.
 
-| Capability | UIE currently verified by source-level tests | Competitive gap |
+| Capability | UIE currently verified by source-level tests | What UIE does not cover |
 | --- | --- | --- |
 | ELF/PE/Mach-O header metadata | Local read-only reports | Limited import/export/relocation analysis |
 | PE/ELF section tables | Bounded section inspector | Full disassembly and control-flow reconstruction |
@@ -12,7 +14,8 @@ This project is **not yet superior to REA in every category**. REA (Reverse Engi
 | Project inventory | Limited file scanning and source/ZIP findings | Limited formats and 500-file scan cap |
 | MCP | Local stdio tools with workspace path restriction | No independently hardened sandbox |
 | Dynamic application inspection | Not implemented | No debugger or behavioural instrumentation |
-| JavaScript/Electron analysis | Not implemented | No comprehensive bundler/archive reconstruction |
+| JavaScript/TypeScript import reporting | Implemented: `uie js-report` inventories static imports and recognizable literal import/require forms | Regex-based heuristics, not full syntax, runtime, or module resolution |
+| Electron project reporting | Implemented: `uie electron-report` reports package metadata, IPC calls, routes, and source-map references | No bundler reconstruction, source-map resolution, or runtime tracing |
 | Automatic faithful software rebuild | Not implemented | No validated end-to-end reconstruction |
 | Agent reasoning | Simple tool exposure | No autonomous, evidence-calibrated reasoning engine |
 

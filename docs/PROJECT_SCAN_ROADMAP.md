@@ -1,3 +1,9 @@
-# Project Scan Roadmap
+# Project scan status
 
-The next planned feature is an authorised read-only project scan with bounded file inventory, source summaries, archive warnings, and tests. This is not a completed feature.
+`uie scan-project DIRECTORY` and MCP `uie_scan_project` are available. They produce
+a bounded, read-only file inventory with SHA-256 digests and Python source metrics.
+The scan excludes symlinks and common generated directories. Use `uie audit-archive`
+or `uie investigate` for archive warnings; project scan does not validate all contents.
+
+Future improvements include broader source-format coverage and independently benchmarked
+performance on larger projects.
