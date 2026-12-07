@@ -76,6 +76,12 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("dependencies") => {
+            if args.len() != 3 { eprintln!("Usage: uie dependencies DIRECTORY"); std::process::exit(2); }
+            if let Err(error) = run_python("dependencies", &args[2..3]) {
+                eprintln!("Dependency inventory failed: {error}"); std::process::exit(1);
+            }
+        }
         Some("scan-project") => {
             if args.len() != 3 { eprintln!("Usage: uie scan-project DIRECTORY"); std::process::exit(2); }
             if let Err(error) = run_python("scan-project", &args[2..3]) {
