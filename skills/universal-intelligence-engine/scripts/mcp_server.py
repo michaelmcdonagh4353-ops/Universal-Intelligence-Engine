@@ -5,9 +5,10 @@ import sys
 import traceback
 import engineering
 import engineering_extra
+import engineering_next
 
 # Backup creation is deliberately not exposed by default to remote agents.
-OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}}
+OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS}
 
 def response(request_id, result=None, error=None):
     envelope = {"jsonrpc": "2.0", "id": request_id}
