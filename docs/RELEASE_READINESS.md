@@ -1,24 +1,38 @@
-# Release and comparison criteria
+# Release readiness and competitive evaluation
 
-Universal Intelligence Engine is not a complete replacement for a specialist reverse-engineering system yet. One Rust file identifier and 99 narrowly scoped Python operations do not implement the full capabilities implied by their names.
+## Verified foundation
 
-## Implemented local workflow
+The repository provides 100 registered capability areas: one initial native Rust file-type identifier and 99 bounded Python operations. The registry must not be interpreted as 100 complete advanced engines.
 
-The toolkit provides read-only metadata identification, SHA-256-based binary reports, ZIP/APK header and path audits, byte-by-byte binary comparison summaries, Python AST source reports, single-file investigation, and bounded project-wide inventory. The native Rust command exposes the analysis workflow and the Python MCP interface can restrict read access to an operator-designated directory.
+The integrated read-only analysis commands include:
 
-## Requirements before an advanced release
+- `uie investigate FILE`: unified format, source and archive report.
+- `uie report FILE`: SHA-256-backed ELF, PE, Mach-O, WebAssembly, ZIP and APK metadata.
+- `uie audit-archive FILE`: ZIP entry names, collisions, symlinks and compression warning indicators without extraction.
+- `uie compare LEFT RIGHT`: byte-level differences, first differing byte and hash-backed chunk evidence.
+- `uie source-report FILE`: Python AST imports, definitions and approximate call relationships without execution.
+- `uie scan-project DIRECTORY`: bounded recursive source and file inventory that skips symlinks and generated directories.
 
-1. Independent benchmarks against real authorised and open-source corpora, with reproducible fixtures and baseline results.
-2. Thorough executable-section and symbol parsing, followed by documented format coverage.
-3. Broader multi-language static analysis; measured correctness and false-positive rates.
-4. In-process resource budgets, fuzz testing, memory and CPU quotas, and improved operational sandboxing.
-5. Proper versioned reports, package signing, deployment documentation and acceptance tests.
-6. Real implementation and testing of the full 100 advanced feature specifications, not just an example calculation for each.
+The unified Rust CLI invokes the Python analysis runtime. The MCP server applies `UIE_WORKSPACE` checks to tools requiring local file access, but this is not a substitute for an operating-system sandbox.
 
-## Safety and limitations
+## What is not complete
 
-Never execute suspicious samples merely to determine their file type. Avoid inspecting others' software without permission. The current Python tools are not hardened against all hostile files, and workspace path checks are not a substitute for OS-level sandboxing. Never claim that passing smoke tests proves industry-leading performance.
+- Full static disassembly, control-flow recovery, decompilation and debugger integration.
+- Electron, native desktop, Android and game-engine resource reconstruction.
+- Runtime instrumentation, provenance-aware semantic equivalence and multi-language code analysis.
+- Hardened sandboxing, full fuzz coverage, signed releases and independently validated security assurances.
+- Fully implemented advanced engines for the remaining 99 capability names.
 
-## Completion definition
+## Acceptance gates before calling it better than another system
 
-A capability is complete only after its detailed acceptance criteria, negative tests, security review, documentation and relevant cross-platform tests pass. Keep partial capabilities labelled partial until these conditions hold.
+1. Use the same authorised datasets and hardware for both systems.
+2. Publish a reproducible set of format parsing, correctness and failure-handling tests.
+3. Measure supported-format coverage, false positives, false negatives, time, memory usage, and output consistency.
+4. Fuzz all archive and binary parsers with truncation, malformed headers and oversized metadata.
+5. Verify the native executable, Python installation and MCP agent use on Linux, Windows and macOS.
+6. Audit dependency licenses, secrets, documentation and release artifacts before making the repository public.
+7. Do not claim superiority without measured comparative results.
+
+## Current supported release label
+
+**Development preview**. Passing cross-platform CI shows the covered tests work, not that the platform is feature-complete or more capable than specialist reverse-engineering tools.
