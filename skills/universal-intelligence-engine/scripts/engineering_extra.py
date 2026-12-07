@@ -214,7 +214,7 @@ def selftest():
         deps.write_text('[project]\ndependencies = ["numpy>=1"]\n')
         assert dependency_genome(str(deps))["dependencies"][0]["requirement"] == "numpy>=1"
         cargo = base / "Cargo.toml"
-        cargo.write_text('[package]\\nname = "demo"\\n[dependencies]\\nserde = "1"\\n')
+        cargo.write_text('[package]\nname = "demo"\n[dependencies]\nserde = "1"\n')
         assert dependency_genome(str(cargo))["dependencies"][0]["name"] == "serde"
         npm = base / "package.json"
         npm.write_text('{"name":"demo","dependencies":{"vite":"^6"}}')
