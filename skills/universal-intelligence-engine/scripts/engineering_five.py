@@ -35,7 +35,10 @@ def translate(expression):
  def js(n):
   if isinstance(n,ast.Expression):return js(n.body)
   if isinstance(n,ast.Name):return n.id
-  if isinstance(n,ast.Constant):return str(n.value)
+  if isinstance(n,ast.Constant):
+   if type(n.value) not in (int,float) or (type(n.value) is float and not math.isfinite(n.value)):
+    raise ValueError("Expected a finite numeric literal")
+   return str(n.value)
   if isinstance(n,ast.UnaryOp):return "-("+js(n.operand)+")" if isinstance(n.op,ast.USub) else "+("+js(n.operand)+")"
   if isinstance(n,ast.BinOp):
    if isinstance(n.op,ast.Pow):return "Math.pow("+js(n.left)+","+js(n.right)+")"

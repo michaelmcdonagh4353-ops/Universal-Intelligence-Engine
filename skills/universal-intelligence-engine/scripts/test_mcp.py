@@ -323,3 +323,77 @@ with tempfile.TemporaryDirectory() as workspace:
     assert rejected.returncode==0
     assert json.loads(rejected.stdout)["result"]["isError"]
 print("PASS: Electron MCP IPC inventory and workspace restrictions")
+
+def tool_call(request_id, name, *arguments):
+    return {"jsonrpc": "2.0", "id": request_id, "method": "tools/call",
+            "params": {"name": name, "arguments": {"arguments": list(arguments)}}}
+
+
+with tempfile.TemporaryDirectory() as folder:
+    import sqlite3
+
+    root = pathlib.Path(folder)
+    workspace = root / "workspace"
+    workspace.mkdir()
+    database = workspace / "demo%20 #.sqlite"
+    with sqlite3.connect(database) as connection:
+        connection.execute("CREATE TABLE example (id INTEGER)")
+    connection.close()
+    invalid_database = workspace / "invalid.sqlite"
+    invalid_database.write_text("Not a database", encoding="utf-8")
+    manifest = workspace / "manifest.json"
+    outside = root / "manifest.json"
+    for path in (manifest, outside):
+        path.write_text('{"name":"example","version":"1","entrypoint":"index.js"}', encoding="utf-8")
+    (workspace / "package.json").write_text("[]", encoding="utf-8")
+
+    requests = [
+        tool_call(61, "uie_053", str(database)),
+        tool_call(62, "uie_053", str(invalid_database)),
+        tool_call(63, "uie_017", "'hello'"),
+        tool_call(64, "uie_017", "True"),
+        tool_call(65, "uie_017", "1e999"),
+        tool_call(66, "uie_017", "2 * (x + 1.5)"),
+        tool_call(67, "uie_100", str(manifest)),
+        tool_call(68, "uie_100", str(outside)),
+        tool_call(69, "uie_dependency_inventory", str(workspace)),
+        {"jsonrpc": "2.0", "id": 70, "method": "tools/call", "params": ["invalid"]},
+        {"jsonrpc": "2.0", "id": 71, "method": "tools/call", "params": {"name": 32}},
+        {"jsonrpc": "2.0", "id": 72, "method": "tools/call",
+         "params": {"name": "uie_032", "arguments": [1]}},
+        {"jsonrpc": "2.0", "id": 73, "method": "ping"},
+    ]
+    env = dict(os.environ, UIE_WORKSPACE=str(workspace))
+    proc = subprocess.run([sys.executable, str(script)],
+                          input="".join(json.dumps(req) + "\n" for req in requests),
+                          capture_output=True, text=True, timeout=15, env=env)
+    assert proc.returncode == 0, proc.stderr
+    replies = {reply["id"]: reply for reply in map(json.loads, proc.stdout.splitlines())}
+
+    def answer(request_id):
+        result = replies[request_id]["result"]
+        assert not result["isError"], result
+        return json.loads(result["content"][0]["text"])
+
+    assert [table["name"] for table in answer(61)] == ["example"]
+    assert answer(66)["javascript"] == "(2*(x+1.5))"
+    assert answer(67)["valid"]
+    for request_id in (62, 63, 64, 65, 68, 69, 72):
+        assert replies[request_id]["result"]["isError"], replies[request_id]
+    for request_id in (70, 71):
+        assert replies[request_id]["error"]["code"] == -32602
+    assert replies[73]["result"] == {}
+print("PASS: safe database paths, numeric translation, workspace validation and malformed tool calls")
+
+# Invalid frames must not interfere with the next well-formed request.
+frames = (b'{"jsonrpc":"2.0","id":74,"method":"ping","params":[NaN]}\n'
+          + b'\xff\n'
+          + b' ' * (8 * 1024 * 1024) + b'{}\n'
+          + b'{"jsonrpc":"2.0","id":75,"method":"ping"}\n')
+proc = subprocess.run([sys.executable, str(script)], input=frames,
+                      capture_output=True, timeout=15)
+assert proc.returncode == 0, proc.stderr
+replies = list(map(json.loads, proc.stdout.splitlines()))
+assert [reply["error"]["code"] for reply in replies[:-1]] == [-32700, -32700, -32600]
+assert replies[-1] == {"jsonrpc": "2.0", "id": 75, "result": {}}
+print("PASS: malformed and oversized frames do not derail subsequent requests")

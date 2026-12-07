@@ -25,13 +25,16 @@ def scan(directory):
     if not root.is_dir():raise ValueError("Expected a directory")
     manifest=root/"package.json"
     package={}
-    if manifest.is_file():
+    if not manifest.is_symlink() and manifest.is_file():
         if manifest.stat().st_size>MAX_FILE_BYTES:
             raise ValueError("package.json exceeds limit")
         package=json.loads(manifest.read_text(encoding="utf-8"))
         if not isinstance(package,dict):raise ValueError("Expected package.json object")
-    deps={**package.get("dependencies",{}),**package.get("devDependencies",{})}
-    if not isinstance(deps,dict):raise ValueError("Expected dependency objects")
+    deps={}
+    for group in ("dependencies","devDependencies"):
+        values=package.get(group,{})
+        if not isinstance(values,dict):raise ValueError("Expected dependency objects")
+        deps.update(values)
     electron="electron" in deps or "electron" in str(package.get("main","")).lower()
     records=[]
     included=0
@@ -119,6 +122,23 @@ def selftest():
         assert main["source_map_references"]==["main.js.map"]
         assert "preload.js" in report["preload_candidates"]
         assert report==scan(root)
+        manifest=root/"package.json"
+        real_manifest=root/"manifest.json"
+        manifest.rename(real_manifest)
+        try:
+            manifest.symlink_to(real_manifest.name)
+        except (NotImplementedError,OSError):
+            pass  # Some Windows environments do not permit creating symlinks.
+        else:
+            assert scan(root)["project"]["name"] is None
+            manifest.unlink()
+        manifest.write_text('{"dependencies":[]}',encoding="utf-8")
+        try:
+            scan(root)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Malformed dependency group should be rejected")
     print("PASS: static Electron JS import, IPC, route and sourcemap inventory")
 
 def main():
