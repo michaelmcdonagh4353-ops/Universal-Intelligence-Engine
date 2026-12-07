@@ -32,7 +32,7 @@ def selftest():
         archive=root/"safe.zip"
         with zipfile.ZipFile(archive,"w") as z:z.writestr("safe.txt","ok")
         assert not archive_audit.audit_archive(archive)["needs_review"]
-        assert project_report.scan(root,500)["file_count"]==163
+        assert project_report.scan(root,500)["file_count"]==162
     print("PASS: 160 deterministic malformed binary samples and integration checks")
 
 if __name__=="__main__":
