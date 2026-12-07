@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bounded read-only project inventory."""
 import argparse,hashlib,json,pathlib,tempfile
-import binary_report,source_report
+import binary_report,source_report,archive_audit,zipfile
 SKIP={".git","node_modules","target",".venv","venv","__pycache__","dist","build"}
 def scan(directory,limit=500):
  root=pathlib.Path(directory).expanduser().resolve(strict=True)
@@ -20,6 +20,11 @@ def scan(directory,limit=500):
   if size>8*1024*1024 or total+size>128*1024*1024:skipped+=1;continue
   total+=size
   entry={"path":p.relative_to(root).as_posix(),"bytes":size,"sha256":binary_report.file_digest(p)}
+  if p.suffix.lower() in (".zip", ".apk", ".whl"):
+   try:
+    audit=archive_audit.audit_archive(p)
+    entry["archive"]={"entries":audit["entry_count"],"needs_review":audit["needs_review"],"issues":audit["issues"][:20]}
+   except (ValueError,OSError,zipfile.BadZipFile) as e:entry["archive_error"]=str(e)[:150]
   if p.suffix==".py":
    try:entry["python"]=source_report.report(p)["metrics"]
    except (SyntaxError,UnicodeError,ValueError) as e:entry["parse_error"]=str(e)[:150]
@@ -34,6 +39,17 @@ def selftest():
   result=scan(d)
   assert result["file_count"]==1 and result["files"][0]["python"]["functions"]==1
   assert scan(d)==result
+  archive=pathlib.Path(d)/"data.zip"
+  with zipfile.ZipFile(archive,"w") as z:z.writestr("data.txt","hello")
+  plus=scan(d)
+  assert plus["file_count"]==2
+  assert plus["files"][0]["archive"]["entries"]==1
+  assert plus["files"][0]["archive"]["needs_review"] is False
+  excluded=pathlib.Path(d)/"node_modules"
+  excluded.mkdir()
+  (excluded/"ignore.py").write_text("invalid syntax!!!")
+  assert scan(d)==plus
+  assert scan(d,1)["truncated"]
  print("PASS: bounded project scan")
 if __name__=="__main__":
  p=argparse.ArgumentParser()
