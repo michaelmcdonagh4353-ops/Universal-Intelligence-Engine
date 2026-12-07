@@ -23,6 +23,7 @@ See [the capability catalogue](docs/CATALOGUE.md) and registry/tools.json for ex
 cargo test --locked
 cargo run -- list
 cargo run -- identify README.md
+cargo run -- report README.md
 cargo run -- status
 cargo run -- run 032 '[0,0,2,3]'
 cargo run -- test
@@ -64,6 +65,8 @@ UIE_WORKSPACE="$PWD" python3 skills/universal-intelligence-engine/scripts/mcp_se
 ```
 
 Configure an MCP client to launch that executable and set UIE_WORKSPACE to an authorised project directory. Local-file operations check workspace bounds. The backup-writing operation 099 is not exposed through MCP.
+
+Use `uie report FILE` to generate a read-only, SHA-256-backed file-format report for ELF, PE, Mach-O, WebAssembly, ZIP and APK files. It reads file metadata without running or extracting executables. The MCP tool `uie_binary_report` requires the file to be inside `UIE_WORKSPACE`. This operation is more informative than the original header-only file identifier, but is not a full disassembler or decompiler.
 
 The MCP server is experimental, not a hardened service, and must not be offered to untrusted clients. A compatible MCP client, the skill installer and the host operating system still require permissions and containment appropriate to the project.
 
