@@ -134,3 +134,9 @@ Artifacts are developer builds, not signed installers or production-ready univer
 ## Reproducible performance smoke benchmark
 
 Run `python3 benchmarks/benchmark_static_analysis.py --rounds 8` to measure median local latency on fixed Python, ZIP and small-project fixtures. It validates deterministic results and produces a machine-readable report. These numbers are **not** a comparison with REA: no competitor implementation, dataset or equivalent test configuration has been measured. Hardware, platform and representative user files materially affect real-world speed.
+
+## Bounded printable-string inspection
+
+Run `uie strings FILE` to index printable ASCII and UTF-16LE strings in an authorised local file. The report includes byte offsets, encodings and a SHA-256 file fingerprint. Long strings and large files are bounded; simple credential-related patterns are redacted by default. Redaction is heuristic and **cannot guarantee private information is removed**. Inspect results before sharing. The `uie_strings_report` MCP operation uses the same approved `UIE_WORKSPACE` restrictions.
+
+This is read-only string indexing, **not** disassembly, decompilation, DRM removal or runtime tracing.
