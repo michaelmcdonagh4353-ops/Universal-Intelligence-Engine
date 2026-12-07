@@ -214,3 +214,27 @@ with tempfile.TemporaryDirectory() as workspace:
     assert denied.returncode == 0, denied.stderr
     assert json.loads(denied.stdout)["result"]["isError"]
 print("PASS: Project scan MCP workspace boundaries")
+
+with tempfile.TemporaryDirectory() as folder:
+    project_root = pathlib.Path(folder)
+    (project_root / "main.py").write_text("def run():\n    return 1\n", encoding="utf-8")
+    project_request = {"jsonrpc":"2.0","id":15,"method":"tools/call",
+                       "params":{"name":"uie_project_report","arguments":{"arguments":[folder]}}}
+    environment = os.environ.copy()
+    environment["UIE_WORKSPACE"] = folder
+    allowed = subprocess.run([sys.executable,str(script)],
+                             input=json.dumps(project_request)+"\n",capture_output=True,
+                             text=True,timeout=15,env=environment)
+    assert allowed.returncode == 0, allowed.stderr
+    result = json.loads(allowed.stdout)["result"]
+    assert not result["isError"], result
+    inventory = json.loads(result["content"][0]["text"])
+    assert inventory["file_count"] == 1
+    assert inventory["files"][0]["python"]["functions"] == 1
+    environment["UIE_WORKSPACE"] = str(script.parent)
+    denied = subprocess.run([sys.executable,str(script)],
+                            input=json.dumps(project_request)+"\n",capture_output=True,
+                            text=True,timeout=15,env=environment)
+    assert denied.returncode == 0
+    assert json.loads(denied.stdout)["result"]["isError"]
+print("PASS: Project report respects MCP workspace allow/deny")
