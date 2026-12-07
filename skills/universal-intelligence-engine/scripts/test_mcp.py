@@ -198,7 +198,7 @@ with tempfile.TemporaryDirectory() as workspace:
     project = pathlib.Path(workspace)
     (project / "example.py").write_text("def answer():\n    return 42\n")
     request = {"jsonrpc":"2.0","id":21,"method":"tools/call",
-               "params":{"name":"uie_project_report","arguments":{"arguments":[workspace]}}}
+               "params":{"name":"uie_scan_project","arguments":{"arguments":[workspace]}}}
     env = os.environ.copy()
     env["UIE_WORKSPACE"] = workspace
     response = subprocess.run([sys.executable,str(script)],input=json.dumps(request)+"\n",
@@ -219,7 +219,7 @@ with tempfile.TemporaryDirectory() as folder:
     project_root = pathlib.Path(folder)
     (project_root / "main.py").write_text("def run():\n    return 1\n", encoding="utf-8")
     project_request = {"jsonrpc":"2.0","id":15,"method":"tools/call",
-                       "params":{"name":"uie_project_report","arguments":{"arguments":[folder]}}}
+                       "params":{"name":"uie_scan_project","arguments":{"arguments":[folder]}}}
     environment = os.environ.copy()
     environment["UIE_WORKSPACE"] = folder
     allowed = subprocess.run([sys.executable,str(script)],
