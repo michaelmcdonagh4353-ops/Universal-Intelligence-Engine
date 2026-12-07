@@ -280,3 +280,25 @@ with tempfile.TemporaryDirectory() as workspace:
     assert denied.returncode == 0
     assert json.loads(denied.stdout)["result"]["isError"]
 print("PASS: scoped offline dependency inventory")
+
+with tempfile.TemporaryDirectory() as workspace:
+    root = pathlib.Path(workspace)
+    (root / "package.json").write_text('{"name":"test","main":"index.js","devDependencies":{"electron":"35"}}')
+    (root / "index.js").write_text('import value from "./module";\n')
+    env = os.environ.copy()
+    env["UIE_WORKSPACE"] = workspace
+    request = {"jsonrpc":"2.0","id":41,"method":"tools/call",
+               "params":{"name":"uie_js_report","arguments":{"arguments":[workspace]}}}
+    allowed = subprocess.run([sys.executable,str(script)],input=json.dumps(request)+"\n",
+                             capture_output=True,text=True,timeout=15,env=env)
+    assert allowed.returncode == 0, allowed.stderr
+    data = json.loads(allowed.stdout)["result"]
+    assert not data["isError"], data
+    report = json.loads(data["content"][0]["text"])
+    assert report["electron_candidate"] and report["imports_detected"] == 1
+    env["UIE_WORKSPACE"] = str(script.parent)
+    denied = subprocess.run([sys.executable,str(script)],input=json.dumps(request)+"\n",
+                            capture_output=True,text=True,timeout=15,env=env)
+    assert denied.returncode == 0
+    assert json.loads(denied.stdout)["result"]["isError"]
+print("PASS: workspace-scoped JavaScript and Electron report")
