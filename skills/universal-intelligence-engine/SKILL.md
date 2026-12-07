@@ -82,3 +82,17 @@ Run `python3 scripts/engineering_six.py test` to verify the bounded graphics and
 ## Seventh engineering batch
 
 `python3 scripts/engineering_seven.py test` verifies 21 bounded operations (061, 064, 065, 066, 068, 069, 070, 071, 072, 073, 075, 076, 080, 081, 082, 083, 087, 088, 090, 094, 097). These are narrow simulations, calculations and checks, not fully functioning kernels, GPUs, AI inference engines, VM runtimes or OS-level sandboxes.
+
+## Read-only investigation workflow (recommended)
+
+Use the installed native executable for local files you are authorised to analyse:
+
+- `scripts/uie investigate FILE` to generate a single SHA-256-backed JSON investigation report.
+- `scripts/uie report FILE` to inspect ELF, PE, Mach-O, WebAssembly, ZIP and APK metadata.
+- `scripts/uie audit-archive FILE.zip` to inspect ZIP metadata for suspicious paths, duplicate names, symlinks and large expansion ratios without extracting content.
+- `scripts/uie compare BEFORE AFTER` to locate changed chunks between versions without running either file.
+- `scripts/uie source-report SOURCE.py` to extract Python imports, symbols and approximate call relationships without importing the target code.
+
+AI agents can use the corresponding MCP tools `uie_investigate`, `uie_binary_report`, `uie_archive_audit`, `uie_binary_compare` and `uie_source_report`. Set `UIE_WORKSPACE` to an authorised root directory first. The MCP server enforces path checks for those operations, but does not provide an OS-level security sandbox. Do not expose it to untrusted clients or environments.
+
+These commands support safe local metadata analysis and limited source inspection only. They do not decompile programs or recover proprietary source code. Run `scripts/uie test` and confirm OS-specific CI before distributing builds.
