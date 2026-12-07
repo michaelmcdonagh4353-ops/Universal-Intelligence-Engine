@@ -26,11 +26,11 @@ import wasm_sections
 
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
-DIR_ARGS = {"002", "008", "028", "electron_report", "scan_project", "dependency_inventory"}
+DIR_ARGS = {"002", "008", "028", "electron_report", "scan_project", "dependency_inventory", "js_report"}
 LIST_FILE_ARGS = {"027":0}
 FILE_ARGS = {"001":[0], "003":[0], "005":[0], "015":[0,1], "053":[0],
              "077":[0], "086":[0], "095":[0], "098":[0], "002":[0],
-             "008":[0], "023":[0], "024":[0], "028":[0], "085":[0], "075":[0], "004":[0], "021":[0], "022":[0], "026":[0], "binary_report":[0], "archive_audit":[0], "binary_compare":[0,1], "source_report":[0], "investigate":[0], "sections":[0], "electron_report":[0], "scan_project":[0], "strings_report":[0], "wasm_sections":[0]}
+             "008":[0], "023":[0], "024":[0], "028":[0], "085":[0], "075":[0], "004":[0], "021":[0], "022":[0], "026":[0], "binary_report":[0], "archive_audit":[0], "binary_compare":[0,1], "source_report":[0], "investigate":[0], "sections":[0], "electron_report":[0], "scan_project":[0], "dependency_inventory":[0], "js_report":[0], "strings_report":[0], "wasm_sections":[0]}
 
 def check_workspace(ident, arguments):
     if ident not in FILE_ARGS and ident not in LIST_FILE_ARGS:
