@@ -15,6 +15,7 @@ import binary_report
 import archive_audit
 import binary_compare
 import source_report
+import investigate
 
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
@@ -22,7 +23,7 @@ DIR_ARGS = {"002", "008", "028"}
 LIST_FILE_ARGS = {"027":0}
 FILE_ARGS = {"001":[0], "003":[0], "005":[0], "015":[0,1], "053":[0],
              "077":[0], "086":[0], "095":[0], "098":[0], "002":[0],
-             "008":[0], "023":[0], "024":[0], "028":[0], "085":[0], "075":[0], "004":[0], "021":[0], "022":[0], "026":[0], "binary_report":[0], "archive_audit":[0], "binary_compare":[0,1], "source_report":[0]}
+             "008":[0], "023":[0], "024":[0], "028":[0], "085":[0], "075":[0], "004":[0], "021":[0], "022":[0], "026":[0], "binary_report":[0], "archive_audit":[0], "binary_compare":[0,1], "source_report":[0], "investigate":[0]}
 
 def check_workspace(ident, arguments):
     if ident not in FILE_ARGS and ident not in LIST_FILE_ARGS:
@@ -58,7 +59,7 @@ def check_workspace(ident, arguments):
         if ident not in DIR_ARGS and not destination.is_file():
             raise ValueError("Expected a file")
 
-OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS, "binary_report":binary_report.inspect_file, "archive_audit":archive_audit.audit_archive, "binary_compare":binary_compare.compare_files, "source_report":source_report.report}
+OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS, "binary_report":binary_report.inspect_file, "archive_audit":archive_audit.audit_archive, "binary_compare":binary_compare.compare_files, "source_report":source_report.report, "investigate":investigate.investigate}
 
 def response(request_id, result=None, error=None):
     envelope = {"jsonrpc": "2.0", "id": request_id}
