@@ -87,7 +87,7 @@ fn main() {
                 eprintln!("Usage: uie project-report DIRECTORY");
                 std::process::exit(2);
             }
-            if let Err(error) = run_python("project-report", &args[2..3]) {
+            if let Err(error) = run_python("scan-project", &args[2..3]) {
                 eprintln!("Project inventory failed: {error}");
                 std::process::exit(1);
             }
