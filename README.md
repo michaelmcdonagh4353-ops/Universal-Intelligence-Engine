@@ -19,7 +19,7 @@ See [the complete catalogue](docs/CATALOGUE.md).
 
 ## Implementation status
 
-File Genome and eighteen Python operations have bounded executable implementations. The remaining 81 capabilities are planned, not complete.
+File Genome and thirty Python operations have bounded executable implementations. The remaining 69 capabilities are planned, not complete.
 File signature recognition is not full structural validation.
 
 The desktop GUI, MCP server, plugin runtime and permission enforcement
@@ -59,3 +59,11 @@ It exposes bounded Python operations (excluding backup writes) through the Model
     python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
 
 It uses the shared 100-capability registry and exposes only the currently implemented Python operations.
+
+## Unified CLI and scoped MCP
+
+    python3 skills/universal-intelligence-engine/scripts/uie_tools.py status
+    python3 skills/universal-intelligence-engine/scripts/uie_tools.py run 032 '[0,0,2,3]'
+    python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
+
+For a local MCP client, set `UIE_WORKSPACE` to the approved project directory and start `python3 skills/universal-intelligence-engine/scripts/mcp_server.py`. File-reading MCP tools are disabled without an explicit workspace. The MCP server remains experimental and should not be exposed on an untrusted network.
