@@ -50,7 +50,7 @@ def index_strings(path,min_chars=5):
 def selftest():
     with tempfile.TemporaryDirectory() as folder:
         f=pathlib.Path(folder)/"app.bin"
-        f.write_bytes(b"\x00Hello, World!\x00password=hello123\x00"+
+        f.write_bytes(b"\x00Hello, World!\x00password=hello123\x00\x00"+
                       "Example path".encode("utf-16le")+b"\x00")
         r=index_strings(f)
         assert any(x["text"]=="Hello, World!" for x in r["matches"])
