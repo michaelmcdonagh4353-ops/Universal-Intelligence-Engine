@@ -42,6 +42,7 @@ Copy-Item "skills/universal-intelligence-engine/scripts/archive_audit.py" "$Dest
 Copy-Item "skills/universal-intelligence-engine/scripts/binary_compare.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/source_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/investigate.py" "$Destination/scripts/" -Force
+Copy-Item "skills/universal-intelligence-engine/scripts/project_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/sections_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/investigate.py" "$Destination/scripts/" -Force
 if (Get-Command python -ErrorAction SilentlyContinue) {
@@ -61,6 +62,8 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
     if ($LASTEXITCODE -ne 0) { throw "Binary reporting verification failed" }
     python "$Destination/scripts/sections_report.py" --test
     if ($LASTEXITCODE -ne 0) { throw "Section metadata verification failed" }
+    python "$Destination/scripts/project_report.py" --test
+    if ($LASTEXITCODE -ne 0) { throw "Project scan verification failed" }
     python "$Destination/scripts/investigate.py" --test
     if ($LASTEXITCODE -ne 0) { throw "Investigation verification failed" }
     python "$Destination/scripts/investigate.py" --test
