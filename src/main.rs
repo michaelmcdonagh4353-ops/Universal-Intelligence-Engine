@@ -210,7 +210,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  test"),
     }
 }
 
