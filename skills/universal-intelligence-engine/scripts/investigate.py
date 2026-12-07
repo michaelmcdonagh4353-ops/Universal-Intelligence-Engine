@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import struct
 import tempfile
 import zipfile
 
@@ -74,6 +75,17 @@ def selftest():
         data.write_bytes(b"\0asm"+(1).to_bytes(4,"little"))
         assert investigate(data)["analyses"]["file"]["format"]=="WebAssembly"
         assert investigate(data)==investigate(data)
+        pe=root/"sections.exe"
+        raw=bytearray(256)
+        raw[:2]=b"MZ"
+        struct.pack_into("<I",raw,0x3c,64)
+        raw[64:68]=b"PE\0\0"
+        struct.pack_into("<HHIIIHH",raw,68,0x8664,1,0,0,0,0,0)
+        raw[88:96]=b".text\0\0\0"
+        struct.pack_into("<IIII",raw,96,16,0x1000,16,128)
+        pe.write_bytes(raw)
+        assert investigate(pe)["analyses"]["sections"]["sections"][0]["name"]==".text"
+
         sections_report.selftest()
     print("PASS: unified investigation for Python, ZIP archives and WebAssembly")
 
