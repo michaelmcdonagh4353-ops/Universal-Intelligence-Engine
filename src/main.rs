@@ -82,6 +82,12 @@ fn main() {
                 eprintln!("Dependency inventory failed: {error}"); std::process::exit(1);
             }
         }
+        Some("js-report") => {
+            if args.len() != 3 { eprintln!("Usage: uie js-report DIRECTORY"); std::process::exit(2); }
+            if let Err(error) = run_python("js-report", &args[2..3]) {
+                eprintln!("JavaScript analysis failed: {error}"); std::process::exit(1);
+            }
+        }
         Some("scan-project") => {
             if args.len() != 3 { eprintln!("Usage: uie scan-project DIRECTORY"); std::process::exit(2); }
             if let Err(error) = run_python("scan-project", &args[2..3]) {
