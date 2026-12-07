@@ -78,3 +78,7 @@ Run `python3 scripts/engineering_five.py test` to verify 21 bounded operations: 
 ## Sixth engineering batch
 
 Run `python3 scripts/engineering_six.py test` to verify the bounded graphics and systems operations 041, 042, 043, 045, 046, 048, 050, 052, 055, 056, 058, 059, 062 and 063. These are limited calculators, validators and specifications, not complete rendering engines, distributed systems or hardware emulators.
+
+## Seventh engineering batch
+
+`python3 scripts/engineering_seven.py test` verifies 21 bounded operations (061, 064, 065, 066, 068, 069, 070, 071, 072, 073, 075, 076, 080, 081, 082, 083, 087, 088, 090, 094, 097). These are narrow simulations, calculations and checks, not fully functioning kernels, GPUs, AI inference engines, VM runtimes or OS-level sandboxes.
