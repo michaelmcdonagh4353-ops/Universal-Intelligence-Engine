@@ -20,6 +20,8 @@ cp -R skills/universal-intelligence-engine/references/. "$DEST/references/"
 cp target/release/uie "$DEST/scripts/uie"
 chmod +x "$DEST/scripts/uie"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/engineering.py" "$DEST/scripts/"
+cp "$ROOT/skills/universal-intelligence-engine/scripts/engineering_extra.py" "$DEST/scripts/"
+python3 "$DEST/scripts/engineering_extra.py" test
 
 "$DEST/scripts/uie" list >/dev/null
 
