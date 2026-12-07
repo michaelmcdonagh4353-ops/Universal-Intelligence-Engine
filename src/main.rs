@@ -82,6 +82,16 @@ fn main() {
                 eprintln!("Project scan failed: {error}"); std::process::exit(1);
             }
         }
+        Some("project-report") => {
+            if args.len() != 3 {
+                eprintln!("Usage: uie project-report DIRECTORY");
+                std::process::exit(2);
+            }
+            if let Err(error) = run_python("project-report", &args[2..3]) {
+                eprintln!("Project inventory failed: {error}");
+                std::process::exit(1);
+            }
+        }
         Some("investigate") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie investigate FILE");
