@@ -22,6 +22,7 @@ import unicodedata
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 
 TOOLS = {}
 MAX_INPUT = 2 * 1024 * 1024
@@ -725,14 +726,20 @@ def env_key_delta(before, after):
             "changed": sorted(k for k in a.keys() & b.keys() if a[k] != b[k])}
 
 
+def folded_names(names):
+    names = sequence(names)
+    require(all(isinstance(name, str) for name in names), "Expected string names")
+    return {name.casefold() for name in names}
+
+
 @tool
 def redact_fields(value, field_names):
-    """Replace values under the selected JSON keys at any nesting level."""
-    fields = set(sequence(field_names))
+    """Replace selected JSON field values at any depth, matching names case-insensitively."""
+    fields = folded_names(field_names)
 
     def visit(node):
         if isinstance(node, dict):
-            return {k: "[REDACTED]" if k in fields else visit(v) for k, v in node.items()}
+            return {k: "[REDACTED]" if k.casefold() in fields else visit(v) for k, v in node.items()}
         if isinstance(node, list):
             return [visit(item) for item in node]
         return node
@@ -746,8 +753,9 @@ def http_policy_summary(headers):
     h = {name.lower(): value.strip() for name, value in mapping(headers).items()}
     require(len(h) == len(headers), "Duplicate case-insensitive header")
     csp = {part.split()[0].lower() for part in h.get("content-security-policy", "").split(";") if part.split()}
-    hsts = re.search(r"(?:^|;)\s*max-age\s*=\s*(\d+)\s*(?:;|$)", h.get("strict-transport-security", ""), re.I)
-    return {"hsts_seconds": int(hsts.group(1)) if hsts else None, "csp_directives": sorted(csp),
+    hsts = re.search(r'(?:^|;)\s*max-age\s*=\s*(?:"([0-9]+)"|([0-9]+))\s*(?:;|$)',
+                     h.get("strict-transport-security", ""), re.I)
+    return {"hsts_seconds": int(hsts.group(1) or hsts.group(2)) if hsts else None, "csp_directives": sorted(csp),
             "blocks_mime_sniffing": h.get("x-content-type-options", "").lower() == "nosniff",
             "frame_policy_declared": "frame-ancestors" in csp or h.get("x-frame-options", "").upper() in {"DENY", "SAMEORIGIN"},
             "referrer_policy_declared": bool(h.get("referrer-policy"))}
@@ -814,14 +822,14 @@ def log_time_buckets(records, bucket_minutes=60):
 
 @tool
 def scrub_url_query(url, keys):
-    """Redact selected query parameter values without making a network request."""
+    """Redact query values by case-insensitive key and discard the URL fragment."""
     parts = urlsplit(url)
     require(parts.scheme.lower() in {"http", "https"} and parts.hostname and not parts.username and not parts.password,
             "Expected an HTTP(S) URL without embedded credentials")
-    redact = set(sequence(keys))
-    query = [(k, "[REDACTED]" if k in redact else v) for k, v in
+    redact = folded_names(keys)
+    query = [(k, "[REDACTED]" if k.casefold() in redact else v) for k, v in
              parse_qsl(parts.query, keep_blank_values=True, max_num_fields=1000)]
-    return urlunsplit(parts._replace(query=urlencode(query)))
+    return urlunsplit(parts._replace(query=urlencode(query), fragment=""))
 
 
 FILE_TOOLS = {"multi-digest", "integrity-manifest", "integrity-verify", "duplicate-file-groups"}
@@ -859,7 +867,7 @@ def main(argv=None):
         print(output)
         return 0
     except (ValueError, TypeError, AttributeError, IndexError, KeyError, OSError, OverflowError,
-            RecursionError, csv.Error, ET.ParseError, zipfile.BadZipFile, NotImplementedError):
+            RecursionError, csv.Error, ET.ParseError, zipfile.BadZipFile, zlib.error, NotImplementedError):
         print(f"UIE toolbox: {args.tool} could not process the input; check its argument types, format, and limits.",
               file=sys.stderr)
         return 2

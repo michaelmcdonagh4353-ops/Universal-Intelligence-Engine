@@ -2,6 +2,7 @@
 """Exercise every public toolbox operation and the standalone entrypoint."""
 import base64
 import codecs
+from contextlib import redirect_stderr, redirect_stdout
 import csv
 import hashlib
 import hmac
@@ -11,6 +12,8 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
+import zlib
 
 import toolbox
 
@@ -155,6 +158,24 @@ assert run("log-time-buckets", [{"timestamp": "2026-12-07T03:20:00+02:00"},
                                 {"timestamp": "2026-12-07T01:50:00Z"}]) == {"2026-12-07T01:00:00+00:00": 2}
 assert run("scrub-url-query", "https://example.com/a?key=private&x=2", ["key"]) == (
     "https://example.com/a?key=%5BREDACTED%5D&x=2")
+assert run("redact-fields", {"Password": "fake", "nested": [{"TOKEN": "fake", "safe": 3}]},
+           ["password", "token"]) == {"Password": "[REDACTED]", "nested": [{"TOKEN": "[REDACTED]", "safe": 3}]}
+assert run("scrub-url-query", "https://example.com/callback?Token=fake&token=other&keep=1#access_token=fake",
+           ["token"]) == "https://example.com/callback?Token=%5BREDACTED%5D&token=%5BREDACTED%5D&keep=1"
+assert run("scrub-url-query", "https://example.com/#section", []) == "https://example.com/"
+assert run("http-policy-summary", {"Strict-Transport-Security": 'includeSubDomains; Max-Age="31536000"'})[
+    "hsts_seconds"] == 31536000
+assert run("http-policy-summary", {"Strict-Transport-Security": 'max-age="0"'})["hsts_seconds"] == 0
+assert run("http-policy-summary", {"Strict-Transport-Security": 'max-age="42'})["hsts_seconds"] is None
+
+# Simulate a decompression failure at the archive read boundary.
+stdout, stderr = io.StringIO(), io.StringIO()
+with patch.object(toolbox.zipfile.ZipExtFile, "read", side_effect=zlib.error("invalid compressed input")), \
+     redirect_stdout(stdout), redirect_stderr(stderr):
+    assert toolbox.main(["zip-content-digests", json.dumps([one["base64"]])]) == 2
+assert not stdout.getvalue()
+assert "could not process the input" in stderr.getvalue() and "Traceback" not in stderr.getvalue()
+
 assert tested == toolbox.TOOLS.keys() and len(tested) == 50
 
 script = Path(toolbox.__file__)
