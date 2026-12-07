@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Unified command interface for the Universal Intelligence Engine Python tools."""
+import argparse
+import json
+import pathlib
+import sys
+
+import engineering
+import engineering_extra
+import engineering_next
+
+TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS}
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REGISTRY_PATH = ROOT / "references" / "tools.json"
+
+def registry():
+    items = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    if len(items) != 100 or len({item["id"] for item in items}) != 100:
+        raise ValueError("Invalid capability registry")
+    return items
+
+def run(identifier, arguments):
+    ident = str(identifier).zfill(3)
+    if ident not in TOOLS:
+        raise ValueError("Capability not executable: " + ident)
+    if not isinstance(arguments, list) or len(arguments) > 12:
+        raise ValueError("Expected JSON array of up to 12 positional arguments")
+    return TOOLS[ident](*arguments)
+
+def selftest():
+    engineering_extra.selftest()
+    engineering_next.selftest()
+    assert engineering.physics(0,0,2,3)["position"] == 9
+    assert engineering.stats([1,2,3])["mean"] == 2
+    assert len(engineering.terrain(4,5,0.1)) == 5
+    assert engineering.order({"b":["a"],"a":[]}) == ["a","b"]
+    data = registry()
+    registered = {str(item["id"]).zfill(3) for item in data}
+    assert set(TOOLS) <= registered
+    assert all(next(item for item in data if str(item["id"]).zfill(3) == key)["status"] == "partial" for key in TOOLS)
+    assert run("032",[0,0,2,3])["position"] == 9
+    print("PASS: unified command interface; " + str(len(TOOLS)) + " executable Python operations")
+
+def main():
+    parser = argparse.ArgumentParser(description="Universal Intelligence Engine engineering tools")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list", help="List registered tools and implementation statuses")
+    commands.add_parser("status", help="Summarise implementation progress")
+    runner = commands.add_parser("run", help="Execute one bounded engineering operation")
+    runner.add_argument("id", help="Capability ID, such as 032")
+    runner.add_argument("arguments", help="JSON array containing operation arguments")
+    commands.add_parser("test", help="Run engineering runtime self-tests")
+    args = parser.parse_args()
+    try:
+        if args.command == "list":
+            print(json.dumps(registry(), indent=2))
+        elif args.command == "status":
+            items = registry()
+            statuses = {state: sum(item["status"] == state for item in items)
+                        for state in ("implemented","partial","planned")}
+            print(json.dumps({"registered":len(items),
+                              "executable_python_operations":len(TOOLS),
+                              "statuses":statuses}, indent=2))
+        elif args.command == "run":
+            print(json.dumps(run(args.id,json.loads(args.arguments)),
+                             indent=2,ensure_ascii=False,allow_nan=False))
+        else:
+            selftest()
+    except (ValueError, TypeError, OSError, SyntaxError, KeyError, OverflowError,
+            ZeroDivisionError, json.JSONDecodeError) as exc:
+        print("UIE error: " + str(exc), file=sys.stderr)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
