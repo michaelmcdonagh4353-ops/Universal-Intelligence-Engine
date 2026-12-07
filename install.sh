@@ -56,6 +56,7 @@ python3 "$DEST/scripts/source_report.py" --test
 python3 "$DEST/scripts/investigate.py" --test
 python3 "$DEST/scripts/project_report.py" --test
 python3 "$DEST/scripts/js_report.py" --test
+python3 "$DEST/scripts/javascript_report.py" --test
 python3 "$DEST/scripts/dependency_inventory.py" --test
 python3 "$DEST/scripts/sections_report.py" --test
 python3 "$DEST/scripts/strings_report.py" --test
