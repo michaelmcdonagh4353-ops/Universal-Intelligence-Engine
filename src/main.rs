@@ -76,6 +76,16 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("audit-archive") => {
+            if args.len() != 3 {
+                eprintln!("Usage: uie audit-archive ZIP_OR_APK");
+                std::process::exit(2);
+            }
+            if let Err(error) = run_python("audit-archive", &args[2..3]) {
+                eprintln!("Archive audit failed: {error}");
+                std::process::exit(1);
+            }
+        }
         Some("report") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie report FILE");
