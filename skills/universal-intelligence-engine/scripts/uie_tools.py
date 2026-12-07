@@ -12,6 +12,7 @@ import engineering_four
 import engineering_five
 import engineering_six
 import engineering_seven
+import binary_report
 
 TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -38,6 +39,7 @@ def selftest():
     engineering_five.selftest()
     engineering_six.selftest()
     engineering_seven.selftest()
+    binary_report.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
     assert engineering.stats([1,2,3])["mean"] == 2
     assert len(engineering.terrain(4,5,0.1)) == 5
@@ -59,6 +61,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="List registered tools and implementation statuses")
     commands.add_parser("status", help="Summarise implementation progress")
+    reporter = commands.add_parser("report", help="Read-only executable/archive metadata report")
+    reporter.add_argument("path", help="Local file to inspect")
     runner = commands.add_parser("run", help="Execute one bounded engineering operation")
     runner.add_argument("id", help="Capability ID, such as 032")
     runner.add_argument("arguments", help="JSON array containing operation arguments")
@@ -74,6 +78,8 @@ def main():
             print(json.dumps({"registered":len(items),
                               "executable_python_operations":len(TOOLS),
                               "statuses":statuses}, indent=2))
+        elif args.command == "report":
+            print(json.dumps(binary_report.inspect_file(args.path), indent=2, sort_keys=True))
         elif args.command == "run":
             print(json.dumps(run(args.id,json.loads(args.arguments)),
                              indent=2,ensure_ascii=False,allow_nan=False))
