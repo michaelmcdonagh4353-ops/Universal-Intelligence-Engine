@@ -19,12 +19,17 @@ See [the complete catalogue](docs/CATALOGUE.md).
 
 ## Implementation status
 
-File Genome has an initial implementation. The other 99 capabilities
-are registered proposals, not completed implementations.
+File Genome and eighteen Python operations have bounded executable implementations. The remaining 81 capabilities are planned, not complete.
 File signature recognition is not full structural validation.
 
 The desktop GUI, MCP server, plugin runtime and permission enforcement
 remain future implementation milestones.
+
+## Engineering runtime
+
+    python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
+
+The Python tools are narrow functionality subsets; consult the capability registry for limitations.
 
 ## Install as an AI skill
 
