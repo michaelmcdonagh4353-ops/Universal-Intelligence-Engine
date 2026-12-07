@@ -38,11 +38,44 @@ def architecture_atlas(path):
             "functions": sorted(node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)))}
 
 def dependency_genome(path):
-    manifest = tomllib.loads(existing_file(path).read_text(encoding="utf-8"))
-    project = manifest.get("project", {})
-    dependencies = project.get("dependencies", [])
-    optional = project.get("optional-dependencies", {})
-    return {"dependencies": dependencies, "optional": optional, "requires_python": project.get("requires-python")}
+    """Inventory declared first-party dependencies, without resolving or installing."""
+    manifest = existing_file(path)
+    if manifest.name == "package.json":
+        document = json.loads(manifest.read_text(encoding="utf-8"))
+        if not isinstance(document, dict):
+            raise ValueError("package.json must contain an object")
+        sections = ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")
+        dependencies = []
+        for section in sections:
+            entries = document.get(section, {})
+            if not isinstance(entries, dict):
+                raise ValueError("Invalid dependency section: " + section)
+            dependencies.extend({"name":name, "requirement":spec, "group":section}
+                                for name,spec in sorted(entries.items()))
+        return {"ecosystem":"npm", "project":document.get("name"), "dependencies":dependencies,
+                "declared_count":len(dependencies), "resolved":False}
+    document = tomllib.loads(manifest.read_text(encoding="utf-8"))
+    if manifest.name == "Cargo.toml":
+        package = document.get("package", {})
+        dependencies = []
+        for section in ("dependencies", "dev-dependencies", "build-dependencies"):
+            entries = document.get(section, {})
+            if not isinstance(entries, dict):
+                raise ValueError("Invalid dependency section: " + section)
+            for name,spec in sorted(entries.items()):
+                dependencies.append({"name":name, "requirement":spec, "group":section})
+        return {"ecosystem":"cargo", "project":package.get("name"),
+                "dependencies":dependencies, "declared_count":len(dependencies),
+                "resolved":False, "note":"Target-specific and workspace-inherited dependencies are not expanded."}
+    if manifest.name == "pyproject.toml":
+        project = document.get("project", {})
+        dependencies = [{"requirement":item,"group":"dependencies"} for item in project.get("dependencies", [])]
+        for group,entries in sorted(project.get("optional-dependencies",{}).items()):
+            dependencies.extend({"requirement":item,"group":group} for item in entries)
+        return {"ecosystem":"python", "project":project.get("name"),
+                "dependencies":dependencies, "declared_count":len(dependencies),
+                "requires_python":project.get("requires-python"), "resolved":False}
+    raise ValueError("Supported dependency manifests: pyproject.toml, Cargo.toml, package.json")
 
 def evidence_graph(edges, start):
     graph = collections.defaultdict(set)
@@ -179,7 +212,13 @@ def selftest():
         assert documentation_genesis(str(source))["module_docstring"] == "Module."
         deps = base / "pyproject.toml"
         deps.write_text('[project]\ndependencies = ["numpy>=1"]\n')
-        assert dependency_genome(str(deps))["dependencies"] == ["numpy>=1"]
+        assert dependency_genome(str(deps))["dependencies"][0]["requirement"] == "numpy>=1"
+        cargo = base / "Cargo.toml"
+        cargo.write_text('[package]\\nname = "demo"\\n[dependencies]\\nserde = "1"\\n')
+        assert dependency_genome(str(cargo))["dependencies"][0]["name"] == "serde"
+        npm = base / "package.json"
+        npm.write_text('{"name":"demo","dependencies":{"vite":"^6"}}')
+        assert dependency_genome(str(npm))["dependencies"][0]["name"] == "vite"
         assert evidence_graph([["a","b"],["b","c"]], "a")["reachable"] == ["a","b","c"]
         pic = base / "picture.ppm"
         pic.write_text("P3\n1 1\n255\n255 0 0\n")
