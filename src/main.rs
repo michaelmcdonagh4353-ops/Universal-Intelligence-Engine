@@ -76,6 +76,16 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("report") => {
+            if args.len() != 3 {
+                eprintln!("Usage: uie report FILE");
+                std::process::exit(2);
+            }
+            if let Err(error) = run_python("report", &args[2..3]) {
+                eprintln!("Binary reporting failed: {error}");
+                std::process::exit(1);
+            }
+        }
         Some("run") => {
             if args.len() != 4 {
                 eprintln!("Usage: uie run TOOL_ID JSON_ARGUMENT_ARRAY");
@@ -100,7 +110,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  test"),
     }
 }
 
