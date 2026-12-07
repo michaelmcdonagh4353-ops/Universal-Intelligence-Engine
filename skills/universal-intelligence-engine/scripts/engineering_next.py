@@ -18,7 +18,7 @@ def feature_intelligence(text):
     features = [line for line in lines if line and not line.startswith("#")]
     if len(features) > 500:
         raise ValueError("Too many feature requirements")
-    return [{"id":i+1,"requirement":line,"testable":bool(re.search(r"\\b(should|must|shall|when|given)\\b",line,re.I))} for i,line in enumerate(features)]
+    return [{"id":i+1,"requirement":line,"testable":bool(re.search(r"\b(should|must|shall|when|given)\b",line,re.I))} for i,line in enumerate(features)]
 
 def feasibility(tasks, capacities):
     if not isinstance(tasks, dict) or not isinstance(capacities,dict):
@@ -132,7 +132,7 @@ def mathematics_engine(coefficients,x):
 TOOLS={"006":feature_intelligence,"009":feasibility,"016":behaviour_equivalence,
        "020":api_compatibility,"029":feature_comparison,"035":animation_intelligence,
        "038":navigation_intelligence,"067":memory_architect,"057":state_intelligence,
-       "084":regression_intelligence,"089":accessibility_intelligence,"091X":mathematics_engine}
+       "084":regression_intelligence,"089":accessibility_intelligence,"092":mathematics_engine}
 
 def selftest():
     assert feature_intelligence("must compile\nshould run")[0]["testable"]
