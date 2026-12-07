@@ -1,27 +1,27 @@
 # Capability catalogue
 
-Status is explicitly tracked as implemented, partial, or planned. Partial tools have narrowly bounded operations only.
+Tools marked partial implement only bounded subsets. Planned tools are not executable.
 
 001. [Universal Product Resolver](tools/001.md) — Identify products from supplied names and metadata (**partial**); operation: `engineering_extra.py 001`
 002. [Source Discovery Engine](tools/002.md) — Catalogue licensed source repositories and documentation (**planned**)
 003. [Architecture Atlas](tools/003.md) — Map software components and relationships (**partial**); operation: `engineering_extra.py 003`
 004. [Language Intelligence](tools/004.md) — Identify programming languages and frameworks (**planned**)
 005. [Dependency Genome](tools/005.md) — Catalogue project dependencies and licenses (**partial**); operation: `engineering_extra.py 005`
-006. [Feature Intelligence](tools/006.md) — Convert documented features into requirements (**planned**)
+006. [Feature Intelligence](tools/006.md) — Convert documented features into requirements (**partial**); operation: `engineering_next.py 006`
 007. [Software Evolution Tracker](tools/007.md) — Compare software versions (**planned**)
 008. [Technology Fingerprint](tools/008.md) — Classify technologies from authorised project metadata (**planned**)
-009. [Engineering Feasibility Engine](tools/009.md) — Assess engineering constraints (**planned**)
+009. [Engineering Feasibility Engine](tools/009.md) — Assess engineering constraints (**partial**); operation: `engineering_next.py 009`
 010. [Evidence Knowledge Graph](tools/010.md) — Connect findings and supporting evidence (**partial**); operation: `engineering_extra.py 010`
 011. [CleanRoom Forge](tools/011.md) — Independent implementation from permitted specifications (**planned**)
 012. [Web Reconstruction Studio](tools/012.md) — Build original websites from requirements (**planned**)
 013. [Application Forge](tools/013.md) — Generate application architectures (**planned**)
 014. [Game Reconstruction Studio](tools/014.md) — Implement documented gameplay mechanics (**planned**)
 015. [Interface Fidelity Engine](tools/015.md) — Compare permitted interface references (**partial**); operation: `engineering_extra.py 015`
-016. [Behaviour Equivalence Lab](tools/016.md) — Compare controlled functional tests (**planned**)
+016. [Behaviour Equivalence Lab](tools/016.md) — Compare controlled functional tests (**partial**); operation: `engineering_next.py 016`
 017. [Language Transmuter](tools/017.md) — Translate source languages (**planned**)
 018. [Framework Migration Engine](tools/018.md) — Migrate application frameworks (**planned**)
 019. [Platform Bridge](tools/019.md) — Port applications between platforms (**planned**)
-020. [API Compatibility Forge](tools/020.md) — Implement documented interfaces (**planned**)
+020. [API Compatibility Forge](tools/020.md) — Implement documented interfaces (**partial**); operation: `engineering_next.py 020`
 021. [Binary Observatory](tools/021.md) — Inspect authorised executable metadata (**planned**)
 022. [Symbol Intelligence](tools/022.md) — Organise supplied debugging symbols (**planned**)
 023. [Bytecode Explorer](tools/023.md) — Inspect supported intermediate representations (**planned**)
@@ -30,16 +30,16 @@ Status is explicitly tracked as implemented, partial, or planned. Partial tools 
 026. [Universal Format Bridge](tools/026.md) — Convert supported data formats (**planned**)
 027. [Digital Evidence Vault](tools/027.md) — Verify integrity of authorised evidence (**planned**)
 028. [Software Time Capsule](tools/028.md) — Preserve development environments (**planned**)
-029. [Legacy Revival Engine](tools/029.md) — Restore legacy software compatibility (**planned**)
+029. [Legacy Revival Engine](tools/029.md) — Restore legacy software compatibility (**partial**); operation: `engineering_next.py 029`
 030. [Data Structure Observatory](tools/030.md) — Visualise documented data structures (**partial**); operation: `engineering_extra.py 030`
 031. [Game Mechanics Forge](tools/031.md) — Build configurable gameplay systems (**planned**)
 032. [Physics Laboratory](tools/032.md) — Simulate physical systems (**partial**); operation: `engineering.py 032`
 033. [World Architect](tools/033.md) — Generate procedural environments (**partial**); operation: `engineering_extra.py 033`
 034. [NPC Intelligence Engine](tools/034.md) — Model virtual character behaviour (**planned**)
-035. [Animation Intelligence](tools/035.md) — Generate and retarget animations (**planned**)
+035. [Animation Intelligence](tools/035.md) — Generate and retarget animations (**partial**); operation: `engineering_next.py 035`
 036. [Multiplayer Fabric](tools/036.md) — Design multiplayer synchronisation (**planned**)
 037. [Game Economy Simulator](tools/037.md) — Model virtual economies (**planned**)
-038. [Navigation Intelligence](tools/038.md) — Generate virtual navigation systems (**planned**)
+038. [Navigation Intelligence](tools/038.md) — Generate virtual navigation systems (**partial**); operation: `engineering_next.py 038`
 039. [Destruction Simulator](tools/039.md) — Model virtual environment destruction (**planned**)
 040. [Adaptive Game Director](tools/040.md) — Configure adaptive gameplay (**planned**)
 041. [Reality Renderer](tools/041.md) — Coordinate physically based rendering (**planned**)
@@ -58,7 +58,7 @@ Status is explicitly tracked as implemented, partial, or planned. Partial tools 
 054. [API Architect](tools/054.md) — Generate documented APIs (**planned**)
 055. [Distributed Fabric](tools/055.md) — Design distributed services (**planned**)
 056. [Event Stream Engine](tools/056.md) — Process application events (**planned**)
-057. [State Intelligence](tools/057.md) — Design state management (**planned**)
+057. [State Intelligence](tools/057.md) — Design state management (**partial**); operation: `engineering_next.py 057`
 058. [Identity Architecture](tools/058.md) — Implement application authentication (**planned**)
 059. [Build Matrix](tools/059.md) — Coordinate supported build configurations (**planned**)
 060. [Deployment Intelligence](tools/060.md) — Package applications for deployment (**planned**)
@@ -68,7 +68,7 @@ Status is explicitly tracked as implemented, partial, or planned. Partial tools 
 064. [Driver Development Studio](tools/064.md) — Develop documented driver interfaces (**planned**)
 065. [Hardware Compatibility Engine](tools/065.md) — Evaluate hardware requirements (**planned**)
 066. [GPU Compute Fabric](tools/066.md) — Accelerate parallel computation (**planned**)
-067. [Memory Architect](tools/067.md) — Benchmark allocation strategies (**planned**)
+067. [Memory Architect](tools/067.md) — Benchmark allocation strategies (**partial**); operation: `engineering_next.py 067`
 068. [Storage Intelligence](tools/068.md) — Design storage systems (**planned**)
 069. [Virtual Machine Orchestrator](tools/069.md) — Manage isolated development environments (**planned**)
 070. [Quantum Simulation Lab](tools/070.md) — Simulate small quantum circuits (**planned**)
@@ -85,15 +85,15 @@ Status is explicitly tracked as implemented, partial, or planned. Partial tools 
 081. [Universal Test Forge](tools/081.md) — Generate automated tests (**planned**)
 082. [Performance Observatory](tools/082.md) — Measure application performance (**planned**)
 083. [Optimisation Laboratory](tools/083.md) — Benchmark alternative implementations (**planned**)
-084. [Regression Intelligence](tools/084.md) — Detect software regressions (**planned**)
+084. [Regression Intelligence](tools/084.md) — Detect software regressions (**partial**); operation: `engineering_next.py 084`
 085. [Defensive Code Auditor](tools/085.md) — Review authorised code for defensive improvements (**planned**)
 086. [Supply Chain Guardian](tools/086.md) — Review dependency provenance (**partial**); operation: `engineering_extra.py 086`
 087. [Permission Sandbox](tools/087.md) — Enforce scoped execution permissions (**planned**)
 088. [Reliability Simulator](tools/088.md) — Model isolated component failures (**planned**)
-089. [Accessibility Intelligence](tools/089.md) — Evaluate interface accessibility (**planned**)
+089. [Accessibility Intelligence](tools/089.md) — Evaluate interface accessibility (**partial**); operation: `engineering_next.py 089`
 090. [Formal Verification Lab](tools/090.md) — Verify selected mathematical properties (**planned**)
 091. [Mathematics Engine](tools/091.md) — Perform mathematical computation (**partial**); operation: `engineering.py 091`
-092. [Scientific Simulation Studio](tools/092.md) — Run numerical simulations (**planned**)
+092. [Scientific Simulation Studio](tools/092.md) — Run numerical simulations (**partial**); operation: `engineering_next.py 092`
 093. [Robotics Digital Twin](tools/093.md) — Simulate virtual robotics systems (**planned**)
 094. [Computer Vision Intelligence](tools/094.md) — Analyse images and spatial data (**planned**)
 095. [Data Intelligence Fabric](tools/095.md) — Transform and validate datasets (**partial**); operation: `engineering_extra.py 095`
