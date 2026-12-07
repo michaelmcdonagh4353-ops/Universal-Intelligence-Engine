@@ -13,7 +13,7 @@
     "name": "Source Discovery Engine",
     "purpose": "Catalogue licensed source repositories and documentation",
     "status": "partial",
-    "working_functionality": "Local source and documentation manifest discovery",
+    "working_functionality": "Local source/documentation manifest discovery",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 002"
   },
@@ -61,7 +61,7 @@
     "name": "Technology Fingerprint",
     "purpose": "Classify technologies from authorised project metadata",
     "status": "partial",
-    "working_functionality": "Project manifest technology fingerprinting",
+    "working_functionality": "Top-level project technology fingerprinting",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 008"
   },
@@ -169,7 +169,7 @@
     "name": "Bytecode Explorer",
     "purpose": "Inspect supported intermediate representations",
     "status": "partial",
-    "working_functionality": "Python module bytecode opcode inventory",
+    "working_functionality": "Python module opcode inventory without execution",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 023"
   },
@@ -178,7 +178,7 @@
     "name": "Crash Reconstruction Lab",
     "purpose": "Analyse supplied crash reports",
     "status": "partial",
-    "working_functionality": "Crash-log error marker extraction",
+    "working_functionality": "Crash log error-marker extraction",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 024"
   },
@@ -205,7 +205,7 @@
     "name": "Software Time Capsule",
     "purpose": "Preserve development environments",
     "status": "partial",
-    "working_functionality": "Local file SHA-256 preservation manifest",
+    "working_functionality": "SHA-256 local preservation manifest",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 028"
   },
@@ -353,7 +353,7 @@
     "name": "Geometry Optimiser",
     "purpose": "Simplify geometry and generate LODs",
     "status": "partial",
-    "working_functionality": "Exact duplicate 3D vertex deduplication",
+    "working_functionality": "Exact duplicate mesh vertex deduplication",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 049"
   },
@@ -368,7 +368,7 @@
     "name": "Backend Genesis",
     "purpose": "Design backend services",
     "status": "partial",
-    "working_functionality": "Basic OpenAPI service contract generator",
+    "working_functionality": "Basic OpenAPI GET contract generation, no live server",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 051"
   },
@@ -431,7 +431,7 @@
     "name": "Deployment Intelligence",
     "purpose": "Package applications for deployment",
     "status": "partial",
-    "working_functionality": "Basic Dockerfile generator",
+    "working_functionality": "Basic Dockerfile template generation, not deployment",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 060"
   },
@@ -550,7 +550,7 @@
     "name": "Research Intelligence",
     "purpose": "Organise permitted technical research",
     "status": "partial",
-    "working_functionality": "Source URL de-duplication",
+    "working_functionality": "Provided source URL deduplication",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 078"
   },
@@ -559,7 +559,7 @@
     "name": "Engineering Reasoning Engine",
     "purpose": "Evaluate architectural alternatives",
     "status": "partial",
-    "working_functionality": "User-weighted engineering decision matrix",
+    "working_functionality": "Weighted decision matrix for user-provided metrics",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 079"
   },
@@ -601,7 +601,7 @@
     "name": "Defensive Code Auditor",
     "purpose": "Review authorised code for defensive improvements",
     "status": "partial",
-    "working_functionality": "Python AST defensive lint checks",
+    "working_functionality": "Basic Python AST defensive lint heuristics",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 085"
   },
@@ -663,7 +663,7 @@
     "name": "Robotics Digital Twin",
     "purpose": "Simulate virtual robotics systems",
     "status": "partial",
-    "working_functionality": "Differential-drive robot kinematics",
+    "working_functionality": "Differential-drive robotics kinematics",
     "runtime": "Python 3.11+",
     "command": "engineering_four.py 093"
   },
