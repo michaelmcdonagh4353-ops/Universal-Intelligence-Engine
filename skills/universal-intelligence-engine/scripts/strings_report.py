@@ -23,7 +23,7 @@ def index_strings(path,min_chars=5):
     content=source.read_bytes()
     patterns=[
         ("ascii",re.compile(rb"[\x20-\x7e]{"+str(min_chars).encode()+rb",}")),
-        ("utf16le",re.compile(rb"(?:[\x20-\x7e]\x00){"+str(min_chars).encode()+rb",}"))
+        ("utf16le",re.compile(rb"(?<![\x20-\x7e])(?:[\x20-\x7e]\x00){"+str(min_chars).encode()+rb",}"))
     ]
     matches=[]
     truncated=False
