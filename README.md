@@ -23,6 +23,9 @@ See [the capability catalogue](docs/CATALOGUE.md) and registry/tools.json for ex
 cargo test --locked
 cargo run -- list
 cargo run -- identify README.md
+cargo run -- status
+cargo run -- run 032 '[0,0,2,3]'
+cargo run -- test
 ```
 
 File signature detection supports only common signatures and does not validate file structure.
@@ -52,7 +55,7 @@ Windows PowerShell:
 .\install.ps1
 ```
 
-The installer builds and tests the Rust CLI and copies Python tools, the skill definition and capability references into the skill directory. See [installation documentation](docs/INSTALLATION.md).
+The installer builds and tests the Rust CLI and copies Python tools, the skill definition and capability references into the skill directory. The installed native `uie` executable supports `list`, `identify`, `status`, `run`, and `test` commands, delegating engineering operations to the bundled Python 3.11+ runtime. See [installation documentation](docs/INSTALLATION.md).
 
 ## MCP stdio interface
 
