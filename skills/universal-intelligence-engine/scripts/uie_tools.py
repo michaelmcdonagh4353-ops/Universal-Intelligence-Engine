@@ -96,8 +96,8 @@ def main():
     source.add_argument("path", help="Python file")
     inquiry = commands.add_parser("investigate", help="Unified read-only file investigation")
     inquiry.add_argument("path", help="Local file")
-    jsfile = commands.add_parser("js-report", help="Static JavaScript/TypeScript file analysis")
-    jsfile.add_argument("path", help="JavaScript or TypeScript file")
+    jsfile = commands.add_parser("js-report", help="Static JavaScript/TypeScript project import analysis")
+    jsfile.add_argument("directory", help="Local JavaScript/TypeScript project directory")
     electron = commands.add_parser("electron-report", help="Static Electron IPC route and source-map inventory")
     electron.add_argument("directory", help="JavaScript/Electron project directory")
     wasm = commands.add_parser("wasm-sections", help="Read-only WebAssembly section metadata")
@@ -124,7 +124,7 @@ def main():
                               "executable_python_operations":len(TOOLS),
                               "statuses":statuses}, indent=2))
         elif args.command == "js-report":
-            print(json.dumps(js_report.analyze(args.path), indent=2, sort_keys=True))
+            print(json.dumps(js_report.analyze(args.directory), indent=2, sort_keys=True))
         elif args.command == "scan-project":
             print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
         elif args.command == "strings":
