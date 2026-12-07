@@ -18,6 +18,7 @@ import binary_compare
 import source_report
 import investigate
 import project_report
+import js_report
 import sections_report
 import dependency_inventory
 import strings_report
@@ -54,6 +55,7 @@ def selftest():
     source_report.selftest()
     investigate.selftest()
     project_report.selftest()
+    js_report.selftest()
     sections_report.selftest()
     dependency_inventory.selftest()
     strings_report.selftest()
@@ -115,6 +117,8 @@ def main():
             print(json.dumps({"registered":len(items),
                               "executable_python_operations":len(TOOLS),
                               "statuses":statuses}, indent=2))
+        elif args.command == "js-report":
+            print(json.dumps(js_report.analyze(args.path), indent=2, sort_keys=True))
         elif args.command == "scan-project":
             print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
         elif args.command == "strings":
