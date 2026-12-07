@@ -260,3 +260,23 @@ with tempfile.TemporaryDirectory() as folder:
                             text=True,capture_output=True,timeout=15,env=env)
     assert json.loads(denied.stdout)["result"]["isError"]
 print("PASS: scoped redacted binary strings with allowed and denied file paths")
+
+with tempfile.TemporaryDirectory() as workspace:
+    manifest = pathlib.Path(workspace) / "Cargo.toml"
+    manifest.write_text('[package]\nname="demo"\n[dependencies]\nserde="1"\n')
+    message = {"jsonrpc":"2.0","id":31,"method":"tools/call",
+               "params":{"name":"uie_dependency_inventory","arguments":{"arguments":[workspace]}}}
+    env = os.environ.copy()
+    env["UIE_WORKSPACE"] = workspace
+    allowed = subprocess.run([sys.executable,str(script)],input=json.dumps(message)+"\n",
+                             capture_output=True,text=True,timeout=15,env=env)
+    assert allowed.returncode == 0, allowed.stderr
+    result = json.loads(allowed.stdout)["result"]
+    assert not result["isError"], result
+    assert json.loads(result["content"][0]["text"])["declared_count"] == 1
+    env["UIE_WORKSPACE"] = str(script.parent)
+    denied = subprocess.run([sys.executable,str(script)],input=json.dumps(message)+"\n",
+                            capture_output=True,text=True,timeout=15,env=env)
+    assert denied.returncode == 0
+    assert json.loads(denied.stdout)["result"]["isError"]
+print("PASS: scoped offline dependency inventory")
