@@ -34,6 +34,7 @@ cp "$ROOT/skills/universal-intelligence-engine/scripts/archive_audit.py" "$DEST/
 cp "$ROOT/skills/universal-intelligence-engine/scripts/binary_compare.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/source_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/investigate.py" "$DEST/scripts/"
+cp "$ROOT/skills/universal-intelligence-engine/scripts/sections_report.py" "$DEST/scripts/"
 python3 "$DEST/scripts/engineering_extra.py" test
 python3 "$DEST/scripts/engineering_next.py" test
 python3 "$DEST/scripts/engineering_four.py" test
@@ -47,6 +48,7 @@ python3 "$DEST/scripts/archive_audit.py" --test
 python3 "$DEST/scripts/binary_compare.py" --test
 python3 "$DEST/scripts/source_report.py" --test
 python3 "$DEST/scripts/investigate.py" --test
+python3 "$DEST/scripts/sections_report.py" --test
 
 "$DEST/scripts/uie" list >/dev/null
 
