@@ -21,9 +21,11 @@ cp target/release/uie "$DEST/scripts/uie"
 chmod +x "$DEST/scripts/uie"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/engineering.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/engineering_extra.py" "$DEST/scripts/"
+cp "$ROOT/skills/universal-intelligence-engine/scripts/engineering_next.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/mcp_server.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/test_mcp.py" "$DEST/scripts/"
 python3 "$DEST/scripts/engineering_extra.py" test
+python3 "$DEST/scripts/engineering_next.py" test
 python3 "$DEST/scripts/test_mcp.py"
 
 "$DEST/scripts/uie" list >/dev/null
