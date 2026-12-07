@@ -76,6 +76,16 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("investigate") => {
+            if args.len() != 3 {
+                eprintln!("Usage: uie investigate FILE");
+                std::process::exit(2);
+            }
+            if let Err(error) = run_python("investigate", &args[2..3]) {
+                eprintln!("Investigation failed: {error}");
+                std::process::exit(1);
+            }
+        }
         Some("source-report") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie source-report PYTHON_FILE");
@@ -140,7 +150,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  test"),
     }
 }
 
