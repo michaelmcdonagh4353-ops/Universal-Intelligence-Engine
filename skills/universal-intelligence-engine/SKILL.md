@@ -70,3 +70,7 @@ Run `python3 scripts/uie_tools.py status` to see all 100 capabilities and progre
 ## Fourth set of engineering operations
 
 `python3 scripts/engineering_four.py test` exercises thirteen additional functions. IDs 002, 008, 023, 024, 028, 049, 051, 060, 078, 079, 085, 093 and 096 provide bounded analysis, simulation and document generation. They are also available through the unified CLI and MCP server. Python 3.11+ required.
+
+## Fifth engineering batch
+
+Run `python3 scripts/engineering_five.py test` to verify 21 bounded operations: 004, 007, 011, 012, 013, 014, 017, 018, 019, 021, 022, 026, 027, 031, 034, 036, 037, 039, 040, 044, 054. The full proposed capabilities remain incomplete. For example, website generation produces simple static HTML, not complete reconstruction.
