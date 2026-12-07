@@ -40,7 +40,11 @@ def audit_archive(path):
     findings = []
     total = 0
     seen = set()
-    with zipfile.ZipFile(source, "r") as archive:
+    try:
+        container = zipfile.ZipFile(source, "r")
+    except (zipfile.BadZipFile, NotImplementedError, UnicodeError) as exc:
+        raise ValueError("Invalid or unsupported ZIP metadata") from exc
+    with container as archive:
         entries = archive.infolist()
         if len(entries) > MAX_ENTRIES:
             raise ValueError("Archive exceeds entry-count limit")

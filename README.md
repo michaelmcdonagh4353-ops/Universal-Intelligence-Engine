@@ -21,28 +21,41 @@ proposal. Numeric IDs are unchanged. See the [agent guide](skills/universal-inte
 for command selection or run `python3 scripts/generate_catalogue.py --check` to verify
 the generated references.
 
-## Requirements
+## Quick start
 
-- Rust and Cargo for the native CLI and skill installer.
-- Python 3.11+ for the engineering modules and MCP stdio server.
-- Git to clone or update this repository.
-
-## Rust CLI
+Install Git, Python 3.11 or newer, and the Rust toolchain with Cargo. Ensure
+`python3` is on PATH on macOS/Linux or `python` is on PATH on Windows. Rust and
+Cargo are needed for the native build and skill installer, not the Python-only CLI.
 
 ```sh
-cargo test --locked
-cargo run -- list
-cargo run -- identify README.md
-cargo run -- report README.md
-cargo run -- audit-archive example.zip
-cargo run -- compare first.bin second.bin
-cargo run -- source-report example.py
-cargo run -- status
-cargo run -- run 032 '[0,0,2,3]'
-cargo run -- test
+git clone https://github.com/michaelmcdonagh4353-ops/Universal-Intelligence-Engine.git
+cd Universal-Intelligence-Engine
 ```
 
-File signature detection supports only common signatures and does not validate file structure.
+Run this against an existing Python file in the checkout:
+
+```sh
+cargo run --locked -- source-report tests/test_static_parsers.py
+```
+
+Actual output excerpt (the full report also includes the source hash, imports,
+definitions, and approximate calls):
+
+```json
+{
+  "metrics": {
+    "async_functions": 0,
+    "calls": 25,
+    "classes": 0,
+    "functions": 1,
+    "imports": 8,
+    "lines": 46
+  }
+}
+```
+
+Later sections use `uie` as shorthand for the installed executable. Use the full
+path shown below, or replace `uie` with `cargo run --locked --` from the checkout.
 
 ## Unified engineering CLI
 
@@ -61,12 +74,14 @@ macOS/Linux:
 
 ```sh
 bash install.sh
+"$HOME/.agents/skills/universal-intelligence-engine/scripts/uie" report README.md
 ```
 
 Windows PowerShell:
 
 ```powershell
 .\install.ps1
+& "$HOME/.agents/skills/universal-intelligence-engine/scripts/uie.exe" report README.md
 ```
 
 The installer builds and tests the Rust CLI and copies Python tools, the skill definition and capability references into the skill directory. The installed native `uie` executable supports `list`, `identify`, `status`, `run`, and `test` commands, delegating engineering operations to the bundled Python 3.11+ runtime. See [installation documentation](docs/INSTALLATION.md).
@@ -97,7 +112,17 @@ python3 skills/universal-intelligence-engine/scripts/test_mcp.py
 cargo test --locked
 ```
 
-CI checks the Rust and Python components on Linux, macOS and Windows. A passing smoke test does not demonstrate full production maturity.
+CI checks the Rust and Python components on Linux, macOS, and Windows. It also
+runs seeded mutation tests over valid PE, ELF, WebAssembly, ZIP, Python, JSON,
+and TOML fixtures, plus malformed MCP frames and mixed tool calls. To run a
+larger reproducible sample locally:
+
+```sh
+python3 tests/fuzz_inputs.py --seed 0xC0FFEE --rounds 1000
+```
+
+These bounded tests complement the regression suites; they do not demonstrate
+production maturity or exhaust malformed-input coverage.
 
 ## Roadmap
 

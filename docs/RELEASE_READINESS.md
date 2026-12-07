@@ -36,3 +36,20 @@ The unified Rust CLI invokes the Python analysis runtime. The MCP server applies
 ## Current supported release label
 
 **Development preview**. Passing cross-platform CI shows the covered tests work, not that the platform is feature-complete or more capable than specialist reverse-engineering tools.
+
+## Proposed retirement candidates
+
+Consider deprecating these first; this list does not change their availability:
+
+| ID | Operation | Why retire it |
+| --- | --- | --- |
+| 019 | Porting metadata summary | Echoes the target and filename extension; it does not inspect compatibility. |
+| 018 | Framework migration metadata summary | Keeps a few metadata fields and marks migration manual. |
+| 013 | Application module manifest | Validates a name and sorts and deduplicates module names supplied by the caller. |
+| 011 | Feature specification scaffold | Numbers a supplied list; it does not add requirements or build the features. |
+| 081 | Test fixture formatter | Rewraps supplied inputs and expected results without stronger validation. |
+
+Keep their current IDs, outputs, and MCP names during deprecation. Announce changes
+before removing any from public interfaces, keep retired IDs reserved, and do not
+reuse them for unrelated operations. Prefer tools that perform real inspection or
+calculation even if their scope is small.

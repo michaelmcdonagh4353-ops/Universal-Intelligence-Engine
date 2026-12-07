@@ -114,14 +114,15 @@ def inspect_elf(stream, size):
     strings = b""
     if string_index < len(rows):
         target = rows[string_index]
-        if target["type"] == 3 and target["file_size"] <= MAX_STRING_TABLE:
-            stream.seek(target["file_offset"])
-            strings = stream.read(target["file_size"])
+        length, offset = target["file_size"], target["file_offset"]
+        if target["type"] == 3 and 0 < length <= MAX_STRING_TABLE and within(offset, length, size):
+            stream.seek(offset)
+            strings = stream.read(length)
     for item in rows:
         offset = item.pop("name_offset")
         item["name"] = ""
         if strings and offset < len(strings):
-            item["name"] = strings[offset:].split(b"\0", 1)[0][:128].decode(
+            item["name"] = strings[offset:offset + 128].split(b"\0", 1)[0].decode(
                 "utf-8", errors="replace")
     return {"format": "ELF", "bits": bitness * 32,
             "byte_order": "little" if byteorder == 1 else "big",
