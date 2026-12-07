@@ -37,7 +37,7 @@
     "name": "Dependency Genome",
     "purpose": "Catalogue project dependencies and licenses",
     "status": "partial",
-    "working_functionality": "Python project dependency inventory",
+    "working_functionality": "Declared dependency inventory for pyproject.toml, Cargo.toml and package.json (no resolution, license checks or install)",
     "runtime": "Python 3.11+",
     "command": "engineering_extra.py 005"
   },
