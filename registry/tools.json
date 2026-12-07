@@ -3,7 +3,10 @@
     "id": 1,
     "name": "Universal Product Resolver",
     "purpose": "Identify products from supplied names and metadata",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Local file metadata and SHA-256",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 001"
   },
   {
     "id": 2,
@@ -15,7 +18,10 @@
     "id": 3,
     "name": "Architecture Atlas",
     "purpose": "Map software components and relationships",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python AST architecture summary",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 003"
   },
   {
     "id": 4,
@@ -27,7 +33,10 @@
     "id": 5,
     "name": "Dependency Genome",
     "purpose": "Catalogue project dependencies and licenses",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python project dependency inventory",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 005"
   },
   {
     "id": 6,
@@ -57,7 +66,10 @@
     "id": 10,
     "name": "Evidence Knowledge Graph",
     "purpose": "Connect findings and supporting evidence",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Directed graph reachability",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 010"
   },
   {
     "id": 11,
@@ -87,7 +99,10 @@
     "id": 15,
     "name": "Interface Fidelity Engine",
     "purpose": "Compare permitted interface references",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "ASCII PPM pixel comparison",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 015"
   },
   {
     "id": 16,
@@ -177,7 +192,10 @@
     "id": 30,
     "name": "Data Structure Observatory",
     "purpose": "Visualise documented data structures",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Binary struct size calculation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 030"
   },
   {
     "id": 31,
@@ -197,7 +215,10 @@
     "id": 33,
     "name": "World Architect",
     "purpose": "Generate procedural environments",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Deterministic tile world generation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 033"
   },
   {
     "id": 34,
@@ -319,7 +340,10 @@
     "id": 53,
     "name": "Database Intelligence",
     "purpose": "Design database schemas",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Read-only SQLite schema introspection",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 053"
   },
   {
     "id": 54,
@@ -465,7 +489,10 @@
     "id": 77,
     "name": "Semantic Code Intelligence",
     "purpose": "Map source code relationships",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python symbol extraction",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 077"
   },
   {
     "id": 78,
@@ -519,7 +546,10 @@
     "id": 86,
     "name": "Supply Chain Guardian",
     "purpose": "Review dependency provenance",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Requirements manifest inventory only",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 086"
   },
   {
     "id": 87,
@@ -575,7 +605,10 @@
     "id": 95,
     "name": "Data Intelligence Fabric",
     "purpose": "Transform and validate datasets",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Numeric CSV column summary",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 095"
   },
   {
     "id": 96,
@@ -593,18 +626,27 @@
     "id": 98,
     "name": "Documentation Genesis",
     "purpose": "Generate project documentation",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python docstring extraction",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 098"
   },
   {
     "id": 99,
     "name": "Project Recovery Engine",
     "purpose": "Manage recovery checkpoints",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Non-overwriting file backup",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 099"
   },
   {
     "id": 100,
     "name": "Universal Tool Foundry",
     "purpose": "Register and validate engineering plugins",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "JSON plugin manifest structure validation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_extra.py 100"
   }
 ]
