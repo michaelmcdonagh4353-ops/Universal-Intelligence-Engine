@@ -146,7 +146,6 @@ def selftest():
         dos[:2]=b"MZ"
         struct.pack_into("<I",dos,0x3c,128)
         dos+=b"PE\0\0"+struct.pack("<HHIIIHH",0x8664,2,0,0,0,2,0)+struct.pack("<H",0x20b)
-        result=inspect_file(str(pe)) if False else None
         pe.write_bytes(dos)
         result=inspect_file(str(pe))
         assert result["analysis"]["bitness"]=="PE32+"
