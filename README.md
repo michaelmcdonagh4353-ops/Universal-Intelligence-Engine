@@ -146,3 +146,12 @@ This is read-only string indexing, **not** disassembly, decompilation, DRM remov
 Run `uie wasm-sections MODULE.wasm` to inventory WebAssembly binary format v1 section IDs, names, offsets, sizes and declared item counts. It reports a SHA-256 fingerprint and rejects truncated or out-of-bounds section lengths. This remains a metadata parser: it does not disassemble Wasm instructions, recover original sources, or execute modules. The same function is exposed through workspace-scoped MCP as `uie_wasm_sections`.
 
 `python3 tests/test_static_parsers.py` runs a deterministic malformed-input corpus for binary, ELF/PE section and Wasm parsers. These tests supplement, but do not replace, fuzzing and a professional security review.
+
+## Offline dependency inventory
+
+Run `uie dependencies DIRECTORY` to inventory declared dependencies in `pyproject.toml`, `Cargo.toml`, and `package.json`. The report includes SHA-256 digests of the manifests and their declared requirements. It does not resolve transitive packages, contact package registries, test vulnerabilities, or verify licenses. The same operation is available as `uie_dependency_inventory` through a workspace-scoped MCP client.
+
+## PE and ELF section metadata in unified investigation
+
+For files recognized as PE or ELF, `uie investigate FILE` now attempts bounded section-table analysis in addition to header inspection. Invalid or incomplete section tables produce a warning rather than executing the file. Full assembly disassembly, decompilation and dynamic tracing remain out of scope.
+
