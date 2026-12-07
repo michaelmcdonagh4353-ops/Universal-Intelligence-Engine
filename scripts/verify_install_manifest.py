@@ -33,7 +33,8 @@ def main():
     missing = {}
     for installer in ("install.sh", "install.ps1"):
         content = (ROOT / installer).read_text(encoding="utf-8")
-        omitted = [item for item in filenames if "/scripts/" + item not in content]
+        bundles_all_python = "scripts/*.py" in content or 'scripts/"*.py' in content
+        omitted = [] if bundles_all_python else [item for item in filenames if "/scripts/" + item not in content]
         if omitted:
             missing[installer] = omitted
     if missing:
