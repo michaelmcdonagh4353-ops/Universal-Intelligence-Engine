@@ -96,6 +96,8 @@ def main():
     source.add_argument("path", help="Python file")
     inquiry = commands.add_parser("investigate", help="Unified read-only file investigation")
     inquiry.add_argument("path", help="Local file")
+    jsfile = commands.add_parser("js-report", help="Static JavaScript/TypeScript file analysis")
+    jsfile.add_argument("path", help="JavaScript or TypeScript file")
     electron = commands.add_parser("electron-report", help="Static Electron IPC route and source-map inventory")
     electron.add_argument("directory", help="JavaScript/Electron project directory")
     wasm = commands.add_parser("wasm-sections", help="Read-only WebAssembly section metadata")
