@@ -45,6 +45,7 @@ Copy-Item "skills/universal-intelligence-engine/scripts/investigate.py" "$Destin
 Copy-Item "skills/universal-intelligence-engine/scripts/project_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/sections_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/strings_report.py" "$Destination/scripts/" -Force
+Copy-Item "skills/universal-intelligence-engine/scripts/wasm_sections.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/investigate.py" "$Destination/scripts/" -Force
 if (Get-Command python -ErrorAction SilentlyContinue) {
     python "$Destination/scripts/engineering_extra.py" test
@@ -61,6 +62,8 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
     if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
     python "$Destination/scripts/binary_report.py" --test
     if ($LASTEXITCODE -ne 0) { throw "Binary reporting verification failed" }
+    python "$Destination/scripts/wasm_sections.py" --test
+    if ($LASTEXITCODE -ne 0) { throw "WebAssembly section verification failed" }
     python "$Destination/scripts/strings_report.py" --test
     if ($LASTEXITCODE -ne 0) { throw "String index verification failed" }
     python "$Destination/scripts/sections_report.py" --test
