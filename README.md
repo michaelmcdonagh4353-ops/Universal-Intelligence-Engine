@@ -130,3 +130,7 @@ See [release readiness and outstanding acceptance criteria](docs/RELEASE_READINE
 Successful GitHub Actions runs now upload the **installed and tested skill directory** as a build artifact, with separate macOS, Linux and Windows versions. Open the latest successful `Rust CI` run in the Actions tab and download the artifact named `uie-skill-<OS>-<ARCH>`. The archive contains the native `uie` executable, Python tools, the SKILL.md instructions and references. Python 3.11+ is required for the analysis operations; artifact availability follows the workflow retention settings.
 
 Artifacts are developer builds, not signed installers or production-ready universal applications. A green CI run proves the tested workflows passed, not parity with REA or full implementation of all advanced capabilities.
+
+## Reproducible performance smoke benchmark
+
+Run `python3 benchmarks/benchmark_static_analysis.py --rounds 8` to measure median local latency on fixed Python, ZIP and small-project fixtures. It validates deterministic results and produces a machine-readable report. These numbers are **not** a comparison with REA: no competitor implementation, dataset or equivalent test configuration has been measured. Hardware, platform and representative user files materially affect real-world speed.
