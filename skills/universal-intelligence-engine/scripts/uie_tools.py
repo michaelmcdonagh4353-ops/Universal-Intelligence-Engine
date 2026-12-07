@@ -19,6 +19,7 @@ import source_report
 import investigate
 import project_report
 import sections_report
+import dependency_inventory
 import strings_report
 import wasm_sections
 
@@ -54,6 +55,7 @@ def selftest():
     investigate.selftest()
     project_report.selftest()
     sections_report.selftest()
+    dependency_inventory.selftest()
     strings_report.selftest()
     wasm_sections.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
@@ -77,6 +79,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="List registered tools and implementation statuses")
     commands.add_parser("status", help="Summarise implementation progress")
+    deps = commands.add_parser("dependencies", help="Offline dependency manifest inventory")
+    deps.add_argument("directory", help="Project directory")
     reporter = commands.add_parser("report", help="Read-only executable/archive metadata report")
     reporter.add_argument("path", help="Local file to inspect")
     auditor = commands.add_parser("audit-archive", help="Read-only ZIP/APK safety report")
@@ -129,6 +133,8 @@ def main():
             print(json.dumps(archive_audit.audit_archive(args.path), indent=2, sort_keys=True))
         elif args.command == "report":
             print(json.dumps(binary_report.inspect_file(args.path), indent=2, sort_keys=True))
+        elif args.command == "dependencies":
+            print(json.dumps(dependency_inventory.inventory(args.directory),indent=2,sort_keys=True))
         elif args.command == "run":
             print(json.dumps(run(args.id,json.loads(args.arguments)),
                              indent=2,ensure_ascii=False,allow_nan=False))
