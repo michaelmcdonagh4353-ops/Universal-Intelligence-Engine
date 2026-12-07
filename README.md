@@ -1,69 +1,81 @@
 # Universal Intelligence Engine
 
-A unified Rust-based engineering platform with 100 registered capabilities.
-
-## Current functionality
-
-- CLI capability registry.
-- File Genome: basic signature-based file identification.
-- Automated Rust tests.
-- Cross-platform CI configuration.
-
-## Usage
-
-    cargo run -- list
-    cargo run -- identify README.md
-    cargo test
-
-See [the complete catalogue](docs/CATALOGUE.md).
+A modular Rust and Python engineering toolkit with a registry of 100 proposed capabilities.
 
 ## Implementation status
 
-File Genome and thirty Python operations have bounded executable implementations. The remaining 69 capabilities are planned, not complete.
-File signature recognition is not full structural validation.
+- **1** initial Rust file-signature identifier (File Genome).
+- **43** partial Python tools with bounded executable operations.
+- **56** planned tools without executable implementations.
 
-The desktop GUI, MCP server, plugin runtime and permission enforcement
-remain future implementation milestones.
+Partial tools are not complete implementations of their advanced original specifications.
+See [the capability catalogue](docs/CATALOGUE.md) and registry/tools.json for exact scope.
 
-## Engineering runtime
+## Requirements
 
-    python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
+- Rust and Cargo for the native CLI and skill installer.
+- Python 3.11+ for the engineering modules and MCP stdio server.
+- Git to clone or update this repository.
 
-The Python tools are narrow functionality subsets; consult the capability registry for limitations.
+## Rust CLI
 
-## Install as an AI skill
+```sh
+cargo test --locked
+cargo run -- list
+cargo run -- identify README.md
+```
 
-Universal Intelligence Engine supports the Agent Skills directory format.
+File signature detection supports only common signatures and does not validate file structure.
 
-    bash install.sh
+## Unified engineering CLI
 
-Windows:
+```sh
+python3 skills/universal-intelligence-engine/scripts/uie_tools.py status
+python3 skills/universal-intelligence-engine/scripts/uie_tools.py list
+python3 skills/universal-intelligence-engine/scripts/uie_tools.py run 032 '[0,0,2,3]'
+python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
+```
 
-    .\install.ps1
+Operations have constrained inputs, limited format coverage and explicit limitations. Some operations read local files, and backup operation 099 writes a file.
 
-See [installation documentation](docs/INSTALLATION.md).
+## Install as an Agent Skill
 
-The skill includes the complete capability catalogue and currently
-implemented Rust functionality.
+macOS/Linux:
 
-## Experimental MCP stdio server
+```sh
+bash install.sh
+```
 
-    python3 skills/universal-intelligence-engine/scripts/mcp_server.py
+Windows PowerShell:
 
-It exposes bounded Python operations (excluding backup writes) through the Model Context Protocol. The MCP integration has a test harness, but requires execution and compatibility validation. Use the client to restrict filesystem access to authorised paths. This is not a hardened multi-user service.
+```powershell
+.\install.ps1
+```
 
-## Unified Python CLI
+The installer builds and tests the Rust CLI and copies Python tools, the skill definition and capability references into the skill directory. See [installation documentation](docs/INSTALLATION.md).
 
-    python3 skills/universal-intelligence-engine/scripts/uie_tools.py status
-    python3 skills/universal-intelligence-engine/scripts/uie_tools.py run 032 '[0,0,2,3]'
-    python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
+## MCP stdio interface
 
-It uses the shared 100-capability registry and exposes only the currently implemented Python operations.
+```sh
+UIE_WORKSPACE="$PWD" python3 skills/universal-intelligence-engine/scripts/mcp_server.py
+```
 
-## Unified CLI and scoped MCP
+Configure an MCP client to launch that executable and set UIE_WORKSPACE to an authorised project directory. Local-file operations check workspace bounds. The backup-writing operation 099 is not exposed through MCP.
 
-    python3 skills/universal-intelligence-engine/scripts/uie_tools.py status
-    python3 skills/universal-intelligence-engine/scripts/uie_tools.py run 032 '[0,0,2,3]'
-    python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
+The MCP server is experimental, not a hardened service, and must not be offered to untrusted clients. A compatible MCP client, the skill installer and the host operating system still require permissions and containment appropriate to the project.
 
-For a local MCP client, set `UIE_WORKSPACE` to the approved project directory and start `python3 skills/universal-intelligence-engine/scripts/mcp_server.py`. File-reading MCP tools are disabled without an explicit workspace. The MCP server remains experimental and should not be exposed on an untrusted network.
+## Verification
+
+```sh
+python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
+python3 skills/universal-intelligence-engine/scripts/engineering_next.py test
+python3 skills/universal-intelligence-engine/scripts/engineering_four.py test
+python3 skills/universal-intelligence-engine/scripts/test_mcp.py
+cargo test --locked
+```
+
+CI checks the Rust and Python components on Linux, macOS and Windows. A passing smoke test does not demonstrate full production maturity.
+
+## Roadmap
+
+Full plugin isolation, deeper defensive tooling, advanced graphics and game engines, local AI model execution, a graphical desktop app and other proposed systems are not completed. We track implementation status honestly and incrementally.
