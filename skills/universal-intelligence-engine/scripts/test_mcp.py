@@ -238,3 +238,25 @@ with tempfile.TemporaryDirectory() as folder:
     assert denied.returncode == 0
     assert json.loads(denied.stdout)["result"]["isError"]
 print("PASS: Project report respects MCP workspace allow/deny")
+
+with tempfile.TemporaryDirectory() as folder:
+    sample = pathlib.Path(folder) / "artifact.bin"
+    sample.write_bytes(b"Hello reverse engineering\x00password=hunter2\x00")
+    message = {"jsonrpc": "2.0", "id": 16, "method": "tools/call",
+               "params": {"name": "uie_strings_report",
+                          "arguments": {"arguments": [str(sample)]}}}
+    env = os.environ.copy()
+    env["UIE_WORKSPACE"] = folder
+    permitted = subprocess.run([sys.executable,str(script)],input=json.dumps(message)+"\n",
+                               text=True,capture_output=True,timeout=15,env=env)
+    assert permitted.returncode == 0, permitted.stderr
+    result = json.loads(permitted.stdout)["result"]
+    assert not result["isError"], result
+    values = json.loads(result["content"][0]["text"])["matches"]
+    assert any(entry["text"] == "Hello reverse engineering" for entry in values)
+    assert any(entry["redacted"] for entry in values)
+    env["UIE_WORKSPACE"] = str(script.parent)
+    denied = subprocess.run([sys.executable,str(script)],input=json.dumps(message)+"\n",
+                            text=True,capture_output=True,timeout=15,env=env)
+    assert json.loads(denied.stdout)["result"]["isError"]
+print("PASS: scoped redacted binary strings with allowed and denied file paths")
