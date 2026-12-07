@@ -149,3 +149,18 @@ with tempfile.TemporaryDirectory() as tmp:
     assert denied.returncode == 0
     assert json.loads(denied.stdout)["result"]["isError"]
 print("PASS: MCP protocol, scoped binary/archive/source investigations and access controls")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    (root / "module.py").write_text("def greet():\n    return 'hi'\n")
+    workspace_env["UIE_WORKSPACE"] = tmp
+    msg = {"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"uie_scan_project","arguments":{"arguments":[tmp]}}}
+    ok = subprocess.run([sys.executable,str(script)],input=json.dumps(msg)+"\n",capture_output=True,text=True,timeout=15,env=workspace_env)
+    assert ok.returncode == 0, ok.stderr
+    result = json.loads(ok.stdout)["result"]
+    assert not result["isError"],result
+    assert json.loads(result["content"][0]["text"])["file_count"] == 1
+    workspace_env["UIE_WORKSPACE"] = str(script.parent)
+    bad = subprocess.run([sys.executable,str(script)],input=json.dumps(msg)+"\n",capture_output=True,text=True,timeout=15,env=workspace_env)
+    assert json.loads(bad.stdout)["result"]["isError"]
+print("PASS: MCP project inventory scoped access")
