@@ -9,6 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - run: python3 benchmarks/benchmark_uie.py --repetitions 2
       - run: cargo test
       - run: cargo build --release
       - name: Test unified native CLI from checkout
