@@ -140,3 +140,9 @@ Run `python3 benchmarks/benchmark_static_analysis.py --rounds 8` to measure medi
 Run `uie strings FILE` to index printable ASCII and UTF-16LE strings in an authorised local file. The report includes byte offsets, encodings and a SHA-256 file fingerprint. Long strings and large files are bounded; simple credential-related patterns are redacted by default. Redaction is heuristic and **cannot guarantee private information is removed**. Inspect results before sharing. The `uie_strings_report` MCP operation uses the same approved `UIE_WORKSPACE` restrictions.
 
 This is read-only string indexing, **not** disassembly, decompilation, DRM removal or runtime tracing.
+
+## WebAssembly static section analysis
+
+Run `uie wasm-sections MODULE.wasm` to inventory WebAssembly binary format v1 section IDs, names, offsets, sizes and declared item counts. It reports a SHA-256 fingerprint and rejects truncated or out-of-bounds section lengths. This remains a metadata parser: it does not disassemble Wasm instructions, recover original sources, or execute modules. The same function is exposed through workspace-scoped MCP as `uie_wasm_sections`.
+
+`python3 tests/test_static_parsers.py` runs a deterministic malformed-input corpus for binary, ELF/PE section and Wasm parsers. These tests supplement, but do not replace, fuzzing and a professional security review.
