@@ -45,3 +45,9 @@ See [installation documentation](docs/INSTALLATION.md).
 
 The skill includes the complete capability catalogue and currently
 implemented Rust functionality.
+
+## Experimental MCP stdio server
+
+    python3 skills/universal-intelligence-engine/scripts/mcp_server.py
+
+It exposes bounded Python operations (excluding backup writes) through the Model Context Protocol. The MCP integration has a test harness, but requires execution and compatibility validation. Use the client to restrict filesystem access to authorised paths. This is not a hardened multi-user service.
