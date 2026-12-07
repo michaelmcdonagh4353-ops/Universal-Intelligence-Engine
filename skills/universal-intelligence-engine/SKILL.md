@@ -58,3 +58,7 @@ These implement narrow subsets of the proposed capabilities. Validate local file
 ## MCP server
 
 The bundled `scripts/mcp_server.py` implements a stdio MCP server exposing implemented, bounded Python operations. Configure an MCP client to launch `python3 /absolute/path/to/scripts/mcp_server.py`. Run `python3 scripts/test_mcp.py` for a protocol smoke test. Tool 099 (writing a backup file) is intentionally not exposed to MCP clients by default. Do not expose the server to untrusted users without file access controls and sandboxing; clients should restrict filesystem access.
+
+## Engineering operations: additional tested candidates
+
+Run `python3 scripts/engineering_next.py test` for the deterministic acceptance suite. Call `python3 scripts/engineering_next.py TOOL_ID JSON_ARRAY` for IDs 006, 009, 016, 020, 029, 035, 038, 057, 067, 084, 089, and 092. The stdio MCP server exposes these operations. The full advanced implementations are not yet complete.
