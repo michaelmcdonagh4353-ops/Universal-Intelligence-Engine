@@ -19,6 +19,7 @@ import source_report
 import investigate
 import project_report
 import js_report
+import javascript_report
 import sections_report
 import dependency_inventory
 import strings_report
@@ -56,6 +57,7 @@ def selftest():
     investigate.selftest()
     project_report.selftest()
     js_report.selftest()
+    javascript_report.selftest()
     sections_report.selftest()
     dependency_inventory.selftest()
     strings_report.selftest()
@@ -94,6 +96,8 @@ def main():
     source.add_argument("path", help="Python file")
     inquiry = commands.add_parser("investigate", help="Unified read-only file investigation")
     inquiry.add_argument("path", help="Local file")
+    electron = commands.add_parser("electron-report", help="Static Electron IPC route and source-map inventory")
+    electron.add_argument("directory", help="JavaScript/Electron project directory")
     wasm = commands.add_parser("wasm-sections", help="Read-only WebAssembly section metadata")
     wasm.add_argument("path", help="WebAssembly module")
     section = commands.add_parser("sections", help="Read-only PE ELF section metadata")
@@ -123,6 +127,8 @@ def main():
             print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
         elif args.command == "strings":
             print(json.dumps(strings_report.index_strings(args.path), indent=2, sort_keys=True))
+        elif args.command == "electron-report":
+            print(json.dumps(javascript_report.scan(args.directory), indent=2, sort_keys=True))
         elif args.command == "wasm-sections":
             print(json.dumps(wasm_sections.section_report(args.path), indent=2, sort_keys=True))
         elif args.command == "sections":
