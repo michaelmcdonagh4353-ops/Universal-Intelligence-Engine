@@ -74,3 +74,7 @@ Run `python3 scripts/uie_tools.py status` to see all 100 capabilities and progre
 ## Fifth engineering batch
 
 Run `python3 scripts/engineering_five.py test` to verify 21 bounded operations: 004, 007, 011, 012, 013, 014, 017, 018, 019, 021, 022, 026, 027, 031, 034, 036, 037, 039, 040, 044, 054. The full proposed capabilities remain incomplete. For example, website generation produces simple static HTML, not complete reconstruction.
+
+## Sixth engineering batch
+
+Run `python3 scripts/engineering_six.py test` to verify the bounded graphics and systems operations 041, 042, 043, 045, 046, 048, 050, 052, 055, 056, 058, 059, 062 and 063. These are limited calculators, validators and specifications, not complete rendering engines, distributed systems or hardware emulators.
