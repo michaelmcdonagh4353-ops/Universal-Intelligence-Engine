@@ -17,7 +17,6 @@ import binary_compare
 import source_report
 import investigate
 import project_report
-import project_report
 
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
