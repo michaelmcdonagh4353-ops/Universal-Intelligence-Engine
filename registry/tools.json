@@ -30,7 +30,10 @@
     "id": 4,
     "name": "Language Intelligence",
     "purpose": "Identify programming languages and frameworks",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Extension-based source-language identification",
+    "command": "engineering_five.py 004",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 5,
@@ -54,7 +57,10 @@
     "id": 7,
     "name": "Software Evolution Tracker",
     "purpose": "Compare software versions",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Keyed data structure evolution comparison",
+    "command": "engineering_five.py 007",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 8,
@@ -87,25 +93,37 @@
     "id": 11,
     "name": "CleanRoom Forge",
     "purpose": "Independent implementation from permitted specifications",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Clean-room feature specification scaffold only",
+    "command": "engineering_five.py 011",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 12,
     "name": "Web Reconstruction Studio",
     "purpose": "Build original websites from requirements",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Original static HTML page generator, not website cloning",
+    "command": "engineering_five.py 012",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 13,
     "name": "Application Forge",
     "purpose": "Generate application architectures",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Application module architecture manifest",
+    "command": "engineering_five.py 013",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 14,
     "name": "Game Reconstruction Studio",
     "purpose": "Implement documented gameplay mechanics",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Discrete game character motion calculation",
+    "command": "engineering_five.py 014",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 15,
@@ -129,19 +147,28 @@
     "id": 17,
     "name": "Language Transmuter",
     "purpose": "Translate source languages",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python arithmetic expression to JavaScript expression conversion",
+    "command": "engineering_five.py 017",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 18,
     "name": "Framework Migration Engine",
     "purpose": "Migrate application frameworks",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Basic framework migration metadata inventory",
+    "command": "engineering_five.py 018",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 19,
     "name": "Platform Bridge",
     "purpose": "Port applications between platforms",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Cross-platform porting requirements report",
+    "command": "engineering_five.py 019",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 20,
@@ -156,13 +183,19 @@
     "id": 21,
     "name": "Binary Observatory",
     "purpose": "Inspect authorised executable metadata",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "PE ELF WASM binary header identification",
+    "command": "engineering_five.py 021",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 22,
     "name": "Symbol Intelligence",
     "purpose": "Organise supplied debugging symbols",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python AST symbol inventory",
+    "command": "engineering_five.py 022",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 23,
@@ -192,13 +225,19 @@
     "id": 26,
     "name": "Universal Format Bridge",
     "purpose": "Convert supported data formats",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "CSV/JSON record format conversion",
+    "command": "engineering_five.py 026",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 27,
     "name": "Digital Evidence Vault",
     "purpose": "Verify integrity of authorised evidence",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "SHA-256 file digest manifest",
+    "command": "engineering_five.py 027",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 28,
@@ -231,7 +270,10 @@
     "id": 31,
     "name": "Game Mechanics Forge",
     "purpose": "Build configurable gameplay systems",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Health and shield damage simulation",
+    "command": "engineering_five.py 031",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 32,
@@ -254,7 +296,10 @@
     "id": 34,
     "name": "NPC Intelligence Engine",
     "purpose": "Model virtual character behaviour",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "NPC finite state transition",
+    "command": "engineering_five.py 034",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 35,
@@ -269,13 +314,19 @@
     "id": 36,
     "name": "Multiplayer Fabric",
     "purpose": "Design multiplayer synchronisation",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Packet sequence duplicate and ordering metrics",
+    "command": "engineering_five.py 036",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 37,
     "name": "Game Economy Simulator",
     "purpose": "Model virtual economies",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Fixed-income game economy time series",
+    "command": "engineering_five.py 037",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 38,
@@ -290,13 +341,19 @@
     "id": 39,
     "name": "Destruction Simulator",
     "purpose": "Model virtual environment destruction",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Hitpoint-based destruction state",
+    "command": "engineering_five.py 039",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 40,
     "name": "Adaptive Game Director",
     "purpose": "Configure adaptive gameplay",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Adaptive difficulty multiplier calculation",
+    "command": "engineering_five.py 040",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 41,
@@ -320,7 +377,10 @@
     "id": 44,
     "name": "Material Intelligence",
     "purpose": "Generate physically based materials",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "PBR material factor validation",
+    "command": "engineering_five.py 044",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 45,
@@ -391,7 +451,10 @@
     "id": 54,
     "name": "API Architect",
     "purpose": "Generate documented APIs",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "OpenAPI contract generator for supplied endpoints",
+    "command": "engineering_five.py 054",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 55,
