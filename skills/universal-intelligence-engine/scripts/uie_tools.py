@@ -10,8 +10,9 @@ import engineering_extra
 import engineering_next
 import engineering_four
 import engineering_five
+import engineering_six
 
-TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS}
+TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY_PATH = ROOT / "references" / "tools.json"
 
@@ -34,6 +35,7 @@ def selftest():
     engineering_next.selftest()
     engineering_four.selftest()
     engineering_five.selftest()
+    engineering_six.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
     assert engineering.stats([1,2,3])["mean"] == 2
     assert len(engineering.terrain(4,5,0.1)) == 5
