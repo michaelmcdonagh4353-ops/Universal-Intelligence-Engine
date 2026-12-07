@@ -1,0 +1,8 @@
+[package]
+name = "universal-intelligence-engine"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "uie"
+path = "src/main.rs"

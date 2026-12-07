@@ -1,5 +1,27 @@
 # Universal Intelligence Engine
 
-A modular Rust-based digital engineering platform.
+A unified Rust-based engineering platform with 100 registered capabilities.
 
-Implementation status: initial repository setup.
+## Current functionality
+
+- CLI capability registry.
+- File Genome: basic signature-based file identification.
+- Automated Rust tests.
+- Cross-platform CI configuration.
+
+## Usage
+
+    cargo run -- list
+    cargo run -- identify README.md
+    cargo test
+
+See [the complete catalogue](docs/CATALOGUE.md).
+
+## Implementation status
+
+File Genome has an initial implementation. The other 99 capabilities
+are registered proposals, not completed implementations.
+File signature recognition is not full structural validation.
+
+The desktop GUI, MCP server, plugin runtime and permission enforcement
+remain future implementation milestones.
