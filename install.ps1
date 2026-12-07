@@ -27,4 +27,10 @@ Copy-Item "target/release/uie.exe" "$Destination/scripts/uie.exe" -Force
 & "$Destination/scripts/uie.exe" list | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Executable verification failed" }
 
+Copy-Item "skills/universal-intelligence-engine/scripts/engineering.py" "$Destination/scripts/" -Force
+Copy-Item "skills/universal-intelligence-engine/scripts/engineering_extra.py" "$Destination/scripts/" -Force
+if (Get-Command python -ErrorAction SilentlyContinue) {
+    python "$Destination/scripts/engineering_extra.py" test
+    if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
+}
 Write-Host "Skill installed: $Destination"
