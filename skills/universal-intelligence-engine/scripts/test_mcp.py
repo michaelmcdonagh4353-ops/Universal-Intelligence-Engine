@@ -24,7 +24,7 @@ messages = {item["id"]: item for item in map(json.loads, result.stdout.splitline
 assert sorted(messages) == [1,2,3,4,5,6]
 assert messages[1]["result"]["serverInfo"]["name"] == "universal-intelligence-engine"
 names = {tool["name"] for tool in messages[2]["result"]["tools"]}
-assert {"uie_032", "uie_001", "uie_100"} <= names
+assert {"uie_032", "uie_001", "uie_100", "uie_binary_report"} <= names
 assert "uie_099" not in names
 assert json.loads(messages[3]["result"]["content"][0]["text"])["position"] == 9.0
 assert messages[4]["result"]["isError"]
@@ -43,4 +43,21 @@ with tempfile.TemporaryDirectory() as tmp:
     workspace_env["UIE_WORKSPACE"] = tmp
     denied = subprocess.run([sys.executable,str(script)],input=json.dumps(scoped_request)+"\n",capture_output=True,text=True,timeout=15,env=workspace_env)
     assert json.loads(denied.stdout)["result"]["isError"]
-print("PASS: MCP initialize, tool discovery, execution, error and ping")
+report_request = {"jsonrpc":"2.0","id":8,"method":"tools/call",
+                  "params":{"name":"uie_binary_report","arguments":{"arguments":[str(script)]}}}
+workspace_env["UIE_WORKSPACE"] = str(script.parent)
+allowed = subprocess.run([sys.executable,str(script)],input=json.dumps(report_request)+"\n",
+                         capture_output=True,text=True,timeout=15,env=workspace_env)
+assert allowed.returncode == 0, allowed.stderr
+allowed_report = json.loads(allowed.stdout)["result"]
+assert not allowed_report["isError"]
+report = json.loads(allowed_report["content"][0]["text"])
+assert report["source"]["filename"] == script.name
+assert report["source"]["sha256"]
+with tempfile.TemporaryDirectory() as tmp:
+    workspace_env["UIE_WORKSPACE"] = tmp
+    blocked = subprocess.run([sys.executable,str(script)],input=json.dumps(report_request)+"\n",
+                             capture_output=True,text=True,timeout=15,env=workspace_env)
+    assert blocked.returncode == 0
+    assert json.loads(blocked.stdout)["result"]["isError"]
+print("PASS: MCP protocol, binary reporting, workspace allow/deny")
