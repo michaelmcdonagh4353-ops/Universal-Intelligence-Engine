@@ -9,6 +9,7 @@ import engineering_extra
 import engineering_next
 import engineering_four
 import engineering_five
+import engineering_six
 
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
@@ -40,7 +41,7 @@ def check_workspace(ident, arguments):
         if ident not in DIR_ARGS and not destination.is_file():
             raise ValueError("Expected a file")
 
-OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS}
+OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS}
 
 def response(request_id, result=None, error=None):
     envelope = {"jsonrpc": "2.0", "id": request_id}
