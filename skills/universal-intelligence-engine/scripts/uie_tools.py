@@ -45,7 +45,12 @@ def selftest():
     data = registry()
     registered = {str(item["id"]).zfill(3) for item in data}
     assert set(TOOLS) <= registered
-    assert all(next(item for item in data if str(item["id"]).zfill(3) == key)["status"] == "partial" for key in TOOLS)
+    by_id = {str(item["id"]).zfill(3): item for item in data}
+    assert set(TOOLS) == {key for key, item in by_id.items() if item["status"] == "partial"}
+    assert all(by_id[key]["command"].endswith(key) for key in TOOLS)
+    assert len(TOOLS) == 99
+    assert sum(item["status"] == "implemented" for item in data) == 1
+    assert sum(item["status"] == "planned" for item in data) == 0
     assert run("032",[0,0,2,3])["position"] == 9
     print("PASS: unified command interface; " + str(len(TOOLS)) + " executable Python operations")
 
