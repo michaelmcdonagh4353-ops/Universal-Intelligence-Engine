@@ -2,12 +2,34 @@
 """Small MCP stdio server for bounded UIE engineering operations (Python 3.11+)."""
 import json
 import sys
-import traceback
+import os
+import pathlib
 import engineering
 import engineering_extra
 import engineering_next
 
-# Backup creation is deliberately not exposed by default to remote agents.
+# Backup creation is deliberately not exposed to agents.
+# File inspection is scoped to UIE_WORKSPACE, configured by the operator.
+FILE_ARGS = {"001":[0], "003":[0], "005":[0], "015":[0,1], "053":[0],
+             "077":[0], "086":[0], "095":[0], "098":[0]}
+
+def check_workspace(ident, arguments):
+    if ident not in FILE_ARGS:
+        return
+    workspace = os.environ.get("UIE_WORKSPACE", "").strip()
+    if not workspace:
+        raise ValueError("File tools require UIE_WORKSPACE to be set")
+    root = pathlib.Path(workspace).expanduser().resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("UIE_WORKSPACE must be an existing directory")
+    for position in FILE_ARGS[ident]:
+        requested = arguments[position]
+        if not isinstance(requested, str):
+            raise ValueError("File paths must be strings")
+        destination = pathlib.Path(requested).expanduser().resolve(strict=True)
+        if not destination.is_relative_to(root) or not destination.is_file():
+            raise ValueError("File path is outside UIE_WORKSPACE")
+
 OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS}
 
 def response(request_id, result=None, error=None):
@@ -56,6 +78,7 @@ def dispatch(request):
             response(request_id, {"content": [{"type":"text","text":"Expected argument array of at most 12 values"}], "isError":True})
             return
         try:
+            check_workspace(ident, arguments)
             result = OPERATIONS[ident](*arguments)
             value = json.dumps(result, ensure_ascii=False, allow_nan=False)
             if len(value) > 4000000:
