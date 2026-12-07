@@ -18,6 +18,7 @@ import binary_compare
 import source_report
 import investigate
 import project_report
+import sections_report
 
 TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -50,6 +51,7 @@ def selftest():
     source_report.selftest()
     investigate.selftest()
     project_report.selftest()
+    sections_report.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
     assert engineering.stats([1,2,3])["mean"] == 2
     assert len(engineering.terrain(4,5,0.1)) == 5
@@ -82,6 +84,8 @@ def main():
     source.add_argument("path", help="Python file")
     inquiry = commands.add_parser("investigate", help="Unified read-only file investigation")
     inquiry.add_argument("path", help="Local file")
+    section = commands.add_parser("sections", help="Read-only PE ELF section metadata")
+    section.add_argument("path", help="PE or ELF file")
     project = commands.add_parser("scan-project", help="Read-only bounded project inventory")
     project.add_argument("directory", help="Local directory to scan")
     runner = commands.add_parser("run", help="Execute one bounded engineering operation")
@@ -101,6 +105,8 @@ def main():
                               "statuses":statuses}, indent=2))
         elif args.command == "scan-project":
             print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
+        elif args.command == "sections":
+            print(json.dumps(sections_report.section_report(args.path), indent=2, sort_keys=True))
         elif args.command == "investigate":
             print(json.dumps(investigate.investigate(args.path), indent=2, sort_keys=True))
         elif args.command == "source-report":
