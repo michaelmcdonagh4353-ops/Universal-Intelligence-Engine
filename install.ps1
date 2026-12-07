@@ -33,12 +33,15 @@ Copy-Item "skills/universal-intelligence-engine/scripts/engineering_next.py" "$D
 Copy-Item "skills/universal-intelligence-engine/scripts/engineering_four.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/engineering_five.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/engineering_six.py" "$Destination/scripts/" -Force
+Copy-Item "skills/universal-intelligence-engine/scripts/engineering_seven.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/mcp_server.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/test_mcp.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/uie_tools.py" "$Destination/scripts/" -Force
 if (Get-Command python -ErrorAction SilentlyContinue) {
     python "$Destination/scripts/engineering_extra.py" test
     if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
+    python "$Destination/scripts/engineering_seven.py" test
+    if ($LASTEXITCODE -ne 0) { throw "Seventh batch verification failed" }
     python "$Destination/scripts/engineering_six.py" test
     if ($LASTEXITCODE -ne 0) { throw "Sixth batch engineering verification failed" }
     python "$Destination/scripts/engineering_five.py" test
