@@ -1,6 +1,6 @@
 # Capability catalogue
 
-A **partial** tool supplies a bounded executable operation, not the complete advanced engine described by its name.
+A tool marked **partial** provides only the limited operation listed, not the full advanced engine its name suggests.
 
 001. [Universal Product Resolver](tools/001.md) — Identify products from supplied names and metadata (**partial**); command: `engineering_extra.py 001`
 002. [Source Discovery Engine](tools/002.md) — Catalogue licensed source repositories and documentation (**partial**); command: `engineering_four.py 002`
@@ -42,29 +42,29 @@ A **partial** tool supplies a bounded executable operation, not the complete adv
 038. [Navigation Intelligence](tools/038.md) — Generate virtual navigation systems (**partial**); command: `engineering_next.py 038`
 039. [Destruction Simulator](tools/039.md) — Model virtual environment destruction (**partial**); command: `engineering_five.py 039`
 040. [Adaptive Game Director](tools/040.md) — Configure adaptive gameplay (**partial**); command: `engineering_five.py 040`
-041. [Reality Renderer](tools/041.md) — Coordinate physically based rendering (**planned**)
-042. [Asset Genesis](tools/042.md) — Generate original digital assets (**planned**)
-043. [Spatial Reconstruction](tools/043.md) — Reconstruct permitted spatial references (**planned**)
+041. [Reality Renderer](tools/041.md) — Coordinate physically based rendering (**partial**); command: `engineering_six.py 041`
+042. [Asset Genesis](tools/042.md) — Generate original digital assets (**partial**); command: `engineering_six.py 042`
+043. [Spatial Reconstruction](tools/043.md) — Reconstruct permitted spatial references (**partial**); command: `engineering_six.py 043`
 044. [Material Intelligence](tools/044.md) — Generate physically based materials (**partial**); command: `engineering_five.py 044`
-045. [Shader Forge](tools/045.md) — Develop graphics shaders (**planned**)
-046. [City Genesis](tools/046.md) — Generate cities from licensed mapping data (**planned**)
+045. [Shader Forge](tools/045.md) — Develop graphics shaders (**partial**); command: `engineering_six.py 045`
+046. [City Genesis](tools/046.md) — Generate cities from licensed mapping data (**partial**); command: `engineering_six.py 046`
 047. [Terrain Intelligence](tools/047.md) — Generate procedural terrain (**partial**); command: `engineering.py 047`
-048. [Atmosphere Simulator](tools/048.md) — Simulate atmospheric effects (**planned**)
+048. [Atmosphere Simulator](tools/048.md) — Simulate atmospheric effects (**partial**); command: `engineering_six.py 048`
 049. [Geometry Optimiser](tools/049.md) — Simplify geometry and generate LODs (**partial**); command: `engineering_four.py 049`
-050. [Virtual Cinematographer](tools/050.md) — Generate virtual camera sequences (**planned**)
+050. [Virtual Cinematographer](tools/050.md) — Generate virtual camera sequences (**partial**); command: `engineering_six.py 050`
 051. [Backend Genesis](tools/051.md) — Design backend services (**partial**); command: `engineering_four.py 051`
-052. [Frontend Architect](tools/052.md) — Generate application interfaces (**planned**)
+052. [Frontend Architect](tools/052.md) — Generate application interfaces (**partial**); command: `engineering_six.py 052`
 053. [Database Intelligence](tools/053.md) — Design database schemas (**partial**); command: `engineering_extra.py 053`
 054. [API Architect](tools/054.md) — Generate documented APIs (**partial**); command: `engineering_five.py 054`
-055. [Distributed Fabric](tools/055.md) — Design distributed services (**planned**)
-056. [Event Stream Engine](tools/056.md) — Process application events (**planned**)
+055. [Distributed Fabric](tools/055.md) — Design distributed services (**partial**); command: `engineering_six.py 055`
+056. [Event Stream Engine](tools/056.md) — Process application events (**partial**); command: `engineering_six.py 056`
 057. [State Intelligence](tools/057.md) — Design state management (**partial**); command: `engineering_next.py 057`
-058. [Identity Architecture](tools/058.md) — Implement application authentication (**planned**)
-059. [Build Matrix](tools/059.md) — Coordinate supported build configurations (**planned**)
+058. [Identity Architecture](tools/058.md) — Implement application authentication (**partial**); command: `engineering_six.py 058`
+059. [Build Matrix](tools/059.md) — Coordinate supported build configurations (**partial**); command: `engineering_six.py 059`
 060. [Deployment Intelligence](tools/060.md) — Package applications for deployment (**partial**); command: `engineering_four.py 060`
 061. [Kernel Workshop](tools/061.md) — Support experimental operating systems (**planned**)
-062. [Virtual Hardware Lab](tools/062.md) — Simulate documented hardware (**planned**)
-063. [Instruction Simulator](tools/063.md) — Simulate supported instruction sets (**planned**)
+062. [Virtual Hardware Lab](tools/062.md) — Simulate documented hardware (**partial**); command: `engineering_six.py 062`
+063. [Instruction Simulator](tools/063.md) — Simulate supported instruction sets (**partial**); command: `engineering_six.py 063`
 064. [Driver Development Studio](tools/064.md) — Develop documented driver interfaces (**planned**)
 065. [Hardware Compatibility Engine](tools/065.md) — Evaluate hardware requirements (**planned**)
 066. [GPU Compute Fabric](tools/066.md) — Accelerate parallel computation (**planned**)
