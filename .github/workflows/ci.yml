@@ -11,6 +11,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test
       - run: cargo build --release
+      - name: Test unified native CLI from checkout
+        shell: bash
+        run: |
+          cargo run --locked -- status
+          cargo run --locked -- run 032 "[0,0,2,3]"
+          cargo run --locked -- test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_next.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_four.py test
@@ -26,9 +32,15 @@ jobs:
         run: |
           bash install.sh "$RUNNER_TEMP/uie-skill-test"
           python3 "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
+          "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" run 032 "[0,0,2,3]"
+          "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" status
       - name: Verify installed skill on Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           ./install.ps1 -SkillDirectory "$env:RUNNER_TEMP/uie-skill-test"
           python "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
+          & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" run 032 "[0,0,2,3]"
+          if ($LASTEXITCODE -ne 0) { throw "Installed native CLI invocation failed" }
+          & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" status
+          if ($LASTEXITCODE -ne 0) { throw "Installed native CLI status failed" }
