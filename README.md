@@ -51,3 +51,11 @@ implemented Rust functionality.
     python3 skills/universal-intelligence-engine/scripts/mcp_server.py
 
 It exposes bounded Python operations (excluding backup writes) through the Model Context Protocol. The MCP integration has a test harness, but requires execution and compatibility validation. Use the client to restrict filesystem access to authorised paths. This is not a hardened multi-user service.
+
+## Unified Python CLI
+
+    python3 skills/universal-intelligence-engine/scripts/uie_tools.py status
+    python3 skills/universal-intelligence-engine/scripts/uie_tools.py run 032 '[0,0,2,3]'
+    python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
+
+It uses the shared 100-capability registry and exposes only the currently implemented Python operations.
