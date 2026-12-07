@@ -24,6 +24,9 @@ cargo test --locked
 cargo run -- list
 cargo run -- identify README.md
 cargo run -- report README.md
+cargo run -- audit-archive example.zip
+cargo run -- compare first.bin second.bin
+cargo run -- source-report example.py
 cargo run -- status
 cargo run -- run 032 '[0,0,2,3]'
 cargo run -- test
@@ -89,3 +92,20 @@ CI checks the Rust and Python components on Linux, macOS and Windows. A passing 
 ## Roadmap
 
 Full plugin isolation, deeper defensive tooling, advanced graphics and game engines, local AI model execution, a graphical desktop app and other proposed systems are not completed. We track implementation status honestly and incrementally.
+
+## Read-only analysis workflow
+
+The following commands are designed for local files you own or have permission to analyse. They do not execute input binaries or extract archives.
+
+```sh
+uie report PATH                 # SHA-256-backed ELF/PE/Mach-O/WASM/ZIP/APK metadata
+uie audit-archive ZIP_OR_APK    # archive path, duplicate name, symlink and size warning checks
+uie compare BEFORE AFTER       # binary change location, changed chunks and file hashes
+uie source-report PYTHON_FILE  # Python AST definitions, imports and approximate call graph
+```
+
+Reports are machine-readable JSON. SHA-256 values identify the exact input bytes. Archive audit checks metadata, not CRC or decompressed file contents. Static source analysis cannot resolve dynamic calls. Binary comparison is byte-level and not equivalent to decompilation, interactive debugging or behavioural equivalence. MCP exposure requires `UIE_WORKSPACE` and rejects out-of-workspace file paths. These safeguards are limited to the program's own checks and are not OS-level sandboxing.
+
+## Comparison criteria
+
+A claim of outperforming another tool requires reproducible benchmark datasets, an identical permitted test scope, feature-by-feature comparisons, measured accuracy and speed, and security tests. No across-the-board superiority claim is made here. The 99 partial capability implementations remain partial.
