@@ -62,3 +62,7 @@ The bundled `scripts/mcp_server.py` implements a stdio MCP server exposing imple
 ## Engineering operations: additional tested candidates
 
 Run `python3 scripts/engineering_next.py test` for the deterministic acceptance suite. Call `python3 scripts/engineering_next.py TOOL_ID JSON_ARRAY` for IDs 006, 009, 016, 020, 029, 035, 038, 057, 067, 084, 089, and 092. The stdio MCP server exposes these operations. The full advanced implementations are not yet complete.
+
+## Unified tool command
+
+Run `python3 scripts/uie_tools.py status` to see all 100 capabilities and progress; `python3 scripts/uie_tools.py list` for their descriptions; `python3 scripts/uie_tools.py run 032 '[0,0,2,3]'` to execute one bounded operation; or `python3 scripts/uie_tools.py test` to validate the available operations. These are not the full proposed engines; check each capability's scope before use.
