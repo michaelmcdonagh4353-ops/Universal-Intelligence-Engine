@@ -35,6 +35,7 @@ cp "$ROOT/skills/universal-intelligence-engine/scripts/binary_compare.py" "$DEST
 cp "$ROOT/skills/universal-intelligence-engine/scripts/source_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/investigate.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/project_report.py" "$DEST/scripts/"
+cp "$ROOT/skills/universal-intelligence-engine/scripts/dependency_inventory.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/sections_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/strings_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/wasm_sections.py" "$DEST/scripts/"
@@ -52,6 +53,7 @@ python3 "$DEST/scripts/binary_compare.py" --test
 python3 "$DEST/scripts/source_report.py" --test
 python3 "$DEST/scripts/investigate.py" --test
 python3 "$DEST/scripts/project_report.py" --test
+python3 "$DEST/scripts/dependency_inventory.py" --test
 python3 "$DEST/scripts/sections_report.py" --test
 python3 "$DEST/scripts/strings_report.py" --test
 python3 "$DEST/scripts/wasm_sections.py" --test
