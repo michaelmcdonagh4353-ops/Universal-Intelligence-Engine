@@ -18,12 +18,13 @@ import source_report
 import investigate
 import sections_report
 import project_report
+import dependency_inventory
 import strings_report
 import wasm_sections
 
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
-DIR_ARGS = {"002", "008", "028", "scan_project"}
+DIR_ARGS = {"002", "008", "028", "scan_project", "dependency_inventory"}
 LIST_FILE_ARGS = {"027":0}
 FILE_ARGS = {"001":[0], "003":[0], "005":[0], "015":[0,1], "053":[0],
              "077":[0], "086":[0], "095":[0], "098":[0], "002":[0],
