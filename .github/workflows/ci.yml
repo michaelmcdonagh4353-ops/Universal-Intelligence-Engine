@@ -19,6 +19,10 @@ jobs:
           cargo run --locked -- status
           cargo run --locked -- run 032 "[0,0,2,3]"
           cargo run --locked -- test
+          cargo run --locked -- js-report .
+          cargo run --locked -- electron-report .
+          cargo run --locked -- dependencies .
+          cargo run --locked -- strings README.md
       - run: python3 skills/universal-intelligence-engine/scripts/binary_report.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/archive_audit.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/binary_compare.py --test
