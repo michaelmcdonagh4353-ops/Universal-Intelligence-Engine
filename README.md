@@ -171,4 +171,8 @@ For files recognized as PE or ELF, `uie investigate FILE` now attempts bounded s
 Run `uie toolbox list` to discover 50 offline tools for data conversion, artifact
 integrity, dependency and release work, build analysis, and privacy. See the
 [toolbox guide](docs/TOOLBOX.md) for commands, examples, and limits.
-\n## Licence status\n\nThis repository currently includes no licence file. No licence has been selected in this repository.\n
+
+## Licence
+
+Universal Intelligence Engine is released under the [MIT License](LICENSE).
+This licence does not change the terms for third-party material you use with the toolkit.
