@@ -42,7 +42,10 @@
     "id": 6,
     "name": "Feature Intelligence",
     "purpose": "Convert documented features into requirements",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Requirement sentence extraction",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 006"
   },
   {
     "id": 7,
@@ -60,7 +63,10 @@
     "id": 9,
     "name": "Engineering Feasibility Engine",
     "purpose": "Assess engineering constraints",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Explicit capability availability check",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 009"
   },
   {
     "id": 10,
@@ -108,7 +114,10 @@
     "id": 16,
     "name": "Behaviour Equivalence Lab",
     "purpose": "Compare controlled functional tests",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Sequence-output equivalence report",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 016"
   },
   {
     "id": 17,
@@ -132,7 +141,10 @@
     "id": 20,
     "name": "API Compatibility Forge",
     "purpose": "Implement documented interfaces",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "OpenAPI 3.x endpoint inventory",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 020"
   },
   {
     "id": 21,
@@ -186,7 +198,10 @@
     "id": 29,
     "name": "Legacy Revival Engine",
     "purpose": "Restore legacy software compatibility",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Set-based feature coverage comparison",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 029"
   },
   {
     "id": 30,
@@ -230,7 +245,10 @@
     "id": 35,
     "name": "Animation Intelligence",
     "purpose": "Generate and retarget animations",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Scalar keyframe interpolation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 035"
   },
   {
     "id": 36,
@@ -248,7 +266,10 @@
     "id": 38,
     "name": "Navigation Intelligence",
     "purpose": "Generate virtual navigation systems",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Grid-based shortest-path navigation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 038"
   },
   {
     "id": 39,
@@ -367,7 +388,10 @@
     "id": 57,
     "name": "State Intelligence",
     "purpose": "Design state management",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Deterministic application state reducer",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 057"
   },
   {
     "id": 58,
@@ -427,7 +451,10 @@
     "id": 67,
     "name": "Memory Architect",
     "purpose": "Benchmark allocation strategies",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Memory footprint budget calculation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 067"
   },
   {
     "id": 68,
@@ -534,7 +561,10 @@
     "id": 84,
     "name": "Regression Intelligence",
     "purpose": "Detect software regressions",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Scalar metric regression comparison",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 084"
   },
   {
     "id": 85,
@@ -567,7 +597,10 @@
     "id": 89,
     "name": "Accessibility Intelligence",
     "purpose": "Evaluate interface accessibility",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Basic HTML accessibility checks",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 089"
   },
   {
     "id": 90,
@@ -587,7 +620,10 @@
     "id": 92,
     "name": "Scientific Simulation Studio",
     "purpose": "Run numerical simulations",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Polynomial evaluation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_next.py 092"
   },
   {
     "id": 93,
