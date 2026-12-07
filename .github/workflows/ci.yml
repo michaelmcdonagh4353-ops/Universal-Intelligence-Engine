@@ -20,3 +20,15 @@ jobs:
       - run: python3 skills/universal-intelligence-engine/scripts/test_mcp.py
       - run: python3 skills/universal-intelligence-engine/scripts/uie_tools.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering.py 032 "[0,0,2,3]"
+      - name: Verify installed skill on Linux and macOS
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          bash install.sh "$RUNNER_TEMP/uie-skill-test"
+          python3 "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
+      - name: Verify installed skill on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./install.ps1 -SkillDirectory "$env:RUNNER_TEMP/uie-skill-test"
+          python "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
