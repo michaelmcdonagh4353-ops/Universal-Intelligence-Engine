@@ -128,4 +128,24 @@ with tempfile.TemporaryDirectory() as tmp:
                                       capture_output=True,text=True,timeout=15,env=workspace_env)
     assert denied_structure.returncode == 0
     assert json.loads(denied_structure.stdout)["result"]["isError"]
-print("PASS: MCP protocol, workspace limits, binary reports, archive audit, binary comparison and AST source analysis")
+with tempfile.TemporaryDirectory() as tmp:
+    sample = pathlib.Path(tmp) / "sample.py"
+    sample.write_text("def answer():\n    return 42\n", encoding="utf-8")
+    request = {"jsonrpc":"2.0","id":12,"method":"tools/call",
+               "params":{"name":"uie_investigate","arguments":{"arguments":[str(sample)]}}}
+    workspace_env["UIE_WORKSPACE"] = tmp
+    allowed = subprocess.run([sys.executable,str(script)],
+                             input=json.dumps(request)+"\n",capture_output=True,text=True,
+                             timeout=15,env=workspace_env)
+    assert allowed.returncode == 0, allowed.stderr
+    answer = json.loads(allowed.stdout)["result"]
+    assert not answer["isError"], answer
+    report = json.loads(answer["content"][0]["text"])
+    assert report["analyses"]["python_source"]["metrics"]["functions"] == 1
+    workspace_env["UIE_WORKSPACE"] = str(script.parent)
+    denied = subprocess.run([sys.executable,str(script)],
+                            input=json.dumps(request)+"\n",capture_output=True,text=True,
+                            timeout=15,env=workspace_env)
+    assert denied.returncode == 0
+    assert json.loads(denied.stdout)["result"]["isError"]
+print("PASS: MCP protocol, scoped binary/archive/source investigations and access controls")
