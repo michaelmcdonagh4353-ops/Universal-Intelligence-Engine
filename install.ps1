@@ -29,10 +29,13 @@ if ($LASTEXITCODE -ne 0) { throw "Executable verification failed" }
 
 Copy-Item "skills/universal-intelligence-engine/scripts/engineering.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/engineering_extra.py" "$Destination/scripts/" -Force
+Copy-Item "skills/universal-intelligence-engine/scripts/engineering_next.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/mcp_server.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/test_mcp.py" "$Destination/scripts/" -Force
 if (Get-Command python -ErrorAction SilentlyContinue) {
     python "$Destination/scripts/engineering_extra.py" test
+    if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
+    python "$Destination/scripts/engineering_next.py" test
     if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
     python "$Destination/scripts/test_mcp.py"
     if ($LASTEXITCODE -ne 0) { throw "Engineering operations verification failed" }
