@@ -120,6 +120,12 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("electron-report") => {
+            if args.len() != 3 { eprintln!("Usage: uie electron-report DIRECTORY"); std::process::exit(2); }
+            if let Err(error) = run_python("electron-report", &args[2..3]) {
+                eprintln!("Electron inspection failed: {error}"); std::process::exit(1);
+            }
+        }
         Some("sections") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie sections PE_OR_ELF_FILE");
