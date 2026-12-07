@@ -42,3 +42,7 @@ Do not claim planned capabilities are implemented.
 
 - references/tools.json
 - references/CATALOGUE.md
+
+## Engineering operations
+
+Python 3 runtime: scripts/engineering.py accepts a tool ID and JSON argument array. Supported IDs: 032, 047, 074, 091. These are partial implementations.

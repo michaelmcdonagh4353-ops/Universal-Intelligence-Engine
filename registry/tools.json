@@ -189,7 +189,9 @@
     "id": 32,
     "name": "Physics Laboratory",
     "purpose": "Simulate physical systems",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Constant acceleration kinematics",
+    "command": "engineering.py 032"
   },
   {
     "id": 33,
@@ -279,7 +281,9 @@
     "id": 47,
     "name": "Terrain Intelligence",
     "purpose": "Generate procedural terrain",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Procedural heightmaps",
+    "command": "engineering.py 047"
   },
   {
     "id": 48,
@@ -441,7 +445,9 @@
     "id": 74,
     "name": "Task Decomposition Engine",
     "purpose": "Represent task dependency graphs",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Topological task ordering",
+    "command": "engineering.py 074"
   },
   {
     "id": 75,
@@ -543,7 +549,9 @@
     "id": 91,
     "name": "Mathematics Engine",
     "purpose": "Perform mathematical computation",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Descriptive statistics",
+    "command": "engineering.py 091"
   },
   {
     "id": 92,

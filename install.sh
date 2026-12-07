@@ -19,6 +19,7 @@ cp skills/universal-intelligence-engine/SKILL.md "$DEST/"
 cp -R skills/universal-intelligence-engine/references/. "$DEST/references/"
 cp target/release/uie "$DEST/scripts/uie"
 chmod +x "$DEST/scripts/uie"
+cp "$ROOT/skills/universal-intelligence-engine/scripts/engineering.py" "$DEST/scripts/"
 
 "$DEST/scripts/uie" list >/dev/null
 
