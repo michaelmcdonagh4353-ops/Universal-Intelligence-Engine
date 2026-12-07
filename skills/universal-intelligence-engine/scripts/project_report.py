@@ -7,10 +7,15 @@ def scan(directory,limit=500):
  root=pathlib.Path(directory).expanduser().resolve(strict=True)
  if not root.is_dir() or type(limit)!=int or not 1<=limit<=500:raise ValueError("Invalid directory/limit")
  entries=[];skipped=0;total=0
- for p in sorted(root.rglob("*")):
-  if p.is_symlink() or any(part in SKIP for part in p.relative_to(root).parts):continue
-  if not p.is_file():continue
-  if len(entries)>=limit:skipped+=1;continue
+ def traverse(folder,depth=0):
+  if depth>64: return
+  for child in sorted(folder.iterdir(),key=lambda item:item.name):
+   if child.is_symlink(): continue
+   if child.is_dir():
+    if child.name not in SKIP:yield from traverse(child,depth+1)
+   elif child.is_file():yield child
+ for p in traverse(root):
+  if len(entries)>=limit:skipped+=1;break
   size=p.stat().st_size
   if size>8*1024*1024 or total+size>128*1024*1024:skipped+=1;continue
   total+=size
