@@ -16,6 +16,7 @@ import archive_audit
 import binary_compare
 import source_report
 import investigate
+import sections_report
 import project_report
 
 # Backup creation is deliberately not exposed to agents.
