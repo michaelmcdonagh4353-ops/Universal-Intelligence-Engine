@@ -54,3 +54,7 @@ Requires Python 3. Run `python3 scripts/engineering_extra.py test` to test. Run 
 Supported IDs: 001, 003, 005, 010, 015, 030, 033, 053, 077, 086, 095, 098, 099, 100.
 
 These implement narrow subsets of the proposed capabilities. Validate local file permissions. The plugin validator checks manifests without executing plugins. Backups refuse to overwrite files.
+
+## MCP server
+
+The bundled `scripts/mcp_server.py` implements a stdio MCP server exposing implemented, bounded Python operations. Configure an MCP client to launch `python3 /absolute/path/to/scripts/mcp_server.py`. Run `python3 scripts/test_mcp.py` for a protocol smoke test. Tool 099 (writing a backup file) is intentionally not exposed to MCP clients by default. Do not expose the server to untrusted users without file access controls and sandboxing; clients should restrict filesystem access.
