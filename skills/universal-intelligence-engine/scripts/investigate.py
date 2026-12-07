@@ -11,6 +11,7 @@ import archive_audit
 import binary_report
 import source_report
 import sections_report
+import sections_report
 
 MAX_FILE_SIZE = 1024 * 1024 * 1024
 
@@ -30,6 +31,11 @@ def investigate(path, include_entries=False):
             analyses["sections"]=sections_report.section_report(str(target))["analysis"]
         except ValueError as exc:
             analyses["sections"]={"available":False,"reason":str(exc)}
+    if format_name in ("PE", "ELF") and core["analysis"].get("valid_header"):
+        try:
+            analyses["sections"]=sections_report.section_report(str(target))["analysis"]
+        except (ValueError, OSError) as exc:
+            analyses["section_analysis_warning"]=str(exc)[:200]
     if format_name in ("ZIP","APK","Python wheel"):
         audit=archive_audit.audit_archive(str(target))
         if not include_entries:
