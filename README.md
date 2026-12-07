@@ -25,3 +25,18 @@ File signature recognition is not full structural validation.
 
 The desktop GUI, MCP server, plugin runtime and permission enforcement
 remain future implementation milestones.
+
+## Install as an AI skill
+
+Universal Intelligence Engine supports the Agent Skills directory format.
+
+    bash install.sh
+
+Windows:
+
+    .\install.ps1
+
+See [installation documentation](docs/INSTALLATION.md).
+
+The skill includes the complete capability catalogue and currently
+implemented Rust functionality.

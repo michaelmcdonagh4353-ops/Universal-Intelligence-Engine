@@ -1,0 +1,30 @@
+param(
+    [string]$SkillDirectory = "$HOME/.agents/skills"
+)
+
+$ErrorActionPreference = "Stop"
+Set-Location $PSScriptRoot
+
+if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
+    throw "Install Rust and Cargo from https://rustup.rs"
+}
+
+cargo test --locked
+if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
+
+cargo build --release --locked
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+
+$Destination = Join-Path $SkillDirectory "universal-intelligence-engine"
+
+New-Item -ItemType Directory -Force "$Destination/scripts" | Out-Null
+New-Item -ItemType Directory -Force "$Destination/references" | Out-Null
+
+Copy-Item "skills/universal-intelligence-engine/SKILL.md" $Destination -Force
+Copy-Item "skills/universal-intelligence-engine/references/*" "$Destination/references" -Recurse -Force
+Copy-Item "target/release/uie.exe" "$Destination/scripts/uie.exe" -Force
+
+& "$Destination/scripts/uie.exe" list | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Executable verification failed" }
+
+Write-Host "Skill installed: $Destination"

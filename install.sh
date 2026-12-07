@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+BASE="${1:-$HOME/.agents/skills}"
+DEST="$BASE/universal-intelligence-engine"
+
+command -v cargo >/dev/null || {
+    echo "Install Rust and Cargo first: https://rustup.rs"
+    exit 1
+}
+
+cd "$ROOT"
+cargo test --locked
+cargo build --release --locked
+
+mkdir -p "$DEST/scripts" "$DEST/references"
+cp skills/universal-intelligence-engine/SKILL.md "$DEST/"
+cp -R skills/universal-intelligence-engine/references/. "$DEST/references/"
+cp target/release/uie "$DEST/scripts/uie"
+chmod +x "$DEST/scripts/uie"
+
+"$DEST/scripts/uie" list >/dev/null
+
+printf 'Skill installed: %s\n' "$DEST"
+printf 'Executable: %s/scripts/uie\n' "$DEST"

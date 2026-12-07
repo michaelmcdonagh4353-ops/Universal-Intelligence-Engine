@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "name": "Universal Product Resolver",
+    "purpose": "Identify products from supplied names and metadata",
+    "status": "planned"
+  },
+  {
+    "id": 2,
+    "name": "Source Discovery Engine",
+    "purpose": "Catalogue licensed source repositories and documentation",
+    "status": "planned"
+  },
+  {
+    "id": 3,
+    "name": "Architecture Atlas",
+    "purpose": "Map software components and relationships",
+    "status": "planned"
+  },
+  {
+    "id": 4,
+    "name": "Language Intelligence",
+    "purpose": "Identify programming languages and frameworks",
+    "status": "planned"
+  },
+  {
+    "id": 5,
+    "name": "Dependency Genome",
+    "purpose": "Catalogue project dependencies and licenses",
+    "status": "planned"
+  },
+  {
+    "id": 6,
+    "name": "Feature Intelligence",
+    "purpose": "Convert documented features into requirements",
+    "status": "planned"
+  },
+  {
+    "id": 7,
+    "name": "Software Evolution Tracker",
+    "purpose": "Compare software versions",
+    "status": "planned"
+  },
+  {
+    "id": 8,
+    "name": "Technology Fingerprint",
+    "purpose": "Classify technologies from authorised project metadata",
+    "status": "planned"
+  },
+  {
+    "id": 9,
+    "name": "Engineering Feasibility Engine",
+    "purpose": "Assess engineering constraints",
+    "status": "planned"
+  },
+  {
+    "id": 10,
+    "name": "Evidence Knowledge Graph",
+    "purpose": "Connect findings and supporting evidence",
+    "status": "planned"
+  },
+  {
+    "id": 11,
+    "name": "CleanRoom Forge",
+    "purpose": "Independent implementation from permitted specifications",
+    "status": "planned"
+  },
+  {
+    "id": 12,
+    "name": "Web Reconstruction Studio",
+    "purpose": "Build original websites from requirements",
+    "status": "planned"
+  },
+  {
+    "id": 13,
+    "name": "Application Forge",
+    "purpose": "Generate application architectures",
+    "status": "planned"
+  },
+  {
+    "id": 14,
+    "name": "Game Reconstruction Studio",
+    "purpose": "Implement documented gameplay mechanics",
+    "status": "planned"
+  },
+  {
+    "id": 15,
+    "name": "Interface Fidelity Engine",
+    "purpose": "Compare permitted interface references",
+    "status": "planned"
+  },
+  {
+    "id": 16,
+    "name": "Behaviour Equivalence Lab",
+    "purpose": "Compare controlled functional tests",
+    "status": "planned"
+  },
+  {
+    "id": 17,
+    "name": "Language Transmuter",
+    "purpose": "Translate source languages",
+    "status": "planned"
+  },
+  {
+    "id": 18,
+    "name": "Framework Migration Engine",
+    "purpose": "Migrate application frameworks",
+    "status": "planned"
+  },
+  {
+    "id": 19,
+    "name": "Platform Bridge",
+    "purpose": "Port applications between platforms",
+    "status": "planned"
+  },
+  {
+    "id": 20,
+    "name": "API Compatibility Forge",
+    "purpose": "Implement documented interfaces",
+    "status": "planned"
+  },
+  {
+    "id": 21,
+    "name": "Binary Observatory",
+    "purpose": "Inspect authorised executable metadata",
+    "status": "planned"
+  },
+  {
+    "id": 22,
+    "name": "Symbol Intelligence",
+    "purpose": "Organise supplied debugging symbols",
+    "status": "planned"
+  },
+  {
+    "id": 23,
+    "name": "Bytecode Explorer",
+    "purpose": "Inspect supported intermediate representations",
+    "status": "planned"
+  },
+  {
+    "id": 24,
+    "name": "Crash Reconstruction Lab",
+    "purpose": "Analyse supplied crash reports",
+    "status": "planned"
+  },
+  {
+    "id": 25,
+    "name": "File Genome",
+    "purpose": "Recognise common file signatures",
+    "status": "implemented"
+  },
+  {
+    "id": 26,
+    "name": "Universal Format Bridge",
+    "purpose": "Convert supported data formats",
+    "status": "planned"
+  },
+  {
+    "id": 27,
+    "name": "Digital Evidence Vault",
+    "purpose": "Verify integrity of authorised evidence",
+    "status": "planned"
+  },
+  {
+    "id": 28,
+    "name": "Software Time Capsule",
+    "purpose": "Preserve development environments",
+    "status": "planned"
+  },
+  {
+    "id": 29,
+    "name": "Legacy Revival Engine",
+    "purpose": "Restore legacy software compatibility",
+    "status": "planned"
+  },
+  {
+    "id": 30,
+    "name": "Data Structure Observatory",
+    "purpose": "Visualise documented data structures",
+    "status": "planned"
+  },
+  {
+    "id": 31,
+    "name": "Game Mechanics Forge",
+    "purpose": "Build configurable gameplay systems",
+    "status": "planned"
+  },
+  {
+    "id": 32,
+    "name": "Physics Laboratory",
+    "purpose": "Simulate physical systems",
+    "status": "planned"
+  },
+  {
+    "id": 33,
+    "name": "World Architect",
+    "purpose": "Generate procedural environments",
+    "status": "planned"
+  },
+  {
+    "id": 34,
+    "name": "NPC Intelligence Engine",
+    "purpose": "Model virtual character behaviour",
+    "status": "planned"
+  },
+  {
+    "id": 35,
+    "name": "Animation Intelligence",
+    "purpose": "Generate and retarget animations",
+    "status": "planned"
+  },
+  {
+    "id": 36,
+    "name": "Multiplayer Fabric",
+    "purpose": "Design multiplayer synchronisation",
+    "status": "planned"
+  },
+  {
+    "id": 37,
+    "name": "Game Economy Simulator",
+    "purpose": "Model virtual economies",
+    "status": "planned"
+  },
+  {
+    "id": 38,
+    "name": "Navigation Intelligence",
+    "purpose": "Generate virtual navigation systems",
+    "status": "planned"
+  },
+  {
+    "id": 39,
+    "name": "Destruction Simulator",
+    "purpose": "Model virtual environment destruction",
+    "status": "planned"
+  },
+  {
+    "id": 40,
+    "name": "Adaptive Game Director",
+    "purpose": "Configure adaptive gameplay",
+    "status": "planned"
+  },
+  {
+    "id": 41,
+    "name": "Reality Renderer",
+    "purpose": "Coordinate physically based rendering",
+    "status": "planned"
+  },
+  {
+    "id": 42,
+    "name": "Asset Genesis",
+    "purpose": "Generate original digital assets",
+    "status": "planned"
+  },
+  {
+    "id": 43,
+    "name": "Spatial Reconstruction",
+    "purpose": "Reconstruct permitted spatial references",
+    "status": "planned"
+  },
+  {
+    "id": 44,
+    "name": "Material Intelligence",
+    "purpose": "Generate physically based materials",
+    "status": "planned"
+  },
+  {
+    "id": 45,
+    "name": "Shader Forge",
+    "purpose": "Develop graphics shaders",
+    "status": "planned"
+  },
+  {
+    "id": 46,
+    "name": "City Genesis",
+    "purpose": "Generate cities from licensed mapping data",
+    "status": "planned"
+  },
+  {
+    "id": 47,
+    "name": "Terrain Intelligence",
+    "purpose": "Generate procedural terrain",
+    "status": "planned"
+  },
+  {
+    "id": 48,
+    "name": "Atmosphere Simulator",
+    "purpose": "Simulate atmospheric effects",
+    "status": "planned"
+  },
+  {
+    "id": 49,
+    "name": "Geometry Optimiser",
+    "purpose": "Simplify geometry and generate LODs",
+    "status": "planned"
+  },
+  {
+    "id": 50,
+    "name": "Virtual Cinematographer",
+    "purpose": "Generate virtual camera sequences",
+    "status": "planned"
+  },
+  {
+    "id": 51,
+    "name": "Backend Genesis",
+    "purpose": "Design backend services",
+    "status": "planned"
+  },
+  {
+    "id": 52,
+    "name": "Frontend Architect",
+    "purpose": "Generate application interfaces",
+    "status": "planned"
+  },
+  {
+    "id": 53,
+    "name": "Database Intelligence",
+    "purpose": "Design database schemas",
+    "status": "planned"
+  },
+  {
+    "id": 54,
+    "name": "API Architect",
+    "purpose": "Generate documented APIs",
+    "status": "planned"
+  },
+  {
+    "id": 55,
+    "name": "Distributed Fabric",
+    "purpose": "Design distributed services",
+    "status": "planned"
+  },
+  {
+    "id": 56,
+    "name": "Event Stream Engine",
+    "purpose": "Process application events",
+    "status": "planned"
+  },
+  {
+    "id": 57,
+    "name": "State Intelligence",
+    "purpose": "Design state management",
+    "status": "planned"
+  },
+  {
+    "id": 58,
+    "name": "Identity Architecture",
+    "purpose": "Implement application authentication",
+    "status": "planned"
+  },
+  {
+    "id": 59,
+    "name": "Build Matrix",
+    "purpose": "Coordinate supported build configurations",
+    "status": "planned"
+  },
+  {
+    "id": 60,
+    "name": "Deployment Intelligence",
+    "purpose": "Package applications for deployment",
+    "status": "planned"
+  },
+  {
+    "id": 61,
+    "name": "Kernel Workshop",
+    "purpose": "Support experimental operating systems",
+    "status": "planned"
+  },
+  {
+    "id": 62,
+    "name": "Virtual Hardware Lab",
+    "purpose": "Simulate documented hardware",
+    "status": "planned"
+  },
+  {
+    "id": 63,
+    "name": "Instruction Simulator",
+    "purpose": "Simulate supported instruction sets",
+    "status": "planned"
+  },
+  {
+    "id": 64,
+    "name": "Driver Development Studio",
+    "purpose": "Develop documented driver interfaces",
+    "status": "planned"
+  },
+  {
+    "id": 65,
+    "name": "Hardware Compatibility Engine",
+    "purpose": "Evaluate hardware requirements",
+    "status": "planned"
+  },
+  {
+    "id": 66,
+    "name": "GPU Compute Fabric",
+    "purpose": "Accelerate parallel computation",
+    "status": "planned"
+  },
+  {
+    "id": 67,
+    "name": "Memory Architect",
+    "purpose": "Benchmark allocation strategies",
+    "status": "planned"
+  },
+  {
+    "id": 68,
+    "name": "Storage Intelligence",
+    "purpose": "Design storage systems",
+    "status": "planned"
+  },
+  {
+    "id": 69,
+    "name": "Virtual Machine Orchestrator",
+    "purpose": "Manage isolated development environments",
+    "status": "planned"
+  },
+  {
+    "id": 70,
+    "name": "Quantum Simulation Lab",
+    "purpose": "Simulate small quantum circuits",
+    "status": "planned"
+  },
+  {
+    "id": 71,
+    "name": "Central Intelligence Core",
+    "purpose": "Coordinate engineering capabilities",
+    "status": "planned"
+  },
+  {
+    "id": 72,
+    "name": "Agent Swarm",
+    "purpose": "Coordinate specialised engineering agents",
+    "status": "planned"
+  },
+  {
+    "id": 73,
+    "name": "Engineering Memory",
+    "purpose": "Maintain project decisions",
+    "status": "planned"
+  },
+  {
+    "id": 74,
+    "name": "Task Decomposition Engine",
+    "purpose": "Represent task dependency graphs",
+    "status": "planned"
+  },
+  {
+    "id": 75,
+    "name": "Local Model Runtime",
+    "purpose": "Integrate local AI models",
+    "status": "planned"
+  },
+  {
+    "id": 76,
+    "name": "Model Fusion Gateway",
+    "purpose": "Unify model interfaces",
+    "status": "planned"
+  },
+  {
+    "id": 77,
+    "name": "Semantic Code Intelligence",
+    "purpose": "Map source code relationships",
+    "status": "planned"
+  },
+  {
+    "id": 78,
+    "name": "Research Intelligence",
+    "purpose": "Organise permitted technical research",
+    "status": "planned"
+  },
+  {
+    "id": 79,
+    "name": "Engineering Reasoning Engine",
+    "purpose": "Evaluate architectural alternatives",
+    "status": "planned"
+  },
+  {
+    "id": 80,
+    "name": "Verification Intelligence",
+    "purpose": "Distinguish evidence from assumptions",
+    "status": "planned"
+  },
+  {
+    "id": 81,
+    "name": "Universal Test Forge",
+    "purpose": "Generate automated tests",
+    "status": "planned"
+  },
+  {
+    "id": 82,
+    "name": "Performance Observatory",
+    "purpose": "Measure application performance",
+    "status": "planned"
+  },
+  {
+    "id": 83,
+    "name": "Optimisation Laboratory",
+    "purpose": "Benchmark alternative implementations",
+    "status": "planned"
+  },
+  {
+    "id": 84,
+    "name": "Regression Intelligence",
+    "purpose": "Detect software regressions",
+    "status": "planned"
+  },
+  {
+    "id": 85,
+    "name": "Defensive Code Auditor",
+    "purpose": "Review authorised code for defensive improvements",
+    "status": "planned"
+  },
+  {
+    "id": 86,
+    "name": "Supply Chain Guardian",
+    "purpose": "Review dependency provenance",
+    "status": "planned"
+  },
+  {
+    "id": 87,
+    "name": "Permission Sandbox",
+    "purpose": "Enforce scoped execution permissions",
+    "status": "planned"
+  },
+  {
+    "id": 88,
+    "name": "Reliability Simulator",
+    "purpose": "Model isolated component failures",
+    "status": "planned"
+  },
+  {
+    "id": 89,
+    "name": "Accessibility Intelligence",
+    "purpose": "Evaluate interface accessibility",
+    "status": "planned"
+  },
+  {
+    "id": 90,
+    "name": "Formal Verification Lab",
+    "purpose": "Verify selected mathematical properties",
+    "status": "planned"
+  },
+  {
+    "id": 91,
+    "name": "Mathematics Engine",
+    "purpose": "Perform mathematical computation",
+    "status": "planned"
+  },
+  {
+    "id": 92,
+    "name": "Scientific Simulation Studio",
+    "purpose": "Run numerical simulations",
+    "status": "planned"
+  },
+  {
+    "id": 93,
+    "name": "Robotics Digital Twin",
+    "purpose": "Simulate virtual robotics systems",
+    "status": "planned"
+  },
+  {
+    "id": 94,
+    "name": "Computer Vision Intelligence",
+    "purpose": "Analyse images and spatial data",
+    "status": "planned"
+  },
+  {
+    "id": 95,
+    "name": "Data Intelligence Fabric",
+    "purpose": "Transform and validate datasets",
+    "status": "planned"
+  },
+  {
+    "id": 96,
+    "name": "Workflow Compiler",
+    "purpose": "Represent reproducible workflows",
+    "status": "planned"
+  },
+  {
+    "id": 97,
+    "name": "Resource Intelligence",
+    "purpose": "Measure computing resource requirements",
+    "status": "planned"
+  },
+  {
+    "id": 98,
+    "name": "Documentation Genesis",
+    "purpose": "Generate project documentation",
+    "status": "planned"
+  },
+  {
+    "id": 99,
+    "name": "Project Recovery Engine",
+    "purpose": "Manage recovery checkpoints",
+    "status": "planned"
+  },
+  {
+    "id": 100,
+    "name": "Universal Tool Foundry",
+    "purpose": "Register and validate engineering plugins",
+    "status": "planned"
+  }
+]
