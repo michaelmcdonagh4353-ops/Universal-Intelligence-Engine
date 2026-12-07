@@ -98,6 +98,16 @@ fn main() {
                 eprintln!("String inspection failed: {error}"); std::process::exit(1);
             }
         }
+        Some("wasm-sections") => {
+            if args.len() != 3 {
+                eprintln!("Usage: uie wasm-sections MODULE");
+                std::process::exit(2);
+            }
+            if let Err(error) = run_python("wasm-sections", &args[2..3]) {
+                eprintln!("WebAssembly inspection failed: {error}");
+                std::process::exit(1);
+            }
+        }
         Some("sections") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie sections PE_OR_ELF_FILE");
