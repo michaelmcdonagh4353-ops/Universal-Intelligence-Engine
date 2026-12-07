@@ -12,7 +12,10 @@
     "id": 2,
     "name": "Source Discovery Engine",
     "purpose": "Catalogue licensed source repositories and documentation",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Local source and documentation manifest discovery",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 002"
   },
   {
     "id": 3,
@@ -34,7 +37,7 @@
     "name": "Dependency Genome",
     "purpose": "Catalogue project dependencies and licenses",
     "status": "partial",
-    "working_functionality": "Python project dependency inventory",
+    "working_functionality": "Declared dependency inventory for pyproject.toml, Cargo.toml and package.json (no resolution, license checks or install)",
     "runtime": "Python 3.11+",
     "command": "engineering_extra.py 005"
   },
@@ -57,7 +60,10 @@
     "id": 8,
     "name": "Technology Fingerprint",
     "purpose": "Classify technologies from authorised project metadata",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Project manifest technology fingerprinting",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 008"
   },
   {
     "id": 9,
@@ -162,13 +168,19 @@
     "id": 23,
     "name": "Bytecode Explorer",
     "purpose": "Inspect supported intermediate representations",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python module bytecode opcode inventory",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 023"
   },
   {
     "id": 24,
     "name": "Crash Reconstruction Lab",
     "purpose": "Analyse supplied crash reports",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Crash-log error marker extraction",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 024"
   },
   {
     "id": 25,
@@ -192,7 +204,10 @@
     "id": 28,
     "name": "Software Time Capsule",
     "purpose": "Preserve development environments",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Local file SHA-256 preservation manifest",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 028"
   },
   {
     "id": 29,
@@ -337,7 +352,10 @@
     "id": 49,
     "name": "Geometry Optimiser",
     "purpose": "Simplify geometry and generate LODs",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Exact duplicate 3D vertex deduplication",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 049"
   },
   {
     "id": 50,
@@ -349,7 +367,10 @@
     "id": 51,
     "name": "Backend Genesis",
     "purpose": "Design backend services",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Basic OpenAPI service contract generator",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 051"
   },
   {
     "id": 52,
@@ -409,7 +430,10 @@
     "id": 60,
     "name": "Deployment Intelligence",
     "purpose": "Package applications for deployment",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Basic Dockerfile generator",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 060"
   },
   {
     "id": 61,
@@ -525,13 +549,19 @@
     "id": 78,
     "name": "Research Intelligence",
     "purpose": "Organise permitted technical research",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Source URL de-duplication",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 078"
   },
   {
     "id": 79,
     "name": "Engineering Reasoning Engine",
     "purpose": "Evaluate architectural alternatives",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "User-weighted engineering decision matrix",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 079"
   },
   {
     "id": 80,
@@ -570,7 +600,10 @@
     "id": 85,
     "name": "Defensive Code Auditor",
     "purpose": "Review authorised code for defensive improvements",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Python AST defensive lint checks",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 085"
   },
   {
     "id": 86,
@@ -629,7 +662,10 @@
     "id": 93,
     "name": "Robotics Digital Twin",
     "purpose": "Simulate virtual robotics systems",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Differential-drive robot kinematics",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 093"
   },
   {
     "id": 94,
@@ -650,7 +686,10 @@
     "id": 96,
     "name": "Workflow Compiler",
     "purpose": "Represent reproducible workflows",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Dependency DAG parallel-stage compilation",
+    "runtime": "Python 3.11+",
+    "command": "engineering_four.py 096"
   },
   {
     "id": 97,
