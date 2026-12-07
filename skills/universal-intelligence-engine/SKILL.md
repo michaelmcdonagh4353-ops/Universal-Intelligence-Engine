@@ -66,3 +66,7 @@ Run `python3 scripts/engineering_next.py test` for the deterministic acceptance 
 ## Unified tool command
 
 Run `python3 scripts/uie_tools.py status` to see all 100 capabilities and progress; `python3 scripts/uie_tools.py list` for their descriptions; `python3 scripts/uie_tools.py run 032 '[0,0,2,3]'` to execute one bounded operation; or `python3 scripts/uie_tools.py test` to validate the available operations. These are not the full proposed engines; check each capability's scope before use.
+
+## Fourth set of engineering operations
+
+`python3 scripts/engineering_four.py test` exercises thirteen additional functions. IDs 002, 008, 023, 024, 028, 049, 051, 060, 078, 079, 085, 093 and 096 provide bounded analysis, simulation and document generation. They are also available through the unified CLI and MCP server. Python 3.11+ required.
