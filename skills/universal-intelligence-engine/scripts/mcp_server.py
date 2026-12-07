@@ -18,6 +18,7 @@ import source_report
 import investigate
 import sections_report
 import project_report
+import js_report
 import dependency_inventory
 import strings_report
 import wasm_sections
