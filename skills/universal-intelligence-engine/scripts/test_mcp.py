@@ -164,3 +164,32 @@ with tempfile.TemporaryDirectory() as tmp:
     bad = subprocess.run([sys.executable,str(script)],input=json.dumps(msg)+"\n",capture_output=True,text=True,timeout=15,env=workspace_env)
     assert json.loads(bad.stdout)["result"]["isError"]
 print("PASS: MCP project inventory scoped access")
+
+with tempfile.TemporaryDirectory() as workspace:
+    import struct
+    pe = pathlib.Path(workspace) / "sample.exe"
+    image = bytearray(256)
+    image[:2] = b"MZ"
+    struct.pack_into("<I", image, 60, 64)
+    image[64:68] = b"PE\0\0"
+    struct.pack_into("<HHIIIHH", image, 68, 0x8664, 1, 0, 0, 0, 0, 0)
+    image[88:96] = b".text\0\0\0"
+    struct.pack_into("<IIII", image, 96, 8, 4096, 8, 128)
+    pe.write_bytes(image)
+    query = {"jsonrpc":"2.0","id":20,"method":"tools/call",
+             "params":{"name":"uie_sections","arguments":{"arguments":[str(pe)]}}}
+    env = os.environ.copy()
+    env["UIE_WORKSPACE"] = workspace
+    response = subprocess.run([sys.executable,str(script)],input=json.dumps(query)+"\n",
+                              capture_output=True,text=True,timeout=15,env=env)
+    assert response.returncode == 0, response.stderr
+    data = json.loads(response.stdout)["result"]
+    assert not data["isError"], data
+    report = json.loads(data["content"][0]["text"])
+    assert report["analysis"]["sections"][0]["name"] == ".text"
+    env["UIE_WORKSPACE"] = str(script.parent)
+    rejected = subprocess.run([sys.executable,str(script)],input=json.dumps(query)+"\n",
+                              capture_output=True,text=True,timeout=15,env=env)
+    assert rejected.returncode == 0
+    assert json.loads(rejected.stdout)["result"]["isError"]
+print("PASS: MCP ELF/PE section header access respects workspace scope")
