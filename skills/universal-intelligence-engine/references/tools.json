@@ -359,19 +359,28 @@
     "id": 41,
     "name": "Reality Renderer",
     "purpose": "Coordinate physically based rendering",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Lambertian diffuse lighting calculation, not a full renderer",
+    "command": "engineering_six.py 041",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 42,
     "name": "Asset Genesis",
     "purpose": "Generate original digital assets",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Asset manifest and missing reference validation",
+    "command": "engineering_six.py 042",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 43,
     "name": "Spatial Reconstruction",
     "purpose": "Reconstruct permitted spatial references",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "3D scene graph positional and parent-reference checks",
+    "command": "engineering_six.py 043",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 44,
@@ -386,13 +395,19 @@
     "id": 45,
     "name": "Shader Forge",
     "purpose": "Develop graphics shaders",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Simple unlit GLSL shader scaffold, not full PBR",
+    "command": "engineering_six.py 045",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 46,
     "name": "City Genesis",
     "purpose": "Generate cities from licensed mapping data",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Procedural abstract city grid and building placements",
+    "command": "engineering_six.py 046",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 47,
@@ -406,7 +421,10 @@
     "id": 48,
     "name": "Atmosphere Simulator",
     "purpose": "Simulate atmospheric effects",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Exponential atmosphere density and horizon approximation",
+    "command": "engineering_six.py 048",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 49,
@@ -421,7 +439,10 @@
     "id": 50,
     "name": "Virtual Cinematographer",
     "purpose": "Generate virtual camera sequences",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Camera forward vector and field-of-view validation",
+    "command": "engineering_six.py 050",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 51,
@@ -436,7 +457,10 @@
     "id": 52,
     "name": "Frontend Architect",
     "purpose": "Generate application interfaces",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Frontend component interface inventory",
+    "command": "engineering_six.py 052",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 53,
@@ -460,13 +484,19 @@
     "id": 55,
     "name": "Distributed Fabric",
     "purpose": "Design distributed services",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Static node-capacity distribution calculation",
+    "command": "engineering_six.py 055",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 56,
     "name": "Event Stream Engine",
     "purpose": "Process application events",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Time-window event aggregation",
+    "command": "engineering_six.py 056",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 57,
@@ -481,13 +511,19 @@
     "id": 58,
     "name": "Identity Architecture",
     "purpose": "Implement application authentication",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Static role-membership comparison, not authentication",
+    "command": "engineering_six.py 058",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 59,
     "name": "Build Matrix",
     "purpose": "Coordinate supported build configurations",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Cross-platform build variant matrix only",
+    "command": "engineering_six.py 059",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 60,
@@ -508,13 +544,19 @@
     "id": 62,
     "name": "Virtual Hardware Lab",
     "purpose": "Simulate documented hardware",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Nominal hardware specification calculator, no emulation",
+    "command": "engineering_six.py 062",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 63,
     "name": "Instruction Simulator",
     "purpose": "Simulate supported instruction sets",
-    "status": "planned"
+    "status": "partial",
+    "working_functionality": "Tiny arithmetic instruction interpreter only",
+    "command": "engineering_six.py 063",
+    "runtime": "Python 3.11+"
   },
   {
     "id": 64,
