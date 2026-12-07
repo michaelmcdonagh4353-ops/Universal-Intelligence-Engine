@@ -6,6 +6,7 @@ import subprocess
 import sys
 import os
 import tempfile
+import zipfile
 
 script = pathlib.Path(__file__).with_name("mcp_server.py")
 requests = [
@@ -60,4 +61,26 @@ with tempfile.TemporaryDirectory() as tmp:
                              capture_output=True,text=True,timeout=15,env=workspace_env)
     assert blocked.returncode == 0
     assert json.loads(blocked.stdout)["result"]["isError"]
-print("PASS: MCP protocol, binary reporting, workspace allow/deny")
+with tempfile.TemporaryDirectory() as tmp:
+    archive_path = pathlib.Path(tmp) / "safe.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("safe.txt", "test")
+    workspace_env["UIE_WORKSPACE"] = tmp
+    archive_request = {"jsonrpc": "2.0", "id": 9, "method": "tools/call",
+                       "params": {"name": "uie_archive_audit",
+                                  "arguments": {"arguments": [str(archive_path)]}}}
+    allowed_archive = subprocess.run([sys.executable, str(script)],
+                                    input=json.dumps(archive_request)+"\n",
+                                    capture_output=True, text=True, timeout=15, env=workspace_env)
+    assert allowed_archive.returncode == 0, allowed_archive.stderr
+    result = json.loads(allowed_archive.stdout)["result"]
+    assert not result["isError"], result
+    audit = json.loads(result["content"][0]["text"])
+    assert audit["entry_count"] == 1 and not audit["needs_review"]
+    workspace_env["UIE_WORKSPACE"] = str(script.parent)
+    denied_archive = subprocess.run([sys.executable, str(script)],
+                                   input=json.dumps(archive_request)+"\n",
+                                   capture_output=True, text=True, timeout=15, env=workspace_env)
+    assert denied_archive.returncode == 0
+    assert json.loads(denied_archive.stdout)["result"]["isError"]
+print("PASS: MCP protocol, binary reporting, archive audit and workspace boundaries")
