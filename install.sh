@@ -36,6 +36,7 @@ cp "$ROOT/skills/universal-intelligence-engine/scripts/source_report.py" "$DEST/
 cp "$ROOT/skills/universal-intelligence-engine/scripts/investigate.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/project_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/js_report.py" "$DEST/scripts/"
+cp "$ROOT/skills/universal-intelligence-engine/scripts/javascript_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/dependency_inventory.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/sections_report.py" "$DEST/scripts/"
 cp "$ROOT/skills/universal-intelligence-engine/scripts/strings_report.py" "$DEST/scripts/"
