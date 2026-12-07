@@ -20,6 +20,7 @@ jobs:
       - run: python3 skills/universal-intelligence-engine/scripts/binary_report.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/archive_audit.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/binary_compare.py --test
+      - run: python3 skills/universal-intelligence-engine/scripts/source_report.py --test
       - run: cargo run --locked -- report README.md
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_next.py test
@@ -39,6 +40,7 @@ jobs:
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" run 032 "[0,0,2,3]"
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" status
           python3 "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/archive_audit.py" --test
+          "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" source-report "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/source_report.py"
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" report "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie"
       - name: Verify installed skill on Windows
         if: runner.os == 'Windows'
@@ -54,3 +56,5 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Installed binary report failed" }
           python "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/archive_audit.py" --test
           if ($LASTEXITCODE -ne 0) { throw "Installed archive audit failed" }
+          & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" source-report "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/source_report.py"
+          if ($LASTEXITCODE -ne 0) { throw "Installed source report failed" }
