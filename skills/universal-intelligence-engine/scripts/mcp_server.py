@@ -66,7 +66,7 @@ def check_workspace(ident, arguments):
         if ident not in DIR_ARGS and not destination.is_file():
             raise ValueError("Expected a file")
 
-OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS, "binary_report":binary_report.inspect_file, "archive_audit":archive_audit.audit_archive, "binary_compare":binary_compare.compare_files, "source_report":source_report.report, "investigate":investigate.investigate, "sections":sections_report.section_report, "electron_report":javascript_report.scan, "scan_project":project_report.scan, "strings_report":strings_report.index_strings, "wasm_sections":wasm_sections.section_report}
+OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS, "binary_report":binary_report.inspect_file, "archive_audit":archive_audit.audit_archive, "binary_compare":binary_compare.compare_files, "source_report":source_report.report, "investigate":investigate.investigate, "sections":sections_report.section_report, "electron_report":javascript_report.scan, "scan_project":project_report.scan, "dependency_inventory":dependency_inventory.inventory, "strings_report":strings_report.index_strings, "wasm_sections":wasm_sections.section_report}
 
 def response(request_id, result=None, error=None):
     envelope = {"jsonrpc": "2.0", "id": request_id}
