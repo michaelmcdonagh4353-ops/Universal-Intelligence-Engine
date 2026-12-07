@@ -11,7 +11,6 @@ import archive_audit
 import binary_report
 import source_report
 import sections_report
-import sections_report
 
 MAX_FILE_SIZE = 1024 * 1024 * 1024
 
@@ -26,11 +25,6 @@ def investigate(path, include_entries=False):
     if target.suffix.lower() == ".py":
         analyses["python_source"]=source_report.report(str(target))
     format_name=core["analysis"].get("format","")
-    if format_name in ("ELF", "PE") and core["analysis"].get("valid_header"):
-        try:
-            analyses["sections"]=sections_report.section_report(str(target))["analysis"]
-        except ValueError as exc:
-            analyses["sections"]={"available":False,"reason":str(exc)}
     if format_name in ("ELF", "PE") and core["analysis"].get("valid_header"):
         try:
             analyses["sections"]=sections_report.section_report(str(target))["analysis"]
@@ -74,7 +68,6 @@ def selftest():
         data.write_bytes(b"\0asm"+(1).to_bytes(4,"little"))
         assert investigate(data)["analyses"]["file"]["format"]=="WebAssembly"
         assert investigate(data)==investigate(data)
-        sections_report.selftest()
         sections_report.selftest()
     print("PASS: unified investigation for Python, ZIP archives and WebAssembly")
 
