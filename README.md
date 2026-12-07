@@ -116,3 +116,9 @@ A claim of outperforming another tool requires reproducible benchmark datasets, 
 `uie investigate FILE` generates a structured read-only report with the file's SHA-256 digest and available format metadata. Python files additionally receive an AST definition/call report; ZIP and APK files receive an archive risk-marker audit. No input is executed or extracted. `uie investigate FILE` is also available through the workspace-scoped MCP tool `uie_investigate`.
 
 The implementation currently focuses on deterministic static analysis. It does not reproduce commercial reverse-engineering products, decrypt DRM, reconstruct full original source, or guarantee application-level equivalence. Full advanced engines in the capability catalogue remain outside this release's verified scope.
+
+## Read-only project-wide scan
+
+Run \`uie scan-project DIRECTORY\` to build a deterministic JSON inventory of a local project. It records file SHA-256 digests, Python source-code metrics and a project inventory hash. It excludes common generated folders and symlinks, and limits the scan to 500 files, 128 MiB overall and 8 MiB per file. The equivalent MCP operation is \`uie_scan_project\`, restricted to \`UIE_WORKSPACE\`.
+
+The project scanner does not analyse executable behaviour, run code, perform vulnerability exploitation or replace specialised reverse-engineering tools. The 100 registered capability areas are still mostly partial implementations.
