@@ -11,9 +11,10 @@ import engineering_four
 
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
+DIR_ARGS = {"002", "008", "028"}
 FILE_ARGS = {"001":[0], "003":[0], "005":[0], "015":[0,1], "053":[0],
-             "077":[0], "086":[0], "095":[0], "098":[0], "002":[0], "008":[0], "023":[0], "024":[0],
-             "028":[0], "085":[0]}
+             "077":[0], "086":[0], "095":[0], "098":[0], "002":[0],
+             "008":[0], "023":[0], "024":[0], "028":[0], "085":[0]}
 
 def check_workspace(ident, arguments):
     if ident not in FILE_ARGS:
@@ -25,12 +26,18 @@ def check_workspace(ident, arguments):
     if not root.is_dir():
         raise ValueError("UIE_WORKSPACE must be an existing directory")
     for position in FILE_ARGS[ident]:
+        if position >= len(arguments):
+            raise ValueError("Missing file or directory argument")
         requested = arguments[position]
         if not isinstance(requested, str):
             raise ValueError("File paths must be strings")
         destination = pathlib.Path(requested).expanduser().resolve(strict=True)
-        if not destination.is_relative_to(root) or not destination.is_file():
-            raise ValueError("File path is outside UIE_WORKSPACE")
+        if not destination.is_relative_to(root):
+            raise ValueError("Path outside UIE_WORKSPACE")
+        if ident in DIR_ARGS and not destination.is_dir():
+            raise ValueError("Expected a directory")
+        if ident not in DIR_ARGS and not destination.is_file():
+            raise ValueError("Expected a file")
 
 OPERATIONS = {**engineering.TOOLS, **{k:v for k,v in engineering_extra.TOOLS.items() if k != "099"}, **engineering_next.TOOLS, **engineering_four.TOOLS}
 
