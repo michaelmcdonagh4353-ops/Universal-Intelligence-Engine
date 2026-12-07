@@ -2,6 +2,7 @@
 """Unified command interface for the Universal Intelligence Engine Python tools."""
 import argparse
 import json
+import sqlite3
 import pathlib
 import sys
 
@@ -153,7 +154,7 @@ def main():
         else:
             selftest()
     except (ValueError, TypeError, OSError, SyntaxError, KeyError, OverflowError,
-            ZeroDivisionError, json.JSONDecodeError) as exc:
+            ZeroDivisionError, sqlite3.Error) as exc:
         print("UIE error: " + str(exc), file=sys.stderr)
         sys.exit(1)
 

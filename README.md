@@ -67,7 +67,7 @@ The installer builds and tests the Rust CLI and copies Python tools, the skill d
 UIE_WORKSPACE="$PWD" python3 skills/universal-intelligence-engine/scripts/mcp_server.py
 ```
 
-Configure an MCP client to launch that executable and set UIE_WORKSPACE to an authorised project directory. Local-file operations check workspace bounds. The backup-writing operation 099 is not exposed through MCP.
+Configure an MCP client to launch that executable and set UIE_WORKSPACE to an authorised project directory. Local-file operations check workspace bounds. The backup-writing operation 099 is not exposed through MCP. The stdio server rejects request lines over 8 MiB and limits tool results to 4 MB before wrapping them in JSON-RPC.
 
 Use `uie report FILE` to generate a read-only, SHA-256-backed file-format report for ELF, PE, Mach-O, WebAssembly, ZIP and APK files. It reads file metadata without running or extracting executables. The MCP tool `uie_binary_report` requires the file to be inside `UIE_WORKSPACE`. This operation is more informative than the original header-only file identifier, but is not a full disassembler or decompiler.
 

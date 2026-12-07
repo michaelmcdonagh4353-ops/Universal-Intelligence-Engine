@@ -3,6 +3,7 @@
 import json
 import sys
 import os
+import sqlite3
 import pathlib
 import engineering
 import engineering_extra
@@ -24,12 +25,15 @@ import dependency_inventory
 import strings_report
 import wasm_sections
 
+MAX_REQUEST_BYTES = 8 * 1024 * 1024
+MAX_RESULT_BYTES = 4_000_000
+
 # Backup creation is deliberately not exposed to agents.
 # File inspection is scoped to UIE_WORKSPACE, configured by the operator.
 DIR_ARGS = {"002", "008", "028", "electron_report", "scan_project", "dependency_inventory", "js_report"}
 LIST_FILE_ARGS = {"027":0}
 FILE_ARGS = {"001":[0], "003":[0], "005":[0], "015":[0,1], "053":[0],
-             "077":[0], "086":[0], "095":[0], "098":[0], "002":[0],
+             "077":[0], "086":[0], "095":[0], "098":[0], "100":[0], "002":[0],
              "008":[0], "023":[0], "024":[0], "028":[0], "085":[0], "075":[0], "004":[0], "021":[0], "022":[0], "026":[0], "binary_report":[0], "archive_audit":[0], "binary_compare":[0,1], "source_report":[0], "investigate":[0], "sections":[0], "electron_report":[0], "scan_project":[0], "dependency_inventory":[0], "js_report":[0], "strings_report":[0], "wasm_sections":[0]}
 
 def check_workspace(ident, arguments):
@@ -74,7 +78,7 @@ def response(request_id, result=None, error=None):
         envelope["error"] = error
     else:
         envelope["result"] = result
-    sys.stdout.write(json.dumps(envelope, ensure_ascii=False, allow_nan=False) + "\n")
+    sys.stdout.write(json.dumps(envelope, ensure_ascii=True, allow_nan=False) + "\n")
     sys.stdout.flush()
 
 def dispatch(request):
@@ -103,13 +107,17 @@ def dispatch(request):
         ]})
         return
     if method == "tools/call":
-        params = request.get("params") or {}
-        name = params.get("name", "")
+        params = request.get("params", {})
+        if not isinstance(params, dict) or not isinstance(params.get("name"), str):
+            response(request_id, error={"code":-32602, "message":"Expected tool call parameters with a string name"})
+            return
+        name = params["name"]
         ident = name.removeprefix("uie_")
         if name != "uie_" + ident or ident not in OPERATIONS:
             response(request_id, {"content": [{"type":"text","text":"Unknown tool"}], "isError":True})
             return
-        arguments = (params.get("arguments") or {}).get("arguments")
+        tool_arguments = params.get("arguments")
+        arguments = tool_arguments.get("arguments") if isinstance(tool_arguments, dict) else None
         if not isinstance(arguments, list) or len(arguments) > 12:
             response(request_id, {"content": [{"type":"text","text":"Expected argument array of at most 12 values"}], "isError":True})
             return
@@ -117,26 +125,37 @@ def dispatch(request):
             check_workspace(ident, arguments)
             result = OPERATIONS[ident](*arguments)
             value = json.dumps(result, ensure_ascii=False, allow_nan=False)
-            if len(value) > 4000000:
+            if len(value.encode("utf-8")) > MAX_RESULT_BYTES:
                 raise ValueError("Result exceeds 4 MB limit")
             response(request_id, {"content": [{"type":"text","text":value}], "isError":False})
-        except (ValueError, TypeError, OSError, SyntaxError, KeyError, OverflowError, ZeroDivisionError) as exc:
+        except (ValueError, TypeError, OSError, SyntaxError, KeyError, OverflowError, ZeroDivisionError, sqlite3.Error) as exc:
             response(request_id, {"content": [{"type":"text","text":str(exc)}], "isError":True})
         return
     if request_id is not None:
         response(request_id, error={"code":-32601, "message":"Method not found"})
 
+def reject_nonfinite(token):
+    raise ValueError("Non-finite JSON numbers are not permitted")
+
+
 def main():
-    for line in sys.stdin:
+    stream = sys.stdin.buffer
+    while line := stream.readline(MAX_REQUEST_BYTES + 1):
+        if len(line) > MAX_REQUEST_BYTES:
+            while line and not line.endswith(b"\n"):
+                line = stream.readline(65536)
+            response(None, error={"code":-32600, "message":"Request exceeds 8 MiB limit"})
+            continue
         if not line.strip():
             continue
         try:
-            request = json.loads(line)
+            request = json.loads(line.decode("utf-8"), parse_constant=reject_nonfinite)
             if not isinstance(request, dict):
-                raise ValueError("Expected JSON object")
+                response(None, error={"code":-32600, "message":"Expected JSON object"})
+                continue
             dispatch(request)
-        except (json.JSONDecodeError, ValueError, TypeError) as exc:
-            response(None, error={"code":-32700,"message":str(exc)})
+        except (ValueError, TypeError, RecursionError) as exc:
+            response(None, error={"code":-32700, "message":str(exc)})
 
 if __name__ == "__main__":
     main()

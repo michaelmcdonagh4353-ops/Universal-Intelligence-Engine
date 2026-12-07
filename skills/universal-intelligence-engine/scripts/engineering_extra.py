@@ -131,7 +131,7 @@ def world_architect(width, height, seed):
 
 def database_intelligence(path):
     p = existing_file(path)
-    uri = "file:" + str(p).replace("?", "%3F").replace("#", "%23") + "?mode=ro"
+    uri = p.as_uri() + "?mode=ro"
     con = sqlite3.connect(uri, uri=True)
     try:
         rows = con.execute("SELECT name, type, sql FROM sqlite_master WHERE type IN ('table','view') ORDER BY name").fetchall()

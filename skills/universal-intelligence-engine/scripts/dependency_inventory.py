@@ -16,6 +16,7 @@ def inventory(directory):
             record=json.loads(content) if name=="package.json" else tomllib.loads(content.decode("utf-8"))
         except (json.JSONDecodeError,UnicodeError,tomllib.TOMLDecodeError) as exc:
             raise ValueError(f"Invalid {name}") from exc
+        if not isinstance(record,dict):raise ValueError(f"Expected an object in {name}")
         manifests.append({"file":name,"sha256":hashlib.sha256(content).hexdigest()})
         if name=="package.json":
             for group in ("dependencies","devDependencies","peerDependencies","optionalDependencies"):
@@ -28,13 +29,17 @@ def inventory(directory):
                 deps=record.get(group,{})
                 if not isinstance(deps,dict):raise ValueError("Invalid Cargo dependency group")
                 for package,spec in sorted(deps.items()):
+                    if not isinstance(spec,(str,dict)):raise ValueError("Invalid Cargo dependency requirement")
                     components.append({"ecosystem":"cargo","name":package,
                                        "requirement":spec if isinstance(spec,str) else spec.get("version","unspecified"),
                                        "group":group})
         else:
             project=record.get("project",{})
+            if not isinstance(project,dict):raise ValueError("Invalid Python project table")
+            optional=project.get("optional-dependencies",{})
+            if not isinstance(optional,dict):raise ValueError("Invalid Python optional dependencies table")
             for group,deps in [("dependencies",project.get("dependencies",[])),
-                               *sorted(project.get("optional-dependencies",{}).items())]:
+                               *sorted(optional.items())]:
                 if not isinstance(deps,list):raise ValueError("Invalid Python dependency group")
                 for spec in deps:
                     components.append({"ecosystem":"python","requirement":str(spec),"group":group})
