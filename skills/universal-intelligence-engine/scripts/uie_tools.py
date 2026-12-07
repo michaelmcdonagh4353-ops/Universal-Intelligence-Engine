@@ -18,8 +18,6 @@ import binary_compare
 import source_report
 import investigate
 import project_report
-import project_report
-import project_report
 
 TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -51,8 +49,6 @@ def selftest():
     binary_compare.selftest()
     source_report.selftest()
     investigate.selftest()
-    project_report.selftest()
-    project_report.selftest()
     project_report.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
     assert engineering.stats([1,2,3])["mean"] == 2
@@ -86,12 +82,8 @@ def main():
     source.add_argument("path", help="Python file")
     inquiry = commands.add_parser("investigate", help="Unified read-only file investigation")
     inquiry.add_argument("path", help="Local file")
-    project = commands.add_parser("project-report", help="Read-only project source inventory")
-    project.add_argument("directory", help="Local project directory")
-    project = commands.add_parser("scan-project", help="Read-only project-wide source and file inventory")
-    project.add_argument("path", help="Local project directory")
-    proj = commands.add_parser("scan-project", help="Read-only bounded project inventory")
-    proj.add_argument("directory", help="Local directory")
+    project = commands.add_parser("scan-project", help="Read-only bounded project inventory")
+    project.add_argument("directory", help="Local directory to scan")
     runner = commands.add_parser("run", help="Execute one bounded engineering operation")
     runner.add_argument("id", help="Capability ID, such as 032")
     runner.add_argument("arguments", help="JSON array containing operation arguments")
@@ -108,10 +100,6 @@ def main():
                               "executable_python_operations":len(TOOLS),
                               "statuses":statuses}, indent=2))
         elif args.command == "scan-project":
-            print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
-        elif args.command == "scan-project":
-            print(json.dumps(project_report.scan(args.path), indent=2, sort_keys=True))
-        elif args.command == "project-report":
             print(json.dumps(project_report.scan(args.directory), indent=2, sort_keys=True))
         elif args.command == "investigate":
             print(json.dumps(investigate.investigate(args.path), indent=2, sort_keys=True))
