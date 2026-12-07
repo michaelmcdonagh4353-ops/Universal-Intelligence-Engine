@@ -15,6 +15,7 @@ import engineering_seven
 import binary_report
 import archive_audit
 import binary_compare
+import source_report
 
 TOOLS = {**engineering.TOOLS, **engineering_extra.TOOLS, **engineering_next.TOOLS, **engineering_four.TOOLS, **engineering_five.TOOLS, **engineering_six.TOOLS, **engineering_seven.TOOLS}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -44,6 +45,7 @@ def selftest():
     binary_report.selftest()
     archive_audit.selftest()
     binary_compare.selftest()
+    source_report.selftest()
     assert engineering.physics(0,0,2,3)["position"] == 9
     assert engineering.stats([1,2,3])["mean"] == 2
     assert len(engineering.terrain(4,5,0.1)) == 5
@@ -72,6 +74,8 @@ def main():
     comparator = commands.add_parser("compare", help="Read-only local binary difference report")
     comparator.add_argument("left", help="First file")
     comparator.add_argument("right", help="Second file")
+    source = commands.add_parser("source-report", help="Read-only Python call-relationship and AST report")
+    source.add_argument("path", help="Python file")
     runner = commands.add_parser("run", help="Execute one bounded engineering operation")
     runner.add_argument("id", help="Capability ID, such as 032")
     runner.add_argument("arguments", help="JSON array containing operation arguments")
@@ -87,6 +91,8 @@ def main():
             print(json.dumps({"registered":len(items),
                               "executable_python_operations":len(TOOLS),
                               "statuses":statuses}, indent=2))
+        elif args.command == "source-report":
+            print(json.dumps(source_report.report(args.path), indent=2, sort_keys=True))
         elif args.command == "compare":
             print(json.dumps(binary_compare.compare_files(args.left, args.right), indent=2, sort_keys=True))
         elif args.command == "audit-archive":
