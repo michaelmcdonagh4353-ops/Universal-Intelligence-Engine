@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bounded read-only project inventory."""
 import argparse,hashlib,json,pathlib,tempfile
-import binary_report,source_report,archive_audit,archive_audit,zipfile
+import binary_report,source_report,archive_audit,zipfile
 SKIP={".git","node_modules","target",".venv","venv","__pycache__","dist","build"}
 def scan(directory,limit=500):
  root=pathlib.Path(directory).expanduser().resolve(strict=True)
@@ -28,11 +28,6 @@ def scan(directory,limit=500):
   if p.suffix==".py":
    try:entry["python"]=source_report.report(p)["metrics"]
    except (SyntaxError,UnicodeError,ValueError) as e:entry["parse_error"]=str(e)[:150]
-  if p.suffix.lower() in (".zip",".apk",".whl"):
-   try:
-    report=archive_audit.audit_archive(p)
-    entry["archive"]={"entries":report["entry_count"],"needs_review":report["needs_review"],"issues":report["issues"][:20]}
-   except (ValueError,OSError) as e:entry["archive_error"]=str(e)[:160]
   entries.append(entry)
  return {"file_count":len(entries),"bytes_inspected":total,"files":entries,"truncated":bool(skipped),
          "inventory_sha256":hashlib.sha256(json.dumps(entries,sort_keys=True).encode()).hexdigest(),
@@ -53,9 +48,10 @@ def selftest():
   archive=pathlib.Path(d)/"data.zip"
   with zipfile.ZipFile(archive,"w") as z:z.writestr("data.txt","hello")
   plus=scan(d)
-  assert plus["file_count"]==2
-  assert plus["files"][0]["archive"]["entries"]==1
-  assert plus["files"][0]["archive"]["needs_review"] is False
+  assert plus["file_count"]==3
+  safe=next(item for item in plus["files"] if item["path"]=="data.zip")
+  assert safe["archive"]["entries"]==1
+  assert safe["archive"]["needs_review"] is False
   excluded=pathlib.Path(d)/"node_modules"
   excluded.mkdir()
   (excluded/"ignore.py").write_text("invalid syntax!!!")
