@@ -30,31 +30,35 @@ fn inspect(path: &str) -> io::Result<()> {
     Ok(())
 }
 
-fn python_script() -> io::Result<PathBuf> {
+fn python_script(script_name: &str) -> io::Result<PathBuf> {
     let sibling = env::current_exe()?
         .parent()
-        .map(|p| p.join("uie_tools.py"));
+        .map(|p| p.join(script_name));
     if let Some(ref candidate) = sibling {
         if candidate.is_file() {
             return Ok(candidate.to_owned());
         }
     }
-    let source = PathBuf::from("skills/universal-intelligence-engine/scripts/uie_tools.py");
+    let source = PathBuf::from("skills/universal-intelligence-engine/scripts").join(script_name);
     if source.is_file() {
         return Ok(source);
     }
     Err(io::Error::new(
         io::ErrorKind::NotFound,
-        "uie_tools.py not found beside executable or in project checkout",
+        format!("{script_name} not found beside executable or in project checkout"),
     ))
 }
 
 fn run_python(command: &str, extra: &[String]) -> io::Result<()> {
-    let script = python_script()?;
+    run_python_script("uie_tools.py", Some(command), extra)
+}
+
+fn run_python_script(script_name: &str, command: Option<&str>, extra: &[String]) -> io::Result<()> {
+    let script = python_script(script_name)?;
     let selected = if cfg!(windows) { "python" } else { "python3" };
     let status = Command::new(selected)
         .arg(script)
-        .arg(command)
+        .args(command)
         .args(extra)
         .status()?;
     if !status.success() {
@@ -73,6 +77,16 @@ fn main() {
             let command = args[1].as_str();
             if let Err(error) = run_python(command, &[]) {
                 eprintln!("Engineering command failed: {error}");
+                std::process::exit(1);
+            }
+        }
+        Some("toolbox") => {
+            if args.len() < 3 {
+                eprintln!("Usage: uie toolbox TOOL [JSON_ARGUMENT_ARRAY | -] [--workspace DIRECTORY]");
+                std::process::exit(2);
+            }
+            if let Err(error) = run_python_script("toolbox.py", None, &args[2..]) {
+                eprintln!("Toolbox command failed: {error}");
                 std::process::exit(1);
             }
         }
@@ -210,7 +224,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
     }
 }
 

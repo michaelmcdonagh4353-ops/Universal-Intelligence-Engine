@@ -23,6 +23,8 @@ jobs:
           cargo run --locked -- electron-report .
           cargo run --locked -- dependencies .
           cargo run --locked -- strings README.md
+          cargo run --locked -- toolbox list
+          echo '["1.0.0","2.0.0"]' | cargo run --locked -- toolbox version-compare -
       - run: python3 skills/universal-intelligence-engine/scripts/binary_report.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/archive_audit.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/binary_compare.py --test
@@ -38,6 +40,7 @@ jobs:
       - run: python3 skills/universal-intelligence-engine/scripts/strings_report.py --test
       - run: python3 skills/universal-intelligence-engine/scripts/wasm_sections.py --test
       - run: python3 tests/test_static_parsers.py
+      - run: python3 skills/universal-intelligence-engine/scripts/test_toolbox.py
       - run: cargo run --locked -- report README.md
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_extra.py test
       - run: python3 skills/universal-intelligence-engine/scripts/engineering_next.py test
@@ -55,6 +58,7 @@ jobs:
         shell: bash
         run: |
           bash install.sh "$RUNNER_TEMP/uie-skill-test"
+          "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" toolbox list
           python3 "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" run 032 "[0,0,2,3]"
           "$RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie" status
@@ -68,6 +72,8 @@ jobs:
         shell: pwsh
         run: |
           ./install.ps1 -SkillDirectory "$env:RUNNER_TEMP/uie-skill-test"
+          & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" toolbox list
+          if ($LASTEXITCODE -ne 0) { throw "Installed toolbox invocation failed" }
           python "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie_tools.py" test
           & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" run 032 "[0,0,2,3]"
           if ($LASTEXITCODE -ne 0) { throw "Installed native CLI invocation failed" }
