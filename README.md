@@ -119,6 +119,6 @@ The implementation currently focuses on deterministic static analysis. It does n
 
 ## Read-only project-wide scan
 
-Run \`uie scan-project DIRECTORY\` to build a deterministic JSON inventory of a local project. It records file SHA-256 digests, Python source-code metrics and a project inventory hash. It excludes common generated folders and symlinks, and limits the scan to 500 files, 128 MiB overall and 8 MiB per file. The equivalent MCP operation is \`uie_scan_project\`, restricted to \`UIE_WORKSPACE\`.
+Run `uie scan-project DIRECTORY` to build a deterministic JSON inventory of a local project. It records file SHA-256 digests, Python source-code metrics and a project inventory hash. It excludes common generated folders and symlinks, and limits the scan to 500 files, 128 MiB overall and 8 MiB per file. The equivalent MCP operation is `uie_scan_project`, restricted to `UIE_WORKSPACE`.
 
 The project scanner does not analyse executable behaviour, run code, perform vulnerability exploitation or replace specialised reverse-engineering tools. The 100 registered capability areas are still mostly partial implementations.
