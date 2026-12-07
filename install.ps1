@@ -44,6 +44,7 @@ Copy-Item "skills/universal-intelligence-engine/scripts/source_report.py" "$Dest
 Copy-Item "skills/universal-intelligence-engine/scripts/investigate.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/project_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/js_report.py" "$Destination/scripts/" -Force
+Copy-Item "skills/universal-intelligence-engine/scripts/javascript_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/dependency_inventory.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/sections_report.py" "$Destination/scripts/" -Force
 Copy-Item "skills/universal-intelligence-engine/scripts/strings_report.py" "$Destination/scripts/" -Force
