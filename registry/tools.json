@@ -1,895 +1,995 @@
 [
   {
     "id": 1,
-    "name": "Universal Product Resolver",
-    "purpose": "Identify products from supplied names and metadata",
+    "name": "Local file metadata and SHA-256",
+    "purpose": "Local file metadata and SHA-256",
     "status": "partial",
     "working_functionality": "Local file metadata and SHA-256",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 001"
+    "command": "engineering_extra.py 001",
+    "previous_name": "Universal Product Resolver"
   },
   {
     "id": 2,
-    "name": "Source Discovery Engine",
-    "purpose": "Catalogue licensed source repositories and documentation",
+    "name": "Top-level project file finder",
+    "purpose": "Local source/documentation manifest discovery",
     "status": "partial",
     "working_functionality": "Local source/documentation manifest discovery",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 002"
+    "command": "engineering_four.py 002",
+    "previous_name": "Source Discovery Engine"
   },
   {
     "id": 3,
-    "name": "Architecture Atlas",
-    "purpose": "Map software components and relationships",
+    "name": "Python imports and definitions summary",
+    "purpose": "Python AST architecture summary",
     "status": "partial",
     "working_functionality": "Python AST architecture summary",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 003"
+    "command": "engineering_extra.py 003",
+    "previous_name": "Architecture Atlas"
   },
   {
     "id": 4,
-    "name": "Language Intelligence",
-    "purpose": "Identify programming languages and frameworks",
+    "name": "Source extension classifier",
+    "purpose": "Extension-based source-language identification",
     "status": "partial",
     "working_functionality": "Extension-based source-language identification",
     "command": "engineering_five.py 004",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Language Intelligence"
   },
   {
     "id": 5,
-    "name": "Dependency Genome",
-    "purpose": "Catalogue project dependencies and licenses",
+    "name": "Declared dependency inventory",
+    "purpose": "Declared dependency inventory for pyproject.toml, Cargo.toml and package.json (no resolution, license checks or install)",
     "status": "partial",
     "working_functionality": "Declared dependency inventory for pyproject.toml, Cargo.toml and package.json (no resolution, license checks or install)",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 005"
+    "command": "engineering_extra.py 005",
+    "previous_name": "Dependency Genome"
   },
   {
     "id": 6,
-    "name": "Feature Intelligence",
-    "purpose": "Convert documented features into requirements",
+    "name": "Requirement line extractor",
+    "purpose": "Requirement sentence extraction",
     "status": "partial",
     "working_functionality": "Requirement sentence extraction",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 006"
+    "command": "engineering_next.py 006",
+    "previous_name": "Feature Intelligence"
   },
   {
     "id": 7,
-    "name": "Software Evolution Tracker",
-    "purpose": "Compare software versions",
+    "name": "Keyed object diff",
+    "purpose": "Keyed data structure evolution comparison",
     "status": "partial",
     "working_functionality": "Keyed data structure evolution comparison",
     "command": "engineering_five.py 007",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Software Evolution Tracker"
   },
   {
     "id": 8,
-    "name": "Technology Fingerprint",
-    "purpose": "Classify technologies from authorised project metadata",
+    "name": "Project manifest fingerprint",
+    "purpose": "Top-level project technology fingerprinting",
     "status": "partial",
     "working_functionality": "Top-level project technology fingerprinting",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 008"
+    "command": "engineering_four.py 008",
+    "previous_name": "Technology Fingerprint"
   },
   {
     "id": 9,
-    "name": "Engineering Feasibility Engine",
-    "purpose": "Assess engineering constraints",
+    "name": "Capability availability check",
+    "purpose": "Explicit capability availability check",
     "status": "partial",
     "working_functionality": "Explicit capability availability check",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 009"
+    "command": "engineering_next.py 009",
+    "previous_name": "Engineering Feasibility Engine"
   },
   {
     "id": 10,
-    "name": "Evidence Knowledge Graph",
-    "purpose": "Connect findings and supporting evidence",
+    "name": "Directed graph reachability",
+    "purpose": "Directed graph reachability",
     "status": "partial",
     "working_functionality": "Directed graph reachability",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 010"
+    "command": "engineering_extra.py 010",
+    "previous_name": "Evidence Knowledge Graph"
   },
   {
     "id": 11,
-    "name": "CleanRoom Forge",
-    "purpose": "Independent implementation from permitted specifications",
+    "name": "Feature specification scaffold",
+    "purpose": "Clean-room feature specification scaffold only",
     "status": "partial",
     "working_functionality": "Clean-room feature specification scaffold only",
     "command": "engineering_five.py 011",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "CleanRoom Forge"
   },
   {
     "id": 12,
-    "name": "Web Reconstruction Studio",
-    "purpose": "Build original websites from requirements",
+    "name": "Static HTML page template",
+    "purpose": "Original static HTML page generator, not website cloning",
     "status": "partial",
     "working_functionality": "Original static HTML page generator, not website cloning",
     "command": "engineering_five.py 012",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Web Reconstruction Studio"
   },
   {
     "id": 13,
-    "name": "Application Forge",
-    "purpose": "Generate application architectures",
+    "name": "Application module manifest",
+    "purpose": "Application module architecture manifest",
     "status": "partial",
     "working_functionality": "Application module architecture manifest",
     "command": "engineering_five.py 013",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Application Forge"
   },
   {
     "id": 14,
-    "name": "Game Reconstruction Studio",
-    "purpose": "Implement documented gameplay mechanics",
+    "name": "Discrete character motion calculator",
+    "purpose": "Estimate final speed with a discrete acceleration and friction calculation; does not construct a game or simulate a world.",
     "status": "partial",
-    "working_functionality": "Discrete game character motion calculation",
+    "working_functionality": "Estimate final speed with a discrete acceleration and friction calculation; does not construct a game or simulate a world.",
     "command": "engineering_five.py 014",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Game Reconstruction Studio"
   },
   {
     "id": 15,
-    "name": "Interface Fidelity Engine",
-    "purpose": "Compare permitted interface references",
+    "name": "ASCII PPM pixel comparison",
+    "purpose": "ASCII PPM pixel comparison",
     "status": "partial",
     "working_functionality": "ASCII PPM pixel comparison",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 015"
+    "command": "engineering_extra.py 015",
+    "previous_name": "Interface Fidelity Engine"
   },
   {
     "id": 16,
-    "name": "Behaviour Equivalence Lab",
-    "purpose": "Compare controlled functional tests",
+    "name": "Sequence output comparison",
+    "purpose": "Sequence-output equivalence report",
     "status": "partial",
     "working_functionality": "Sequence-output equivalence report",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 016"
+    "command": "engineering_next.py 016",
+    "previous_name": "Behaviour Equivalence Lab"
   },
   {
     "id": 17,
-    "name": "Language Transmuter",
-    "purpose": "Translate source languages",
+    "name": "Arithmetic expression translator",
+    "purpose": "Python arithmetic expression to JavaScript expression conversion",
     "status": "partial",
     "working_functionality": "Python arithmetic expression to JavaScript expression conversion",
     "command": "engineering_five.py 017",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Language Transmuter"
   },
   {
     "id": 18,
-    "name": "Framework Migration Engine",
-    "purpose": "Migrate application frameworks",
+    "name": "Framework migration metadata summary",
+    "purpose": "Basic framework migration metadata inventory",
     "status": "partial",
     "working_functionality": "Basic framework migration metadata inventory",
     "command": "engineering_five.py 018",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Framework Migration Engine"
   },
   {
     "id": 19,
-    "name": "Platform Bridge",
-    "purpose": "Port applications between platforms",
+    "name": "Porting metadata summary",
+    "purpose": "Return the input filename extension, the selected target (macOS, Linux, or Windows), and a recompilation-required flag. It does not inspect source compatibility, port, or compile anything.",
     "status": "partial",
-    "working_functionality": "Cross-platform porting requirements report",
+    "working_functionality": "Return the input filename extension, the selected target (macOS, Linux, or Windows), and a recompilation-required flag. It does not inspect source compatibility, port, or compile anything.",
     "command": "engineering_five.py 019",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Platform Bridge"
   },
   {
     "id": 20,
-    "name": "API Compatibility Forge",
-    "purpose": "Implement documented interfaces",
+    "name": "OpenAPI endpoint inventory",
+    "purpose": "OpenAPI 3.x endpoint inventory",
     "status": "partial",
     "working_functionality": "OpenAPI 3.x endpoint inventory",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 020"
+    "command": "engineering_next.py 020",
+    "previous_name": "API Compatibility Forge"
   },
   {
     "id": 21,
-    "name": "Binary Observatory",
-    "purpose": "Inspect authorised executable metadata",
+    "name": "Binary header classifier",
+    "purpose": "PE ELF WASM binary header identification",
     "status": "partial",
     "working_functionality": "PE ELF WASM binary header identification",
     "command": "engineering_five.py 021",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Binary Observatory"
   },
   {
     "id": 22,
-    "name": "Symbol Intelligence",
-    "purpose": "Organise supplied debugging symbols",
+    "name": "Python symbol inventory",
+    "purpose": "Python AST symbol inventory",
     "status": "partial",
     "working_functionality": "Python AST symbol inventory",
     "command": "engineering_five.py 022",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Symbol Intelligence"
   },
   {
     "id": 23,
-    "name": "Bytecode Explorer",
-    "purpose": "Inspect supported intermediate representations",
+    "name": "Python module opcode counts",
+    "purpose": "Python module opcode inventory without execution",
     "status": "partial",
     "working_functionality": "Python module opcode inventory without execution",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 023"
+    "command": "engineering_four.py 023",
+    "previous_name": "Bytecode Explorer"
   },
   {
     "id": 24,
-    "name": "Crash Reconstruction Lab",
-    "purpose": "Analyse supplied crash reports",
+    "name": "Crash log error marker scan",
+    "purpose": "Crash log error-marker extraction",
     "status": "partial",
     "working_functionality": "Crash log error-marker extraction",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 024"
+    "command": "engineering_four.py 024",
+    "previous_name": "Crash Reconstruction Lab"
   },
   {
     "id": 25,
-    "name": "File Genome",
-    "purpose": "Recognise common file signatures",
-    "status": "implemented"
+    "name": "Common file signature identifier",
+    "purpose": "Identify selected common formats by their leading signatures. It does not parse or validate file structure.",
+    "status": "implemented",
+    "previous_name": "File Genome"
   },
   {
     "id": 26,
-    "name": "Universal Format Bridge",
-    "purpose": "Convert supported data formats",
+    "name": "CSV and JSON record converter",
+    "purpose": "CSV/JSON record format conversion",
     "status": "partial",
     "working_functionality": "CSV/JSON record format conversion",
     "command": "engineering_five.py 026",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Universal Format Bridge"
   },
   {
     "id": 27,
-    "name": "Digital Evidence Vault",
-    "purpose": "Verify integrity of authorised evidence",
+    "name": "SHA-256 file list",
+    "purpose": "SHA-256 file digest manifest",
     "status": "partial",
     "working_functionality": "SHA-256 file digest manifest",
     "command": "engineering_five.py 027",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Digital Evidence Vault"
   },
   {
     "id": 28,
-    "name": "Software Time Capsule",
-    "purpose": "Preserve development environments",
+    "name": "Local directory digest manifest",
+    "purpose": "SHA-256 local preservation manifest",
     "status": "partial",
     "working_functionality": "SHA-256 local preservation manifest",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 028"
+    "command": "engineering_four.py 028",
+    "previous_name": "Software Time Capsule"
   },
   {
     "id": 29,
-    "name": "Legacy Revival Engine",
-    "purpose": "Restore legacy software compatibility",
+    "name": "Feature set coverage comparison",
+    "purpose": "Set-based feature coverage comparison",
     "status": "partial",
     "working_functionality": "Set-based feature coverage comparison",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 029"
+    "command": "engineering_next.py 029",
+    "previous_name": "Legacy Revival Engine"
   },
   {
     "id": 30,
-    "name": "Data Structure Observatory",
-    "purpose": "Visualise documented data structures",
+    "name": "Binary struct size calculator",
+    "purpose": "Binary struct size calculation",
     "status": "partial",
     "working_functionality": "Binary struct size calculation",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 030"
+    "command": "engineering_extra.py 030",
+    "previous_name": "Data Structure Observatory"
   },
   {
     "id": 31,
-    "name": "Game Mechanics Forge",
-    "purpose": "Build configurable gameplay systems",
+    "name": "Health and shield damage calculator",
+    "purpose": "Health and shield damage simulation",
     "status": "partial",
     "working_functionality": "Health and shield damage simulation",
     "command": "engineering_five.py 031",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Game Mechanics Forge"
   },
   {
     "id": 32,
-    "name": "Physics Laboratory",
-    "purpose": "Simulate physical systems",
+    "name": "Constant acceleration calculator",
+    "purpose": "Constant acceleration kinematics",
     "status": "partial",
     "working_functionality": "Constant acceleration kinematics",
-    "command": "engineering.py 032"
+    "command": "engineering.py 032",
+    "previous_name": "Physics Laboratory"
   },
   {
     "id": 33,
-    "name": "World Architect",
-    "purpose": "Generate procedural environments",
+    "name": "Seeded tile map generator",
+    "purpose": "Deterministic tile world generation",
     "status": "partial",
     "working_functionality": "Deterministic tile world generation",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 033"
+    "command": "engineering_extra.py 033",
+    "previous_name": "World Architect"
   },
   {
     "id": 34,
-    "name": "NPC Intelligence Engine",
-    "purpose": "Model virtual character behaviour",
+    "name": "NPC state transition lookup",
+    "purpose": "NPC finite state transition",
     "status": "partial",
     "working_functionality": "NPC finite state transition",
     "command": "engineering_five.py 034",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "NPC Intelligence Engine"
   },
   {
     "id": 35,
-    "name": "Animation Intelligence",
-    "purpose": "Generate and retarget animations",
+    "name": "Scalar keyframe interpolation",
+    "purpose": "Scalar keyframe interpolation",
     "status": "partial",
     "working_functionality": "Scalar keyframe interpolation",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 035"
+    "command": "engineering_next.py 035",
+    "previous_name": "Animation Intelligence"
   },
   {
     "id": 36,
-    "name": "Multiplayer Fabric",
-    "purpose": "Design multiplayer synchronisation",
+    "name": "Packet sequence counters",
+    "purpose": "Packet sequence duplicate and ordering metrics",
     "status": "partial",
     "working_functionality": "Packet sequence duplicate and ordering metrics",
     "command": "engineering_five.py 036",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Multiplayer Fabric"
   },
   {
     "id": 37,
-    "name": "Game Economy Simulator",
-    "purpose": "Model virtual economies",
+    "name": "Fixed-rate game balance projection",
+    "purpose": "Fixed-income game economy time series",
     "status": "partial",
     "working_functionality": "Fixed-income game economy time series",
     "command": "engineering_five.py 037",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Game Economy Simulator"
   },
   {
     "id": 38,
-    "name": "Navigation Intelligence",
-    "purpose": "Generate virtual navigation systems",
+    "name": "Grid shortest path",
+    "purpose": "Grid-based shortest-path navigation",
     "status": "partial",
     "working_functionality": "Grid-based shortest-path navigation",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 038"
+    "command": "engineering_next.py 038",
+    "previous_name": "Navigation Intelligence"
   },
   {
     "id": 39,
-    "name": "Destruction Simulator",
-    "purpose": "Model virtual environment destruction",
+    "name": "Impact damage calculator",
+    "purpose": "Hitpoint-based destruction state",
     "status": "partial",
     "working_functionality": "Hitpoint-based destruction state",
     "command": "engineering_five.py 039",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Destruction Simulator"
   },
   {
     "id": 40,
-    "name": "Adaptive Game Director",
-    "purpose": "Configure adaptive gameplay",
+    "name": "Difficulty multiplier calculator",
+    "purpose": "Adaptive difficulty multiplier calculation",
     "status": "partial",
     "working_functionality": "Adaptive difficulty multiplier calculation",
     "command": "engineering_five.py 040",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Adaptive Game Director"
   },
   {
     "id": 41,
-    "name": "Reality Renderer",
-    "purpose": "Coordinate physically based rendering",
+    "name": "Lambertian lighting calculator",
+    "purpose": "Calculate Lambertian diffuse lighting for supplied vectors and scalar intensity; does not render images or scenes.",
     "status": "partial",
-    "working_functionality": "Lambertian diffuse lighting calculation, not a full renderer",
+    "working_functionality": "Calculate Lambertian diffuse lighting for supplied vectors and scalar intensity; does not render images or scenes.",
     "command": "engineering_six.py 041",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Reality Renderer"
   },
   {
     "id": 42,
-    "name": "Asset Genesis",
-    "purpose": "Generate original digital assets",
+    "name": "Asset reference validator",
+    "purpose": "Asset manifest and missing reference validation",
     "status": "partial",
     "working_functionality": "Asset manifest and missing reference validation",
     "command": "engineering_six.py 042",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Asset Genesis"
   },
   {
     "id": 43,
-    "name": "Spatial Reconstruction",
-    "purpose": "Reconstruct permitted spatial references",
+    "name": "Scene positional reference validator",
+    "purpose": "3D scene graph positional and parent-reference checks",
     "status": "partial",
     "working_functionality": "3D scene graph positional and parent-reference checks",
     "command": "engineering_six.py 043",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Spatial Reconstruction"
   },
   {
     "id": 44,
-    "name": "Material Intelligence",
-    "purpose": "Generate physically based materials",
+    "name": "PBR factor validator",
+    "purpose": "PBR material factor validation",
     "status": "partial",
     "working_functionality": "PBR material factor validation",
     "command": "engineering_five.py 044",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Material Intelligence"
   },
   {
     "id": 45,
-    "name": "Shader Forge",
-    "purpose": "Develop graphics shaders",
+    "name": "Unlit GLSL template",
+    "purpose": "Simple unlit GLSL shader scaffold, not full PBR",
     "status": "partial",
     "working_functionality": "Simple unlit GLSL shader scaffold, not full PBR",
     "command": "engineering_six.py 045",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Shader Forge"
   },
   {
     "id": 46,
-    "name": "City Genesis",
-    "purpose": "Generate cities from licensed mapping data",
+    "name": "Abstract city block generator",
+    "purpose": "Procedural abstract city grid and building placements",
     "status": "partial",
     "working_functionality": "Procedural abstract city grid and building placements",
     "command": "engineering_six.py 046",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "City Genesis"
   },
   {
     "id": 47,
-    "name": "Terrain Intelligence",
-    "purpose": "Generate procedural terrain",
+    "name": "Procedural heightmap",
+    "purpose": "Procedural heightmaps",
     "status": "partial",
     "working_functionality": "Procedural heightmaps",
-    "command": "engineering.py 047"
+    "command": "engineering.py 047",
+    "previous_name": "Terrain Intelligence"
   },
   {
     "id": 48,
-    "name": "Atmosphere Simulator",
-    "purpose": "Simulate atmospheric effects",
+    "name": "Atmospheric density and horizon approximation",
+    "purpose": "Exponential atmosphere density and horizon approximation",
     "status": "partial",
     "working_functionality": "Exponential atmosphere density and horizon approximation",
     "command": "engineering_six.py 048",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Atmosphere Simulator"
   },
   {
     "id": 49,
-    "name": "Geometry Optimiser",
-    "purpose": "Simplify geometry and generate LODs",
+    "name": "Exact duplicate mesh vertex removal",
+    "purpose": "Exact duplicate mesh vertex deduplication",
     "status": "partial",
     "working_functionality": "Exact duplicate mesh vertex deduplication",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 049"
+    "command": "engineering_four.py 049",
+    "previous_name": "Geometry Optimiser"
   },
   {
     "id": 50,
-    "name": "Virtual Cinematographer",
-    "purpose": "Generate virtual camera sequences",
+    "name": "Camera direction and field-of-view check",
+    "purpose": "Camera forward vector and field-of-view validation",
     "status": "partial",
     "working_functionality": "Camera forward vector and field-of-view validation",
     "command": "engineering_six.py 050",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Virtual Cinematographer"
   },
   {
     "id": 51,
-    "name": "Backend Genesis",
-    "purpose": "Design backend services",
+    "name": "GET endpoint contract scaffold",
+    "purpose": "Basic OpenAPI GET contract generation, no live server",
     "status": "partial",
     "working_functionality": "Basic OpenAPI GET contract generation, no live server",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 051"
+    "command": "engineering_four.py 051",
+    "previous_name": "Backend Genesis"
   },
   {
     "id": 52,
-    "name": "Frontend Architect",
-    "purpose": "Generate application interfaces",
+    "name": "Frontend component interface inventory",
+    "purpose": "Frontend component interface inventory",
     "status": "partial",
     "working_functionality": "Frontend component interface inventory",
     "command": "engineering_six.py 052",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Frontend Architect"
   },
   {
     "id": 53,
-    "name": "Database Intelligence",
-    "purpose": "Design database schemas",
+    "name": "SQLite schema reader",
+    "purpose": "Read-only SQLite schema introspection",
     "status": "partial",
     "working_functionality": "Read-only SQLite schema introspection",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 053"
+    "command": "engineering_extra.py 053",
+    "previous_name": "Database Intelligence"
   },
   {
     "id": 54,
-    "name": "API Architect",
-    "purpose": "Generate documented APIs",
+    "name": "OpenAPI contract scaffold",
+    "purpose": "OpenAPI contract generator for supplied endpoints",
     "status": "partial",
     "working_functionality": "OpenAPI contract generator for supplied endpoints",
     "command": "engineering_five.py 054",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "API Architect"
   },
   {
     "id": 55,
-    "name": "Distributed Fabric",
-    "purpose": "Design distributed services",
+    "name": "Static node capacity allocation",
+    "purpose": "Static node-capacity distribution calculation",
     "status": "partial",
     "working_functionality": "Static node-capacity distribution calculation",
     "command": "engineering_six.py 055",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Distributed Fabric"
   },
   {
     "id": 56,
-    "name": "Event Stream Engine",
-    "purpose": "Process application events",
+    "name": "Time-window event counts",
+    "purpose": "Time-window event aggregation",
     "status": "partial",
     "working_functionality": "Time-window event aggregation",
     "command": "engineering_six.py 056",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Event Stream Engine"
   },
   {
     "id": 57,
-    "name": "State Intelligence",
-    "purpose": "Design state management",
+    "name": "Deterministic state reducer",
+    "purpose": "Deterministic application state reducer",
     "status": "partial",
     "working_functionality": "Deterministic application state reducer",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 057"
+    "command": "engineering_next.py 057",
+    "previous_name": "State Intelligence"
   },
   {
     "id": 58,
-    "name": "Identity Architecture",
-    "purpose": "Implement application authentication",
+    "name": "Role membership comparison",
+    "purpose": "Static role-membership comparison, not authentication",
     "status": "partial",
     "working_functionality": "Static role-membership comparison, not authentication",
     "command": "engineering_six.py 058",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Identity Architecture"
   },
   {
     "id": 59,
-    "name": "Build Matrix",
-    "purpose": "Coordinate supported build configurations",
+    "name": "Build variant matrix",
+    "purpose": "Cross-platform build variant matrix only",
     "status": "partial",
     "working_functionality": "Cross-platform build variant matrix only",
     "command": "engineering_six.py 059",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Build Matrix"
   },
   {
     "id": 60,
-    "name": "Deployment Intelligence",
-    "purpose": "Package applications for deployment",
+    "name": "Dockerfile template",
+    "purpose": "Basic Dockerfile template generation, not deployment",
     "status": "partial",
     "working_functionality": "Basic Dockerfile template generation, not deployment",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 060"
+    "command": "engineering_four.py 060",
+    "previous_name": "Deployment Intelligence"
   },
   {
     "id": 61,
-    "name": "Kernel Workshop",
-    "purpose": "Support experimental operating systems",
+    "name": "Syscall number assignment scaffold",
+    "purpose": "Syscall number assignment scaffold, not an OS kernel",
     "status": "partial",
     "working_functionality": "Syscall number assignment scaffold, not an OS kernel",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 061"
+    "command": "engineering_seven.py 061",
+    "previous_name": "Kernel Workshop"
   },
   {
     "id": 62,
-    "name": "Virtual Hardware Lab",
-    "purpose": "Simulate documented hardware",
+    "name": "Nominal hardware sizing calculator",
+    "purpose": "Nominal hardware specification calculator, no emulation",
     "status": "partial",
     "working_functionality": "Nominal hardware specification calculator, no emulation",
     "command": "engineering_six.py 062",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Virtual Hardware Lab"
   },
   {
     "id": 63,
-    "name": "Instruction Simulator",
-    "purpose": "Simulate supported instruction sets",
+    "name": "Arithmetic instruction interpreter",
+    "purpose": "Tiny arithmetic instruction interpreter only",
     "status": "partial",
     "working_functionality": "Tiny arithmetic instruction interpreter only",
     "command": "engineering_six.py 063",
-    "runtime": "Python 3.11+"
+    "runtime": "Python 3.11+",
+    "previous_name": "Instruction Simulator"
   },
   {
     "id": 64,
-    "name": "Driver Development Studio",
-    "purpose": "Develop documented driver interfaces",
+    "name": "Register map validator",
+    "purpose": "Register map specification, not a device driver",
     "status": "partial",
     "working_functionality": "Register map specification, not a device driver",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 064"
+    "command": "engineering_seven.py 064",
+    "previous_name": "Driver Development Studio"
   },
   {
     "id": 65,
-    "name": "Hardware Compatibility Engine",
-    "purpose": "Evaluate hardware requirements",
+    "name": "Hardware requirement comparison",
+    "purpose": "Numeric hardware requirement comparisons",
     "status": "partial",
     "working_functionality": "Numeric hardware requirement comparisons",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 065"
+    "command": "engineering_seven.py 065",
+    "previous_name": "Hardware Compatibility Engine"
   },
   {
     "id": 66,
-    "name": "GPU Compute Fabric",
-    "purpose": "Accelerate parallel computation",
+    "name": "CPU vector dot product",
+    "purpose": "CPU vector dot product reference, not GPU acceleration",
     "status": "partial",
     "working_functionality": "CPU vector dot product reference, not GPU acceleration",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 066"
+    "command": "engineering_seven.py 066",
+    "previous_name": "GPU Compute Fabric"
   },
   {
     "id": 67,
-    "name": "Memory Architect",
-    "purpose": "Benchmark allocation strategies",
+    "name": "Memory footprint estimate",
+    "purpose": "Memory footprint budget calculation",
     "status": "partial",
     "working_functionality": "Memory footprint budget calculation",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 067"
+    "command": "engineering_next.py 067",
+    "previous_name": "Memory Architect"
   },
   {
     "id": 68,
-    "name": "Storage Intelligence",
-    "purpose": "Design storage systems",
+    "name": "Storage block allocation estimate",
+    "purpose": "Block allocation and storage overhead estimates",
     "status": "partial",
     "working_functionality": "Block allocation and storage overhead estimates",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 068"
+    "command": "engineering_seven.py 068",
+    "previous_name": "Storage Intelligence"
   },
   {
     "id": 69,
-    "name": "Virtual Machine Orchestrator",
-    "purpose": "Manage isolated development environments",
+    "name": "Virtual machine configuration summary",
+    "purpose": "Virtual machine configuration plan, no VM creation",
     "status": "partial",
     "working_functionality": "Virtual machine configuration plan, no VM creation",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 069"
+    "command": "engineering_seven.py 069",
+    "previous_name": "Virtual Machine Orchestrator"
   },
   {
     "id": 70,
-    "name": "Quantum Simulation Lab",
-    "purpose": "Simulate small quantum circuits",
+    "name": "Single-qubit statevector simulator",
+    "purpose": "Single-qubit ideal quantum statevector gate simulation",
     "status": "partial",
     "working_functionality": "Single-qubit ideal quantum statevector gate simulation",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 070"
+    "command": "engineering_seven.py 070",
+    "previous_name": "Quantum Simulation Lab"
   },
   {
     "id": 71,
-    "name": "Central Intelligence Core",
-    "purpose": "Coordinate engineering capabilities",
+    "name": "Goal-to-capability matching",
+    "purpose": "Static capability matching for goals, no autonomous intelligence",
     "status": "partial",
     "working_functionality": "Static capability matching for goals, no autonomous intelligence",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 071"
+    "command": "engineering_seven.py 071",
+    "previous_name": "Central Intelligence Core"
   },
   {
     "id": 72,
-    "name": "Agent Swarm",
-    "purpose": "Coordinate specialised engineering agents",
+    "name": "Round-robin task assignment",
+    "purpose": "Round-robin agent task allocation, no autonomous agents",
     "status": "partial",
     "working_functionality": "Round-robin agent task allocation, no autonomous agents",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 072"
+    "command": "engineering_seven.py 072",
+    "previous_name": "Agent Swarm"
   },
   {
     "id": 73,
-    "name": "Engineering Memory",
-    "purpose": "Maintain project decisions",
+    "name": "Decision status counts",
+    "purpose": "In-memory engineering decision status summary",
     "status": "partial",
     "working_functionality": "In-memory engineering decision status summary",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 073"
+    "command": "engineering_seven.py 073",
+    "previous_name": "Engineering Memory"
   },
   {
     "id": 74,
-    "name": "Task Decomposition Engine",
-    "purpose": "Represent task dependency graphs",
+    "name": "Topological task ordering",
+    "purpose": "Topological task ordering",
     "status": "partial",
     "working_functionality": "Topological task ordering",
-    "command": "engineering.py 074"
+    "command": "engineering.py 074",
+    "previous_name": "Task Decomposition Engine"
   },
   {
     "id": 75,
-    "name": "Local Model Runtime",
-    "purpose": "Integrate local AI models",
+    "name": "Local model file metadata",
+    "purpose": "Local AI model file metadata inspection, no inference",
     "status": "partial",
     "working_functionality": "Local AI model file metadata inspection, no inference",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 075"
+    "command": "engineering_seven.py 075",
+    "previous_name": "Local Model Runtime"
   },
   {
     "id": 76,
-    "name": "Model Fusion Gateway",
-    "purpose": "Unify model interfaces",
+    "name": "Weighted vector combination",
+    "purpose": "Numeric weighted vector combination, not AI model fusion",
     "status": "partial",
     "working_functionality": "Numeric weighted vector combination, not AI model fusion",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 076"
+    "command": "engineering_seven.py 076",
+    "previous_name": "Model Fusion Gateway"
   },
   {
     "id": 77,
-    "name": "Semantic Code Intelligence",
-    "purpose": "Map source code relationships",
+    "name": "Python symbol and line extraction",
+    "purpose": "Python symbol extraction",
     "status": "partial",
     "working_functionality": "Python symbol extraction",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 077"
+    "command": "engineering_extra.py 077",
+    "previous_name": "Semantic Code Intelligence"
   },
   {
     "id": 78,
-    "name": "Research Intelligence",
-    "purpose": "Organise permitted technical research",
+    "name": "Supplied source URL deduplication",
+    "purpose": "Provided source URL deduplication",
     "status": "partial",
     "working_functionality": "Provided source URL deduplication",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 078"
+    "command": "engineering_four.py 078",
+    "previous_name": "Research Intelligence"
   },
   {
     "id": 79,
-    "name": "Engineering Reasoning Engine",
-    "purpose": "Evaluate architectural alternatives",
+    "name": "Weighted decision matrix",
+    "purpose": "Weighted decision matrix for user-provided metrics",
     "status": "partial",
     "working_functionality": "Weighted decision matrix for user-provided metrics",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 079"
+    "command": "engineering_four.py 079",
+    "previous_name": "Engineering Reasoning Engine"
   },
   {
     "id": 80,
-    "name": "Verification Intelligence",
-    "purpose": "Distinguish evidence from assumptions",
+    "name": "Claim evidence presence check",
+    "purpose": "Claim evidence presence report, not independent validation",
     "status": "partial",
     "working_functionality": "Claim evidence presence report, not independent validation",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 080"
+    "command": "engineering_seven.py 080",
+    "previous_name": "Verification Intelligence"
   },
   {
     "id": 81,
-    "name": "Universal Test Forge",
-    "purpose": "Generate automated tests",
+    "name": "Test fixture formatter",
+    "purpose": "Serializable test case fixture generation, no code execution",
     "status": "partial",
     "working_functionality": "Serializable test case fixture generation, no code execution",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 081"
+    "command": "engineering_seven.py 081",
+    "previous_name": "Universal Test Forge"
   },
   {
     "id": 82,
-    "name": "Performance Observatory",
-    "purpose": "Measure application performance",
+    "name": "Performance sample percentiles",
+    "purpose": "Performance sample descriptive percentiles",
     "status": "partial",
     "working_functionality": "Performance sample descriptive percentiles",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 082"
+    "command": "engineering_seven.py 082",
+    "previous_name": "Performance Observatory"
   },
   {
     "id": 83,
-    "name": "Optimisation Laboratory",
-    "purpose": "Benchmark alternative implementations",
+    "name": "Lowest provided score selection",
+    "purpose": "Selection by provided performance score, not runtime optimization",
     "status": "partial",
     "working_functionality": "Selection by provided performance score, not runtime optimization",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 083"
+    "command": "engineering_seven.py 083",
+    "previous_name": "Optimisation Laboratory"
   },
   {
     "id": 84,
-    "name": "Regression Intelligence",
-    "purpose": "Detect software regressions",
+    "name": "Scalar regression comparison",
+    "purpose": "Scalar metric regression comparison",
     "status": "partial",
     "working_functionality": "Scalar metric regression comparison",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 084"
+    "command": "engineering_next.py 084",
+    "previous_name": "Regression Intelligence"
   },
   {
     "id": 85,
-    "name": "Defensive Code Auditor",
-    "purpose": "Review authorised code for defensive improvements",
+    "name": "Python AST defensive lint heuristics",
+    "purpose": "Basic Python AST defensive lint heuristics",
     "status": "partial",
     "working_functionality": "Basic Python AST defensive lint heuristics",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 085"
+    "command": "engineering_four.py 085",
+    "previous_name": "Defensive Code Auditor"
   },
   {
     "id": 86,
-    "name": "Supply Chain Guardian",
-    "purpose": "Review dependency provenance",
+    "name": "Requirements file inventory",
+    "purpose": "Requirements manifest inventory only",
     "status": "partial",
     "working_functionality": "Requirements manifest inventory only",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 086"
+    "command": "engineering_extra.py 086",
+    "previous_name": "Supply Chain Guardian"
   },
   {
     "id": 87,
-    "name": "Permission Sandbox",
-    "purpose": "Enforce scoped execution permissions",
+    "name": "Workspace path containment check",
+    "purpose": "Compare resolved paths for containment. This reports a boolean and does not enforce access controls or create an OS sandbox.",
     "status": "partial",
-    "working_functionality": "Workspace path-containment check, not OS sandboxing",
+    "working_functionality": "Compare resolved paths for containment. This reports a boolean and does not enforce access controls or create an OS sandbox.",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 087"
+    "command": "engineering_seven.py 087",
+    "previous_name": "Permission Sandbox"
   },
   {
     "id": 88,
-    "name": "Reliability Simulator",
-    "purpose": "Model isolated component failures",
+    "name": "Independent series reliability estimate",
+    "purpose": "Independent series component failure probability",
     "status": "partial",
     "working_functionality": "Independent series component failure probability",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 088"
+    "command": "engineering_seven.py 088",
+    "previous_name": "Reliability Simulator"
   },
   {
     "id": 89,
-    "name": "Accessibility Intelligence",
-    "purpose": "Evaluate interface accessibility",
+    "name": "Basic HTML accessibility checks",
+    "purpose": "Basic HTML accessibility checks",
     "status": "partial",
     "working_functionality": "Basic HTML accessibility checks",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 089"
+    "command": "engineering_next.py 089",
+    "previous_name": "Accessibility Intelligence"
   },
   {
     "id": 90,
-    "name": "Formal Verification Lab",
-    "purpose": "Verify selected mathematical properties",
+    "name": "Bounded polynomial nonnegativity check",
+    "purpose": "Finite integer polynomial nonnegativity checking",
     "status": "partial",
     "working_functionality": "Finite integer polynomial nonnegativity checking",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 090"
+    "command": "engineering_seven.py 090",
+    "previous_name": "Formal Verification Lab"
   },
   {
     "id": 91,
-    "name": "Mathematics Engine",
-    "purpose": "Perform mathematical computation",
+    "name": "Descriptive statistics",
+    "purpose": "Descriptive statistics",
     "status": "partial",
     "working_functionality": "Descriptive statistics",
-    "command": "engineering.py 091"
+    "command": "engineering.py 091",
+    "previous_name": "Mathematics Engine"
   },
   {
     "id": 92,
-    "name": "Scientific Simulation Studio",
-    "purpose": "Run numerical simulations",
+    "name": "Polynomial evaluation",
+    "purpose": "Polynomial evaluation",
     "status": "partial",
     "working_functionality": "Polynomial evaluation",
     "runtime": "Python 3.11+",
-    "command": "engineering_next.py 092"
+    "command": "engineering_next.py 092",
+    "previous_name": "Scientific Simulation Studio"
   },
   {
     "id": 93,
-    "name": "Robotics Digital Twin",
-    "purpose": "Simulate virtual robotics systems",
+    "name": "Differential-drive pose calculation",
+    "purpose": "Differential-drive robotics kinematics",
     "status": "partial",
     "working_functionality": "Differential-drive robotics kinematics",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 093"
+    "command": "engineering_four.py 093",
+    "previous_name": "Robotics Digital Twin"
   },
   {
     "id": 94,
-    "name": "Computer Vision Intelligence",
-    "purpose": "Analyse images and spatial data",
+    "name": "Grayscale intensity statistics",
+    "purpose": "Grayscale pixel intensity statistics, not object detection",
     "status": "partial",
     "working_functionality": "Grayscale pixel intensity statistics, not object detection",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 094"
+    "command": "engineering_seven.py 094",
+    "previous_name": "Computer Vision Intelligence"
   },
   {
     "id": 95,
-    "name": "Data Intelligence Fabric",
-    "purpose": "Transform and validate datasets",
+    "name": "Numeric CSV column summary",
+    "purpose": "Numeric CSV column summary",
     "status": "partial",
     "working_functionality": "Numeric CSV column summary",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 095"
+    "command": "engineering_extra.py 095",
+    "previous_name": "Data Intelligence Fabric"
   },
   {
     "id": 96,
-    "name": "Workflow Compiler",
-    "purpose": "Represent reproducible workflows",
+    "name": "Dependency DAG stage planner",
+    "purpose": "Dependency DAG parallel-stage compilation",
     "status": "partial",
     "working_functionality": "Dependency DAG parallel-stage compilation",
     "runtime": "Python 3.11+",
-    "command": "engineering_four.py 096"
+    "command": "engineering_four.py 096",
+    "previous_name": "Workflow Compiler"
   },
   {
     "id": 97,
-    "name": "Resource Intelligence",
-    "purpose": "Measure computing resource requirements",
+    "name": "Compute resource unit conversion",
+    "purpose": "Computing resource units and sizing calculations",
     "status": "partial",
     "working_functionality": "Computing resource units and sizing calculations",
     "runtime": "Python 3.11+",
-    "command": "engineering_seven.py 097"
+    "command": "engineering_seven.py 097",
+    "previous_name": "Resource Intelligence"
   },
   {
     "id": 98,
-    "name": "Documentation Genesis",
-    "purpose": "Generate project documentation",
+    "name": "Python docstring extraction",
+    "purpose": "Python docstring extraction",
     "status": "partial",
     "working_functionality": "Python docstring extraction",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 098"
+    "command": "engineering_extra.py 098",
+    "previous_name": "Documentation Genesis"
   },
   {
     "id": 99,
-    "name": "Project Recovery Engine",
-    "purpose": "Manage recovery checkpoints",
+    "name": "Non-overwriting file backup",
+    "purpose": "Copy one local file to a new backup path without accepting an existing destination. CLI only; not exposed over MCP.",
     "status": "partial",
-    "working_functionality": "Non-overwriting file backup",
+    "working_functionality": "Copy one local file to a new backup path without accepting an existing destination. CLI only; not exposed over MCP.",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 099"
+    "command": "engineering_extra.py 099",
+    "previous_name": "Project Recovery Engine"
   },
   {
     "id": 100,
-    "name": "Universal Tool Foundry",
-    "purpose": "Register and validate engineering plugins",
+    "name": "JSON plugin manifest validation",
+    "purpose": "JSON plugin manifest structure validation",
     "status": "partial",
     "working_functionality": "JSON plugin manifest structure validation",
     "runtime": "Python 3.11+",
-    "command": "engineering_extra.py 100"
+    "command": "engineering_extra.py 100",
+    "previous_name": "Universal Tool Foundry"
   }
 ]

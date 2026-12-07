@@ -1,104 +1,109 @@
-# Capability catalogue
+# Numbered operations
 
-**Partial** means a bounded operation is available, not that the full system named in the registry has been implemented.
+These are the numbered operations, not the main file-analysis commands or the separate 50-command toolbox.
+**Partial** is the registry status for a callable, bounded operation, not a claim that the original proposal is complete.
+**Implemented** applies to the narrow file signature identifier (025).
+Descriptions state the current scope. IDs are unchanged; previous labels are listed on individual pages.
 
-001. [Universal Product Resolver](tools/001.md) — Identify products from supplied names and metadata (**partial**); `engineering_extra.py 001`
-002. [Source Discovery Engine](tools/002.md) — Catalogue licensed source repositories and documentation (**partial**); `engineering_four.py 002`
-003. [Architecture Atlas](tools/003.md) — Map software components and relationships (**partial**); `engineering_extra.py 003`
-004. [Language Intelligence](tools/004.md) — Identify programming languages and frameworks (**partial**); `engineering_five.py 004`
-005. [Dependency Genome](tools/005.md) — Catalogue project dependencies and licenses (**partial**); `engineering_extra.py 005`
-006. [Feature Intelligence](tools/006.md) — Convert documented features into requirements (**partial**); `engineering_next.py 006`
-007. [Software Evolution Tracker](tools/007.md) — Compare software versions (**partial**); `engineering_five.py 007`
-008. [Technology Fingerprint](tools/008.md) — Classify technologies from authorised project metadata (**partial**); `engineering_four.py 008`
-009. [Engineering Feasibility Engine](tools/009.md) — Assess engineering constraints (**partial**); `engineering_next.py 009`
-010. [Evidence Knowledge Graph](tools/010.md) — Connect findings and supporting evidence (**partial**); `engineering_extra.py 010`
-011. [CleanRoom Forge](tools/011.md) — Independent implementation from permitted specifications (**partial**); `engineering_five.py 011`
-012. [Web Reconstruction Studio](tools/012.md) — Build original websites from requirements (**partial**); `engineering_five.py 012`
-013. [Application Forge](tools/013.md) — Generate application architectures (**partial**); `engineering_five.py 013`
-014. [Game Reconstruction Studio](tools/014.md) — Implement documented gameplay mechanics (**partial**); `engineering_five.py 014`
-015. [Interface Fidelity Engine](tools/015.md) — Compare permitted interface references (**partial**); `engineering_extra.py 015`
-016. [Behaviour Equivalence Lab](tools/016.md) — Compare controlled functional tests (**partial**); `engineering_next.py 016`
-017. [Language Transmuter](tools/017.md) — Translate source languages (**partial**); `engineering_five.py 017`
-018. [Framework Migration Engine](tools/018.md) — Migrate application frameworks (**partial**); `engineering_five.py 018`
-019. [Platform Bridge](tools/019.md) — Port applications between platforms (**partial**); `engineering_five.py 019`
-020. [API Compatibility Forge](tools/020.md) — Implement documented interfaces (**partial**); `engineering_next.py 020`
-021. [Binary Observatory](tools/021.md) — Inspect authorised executable metadata (**partial**); `engineering_five.py 021`
-022. [Symbol Intelligence](tools/022.md) — Organise supplied debugging symbols (**partial**); `engineering_five.py 022`
-023. [Bytecode Explorer](tools/023.md) — Inspect supported intermediate representations (**partial**); `engineering_four.py 023`
-024. [Crash Reconstruction Lab](tools/024.md) — Analyse supplied crash reports (**partial**); `engineering_four.py 024`
-025. [File Genome](tools/025.md) — Recognise common file signatures (**implemented**)
-026. [Universal Format Bridge](tools/026.md) — Convert supported data formats (**partial**); `engineering_five.py 026`
-027. [Digital Evidence Vault](tools/027.md) — Verify integrity of authorised evidence (**partial**); `engineering_five.py 027`
-028. [Software Time Capsule](tools/028.md) — Preserve development environments (**partial**); `engineering_four.py 028`
-029. [Legacy Revival Engine](tools/029.md) — Restore legacy software compatibility (**partial**); `engineering_next.py 029`
-030. [Data Structure Observatory](tools/030.md) — Visualise documented data structures (**partial**); `engineering_extra.py 030`
-031. [Game Mechanics Forge](tools/031.md) — Build configurable gameplay systems (**partial**); `engineering_five.py 031`
-032. [Physics Laboratory](tools/032.md) — Simulate physical systems (**partial**); `engineering.py 032`
-033. [World Architect](tools/033.md) — Generate procedural environments (**partial**); `engineering_extra.py 033`
-034. [NPC Intelligence Engine](tools/034.md) — Model virtual character behaviour (**partial**); `engineering_five.py 034`
-035. [Animation Intelligence](tools/035.md) — Generate and retarget animations (**partial**); `engineering_next.py 035`
-036. [Multiplayer Fabric](tools/036.md) — Design multiplayer synchronisation (**partial**); `engineering_five.py 036`
-037. [Game Economy Simulator](tools/037.md) — Model virtual economies (**partial**); `engineering_five.py 037`
-038. [Navigation Intelligence](tools/038.md) — Generate virtual navigation systems (**partial**); `engineering_next.py 038`
-039. [Destruction Simulator](tools/039.md) — Model virtual environment destruction (**partial**); `engineering_five.py 039`
-040. [Adaptive Game Director](tools/040.md) — Configure adaptive gameplay (**partial**); `engineering_five.py 040`
-041. [Reality Renderer](tools/041.md) — Coordinate physically based rendering (**partial**); `engineering_six.py 041`
-042. [Asset Genesis](tools/042.md) — Generate original digital assets (**partial**); `engineering_six.py 042`
-043. [Spatial Reconstruction](tools/043.md) — Reconstruct permitted spatial references (**partial**); `engineering_six.py 043`
-044. [Material Intelligence](tools/044.md) — Generate physically based materials (**partial**); `engineering_five.py 044`
-045. [Shader Forge](tools/045.md) — Develop graphics shaders (**partial**); `engineering_six.py 045`
-046. [City Genesis](tools/046.md) — Generate cities from licensed mapping data (**partial**); `engineering_six.py 046`
-047. [Terrain Intelligence](tools/047.md) — Generate procedural terrain (**partial**); `engineering.py 047`
-048. [Atmosphere Simulator](tools/048.md) — Simulate atmospheric effects (**partial**); `engineering_six.py 048`
-049. [Geometry Optimiser](tools/049.md) — Simplify geometry and generate LODs (**partial**); `engineering_four.py 049`
-050. [Virtual Cinematographer](tools/050.md) — Generate virtual camera sequences (**partial**); `engineering_six.py 050`
-051. [Backend Genesis](tools/051.md) — Design backend services (**partial**); `engineering_four.py 051`
-052. [Frontend Architect](tools/052.md) — Generate application interfaces (**partial**); `engineering_six.py 052`
-053. [Database Intelligence](tools/053.md) — Design database schemas (**partial**); `engineering_extra.py 053`
-054. [API Architect](tools/054.md) — Generate documented APIs (**partial**); `engineering_five.py 054`
-055. [Distributed Fabric](tools/055.md) — Design distributed services (**partial**); `engineering_six.py 055`
-056. [Event Stream Engine](tools/056.md) — Process application events (**partial**); `engineering_six.py 056`
-057. [State Intelligence](tools/057.md) — Design state management (**partial**); `engineering_next.py 057`
-058. [Identity Architecture](tools/058.md) — Implement application authentication (**partial**); `engineering_six.py 058`
-059. [Build Matrix](tools/059.md) — Coordinate supported build configurations (**partial**); `engineering_six.py 059`
-060. [Deployment Intelligence](tools/060.md) — Package applications for deployment (**partial**); `engineering_four.py 060`
-061. [Kernel Workshop](tools/061.md) — Support experimental operating systems (**partial**); `engineering_seven.py 061`
-062. [Virtual Hardware Lab](tools/062.md) — Simulate documented hardware (**partial**); `engineering_six.py 062`
-063. [Instruction Simulator](tools/063.md) — Simulate supported instruction sets (**partial**); `engineering_six.py 063`
-064. [Driver Development Studio](tools/064.md) — Develop documented driver interfaces (**partial**); `engineering_seven.py 064`
-065. [Hardware Compatibility Engine](tools/065.md) — Evaluate hardware requirements (**partial**); `engineering_seven.py 065`
-066. [GPU Compute Fabric](tools/066.md) — Accelerate parallel computation (**partial**); `engineering_seven.py 066`
-067. [Memory Architect](tools/067.md) — Benchmark allocation strategies (**partial**); `engineering_next.py 067`
-068. [Storage Intelligence](tools/068.md) — Design storage systems (**partial**); `engineering_seven.py 068`
-069. [Virtual Machine Orchestrator](tools/069.md) — Manage isolated development environments (**partial**); `engineering_seven.py 069`
-070. [Quantum Simulation Lab](tools/070.md) — Simulate small quantum circuits (**partial**); `engineering_seven.py 070`
-071. [Central Intelligence Core](tools/071.md) — Coordinate engineering capabilities (**partial**); `engineering_seven.py 071`
-072. [Agent Swarm](tools/072.md) — Coordinate specialised engineering agents (**partial**); `engineering_seven.py 072`
-073. [Engineering Memory](tools/073.md) — Maintain project decisions (**partial**); `engineering_seven.py 073`
-074. [Task Decomposition Engine](tools/074.md) — Represent task dependency graphs (**partial**); `engineering.py 074`
-075. [Local Model Runtime](tools/075.md) — Integrate local AI models (**partial**); `engineering_seven.py 075`
-076. [Model Fusion Gateway](tools/076.md) — Unify model interfaces (**partial**); `engineering_seven.py 076`
-077. [Semantic Code Intelligence](tools/077.md) — Map source code relationships (**partial**); `engineering_extra.py 077`
-078. [Research Intelligence](tools/078.md) — Organise permitted technical research (**partial**); `engineering_four.py 078`
-079. [Engineering Reasoning Engine](tools/079.md) — Evaluate architectural alternatives (**partial**); `engineering_four.py 079`
-080. [Verification Intelligence](tools/080.md) — Distinguish evidence from assumptions (**partial**); `engineering_seven.py 080`
-081. [Universal Test Forge](tools/081.md) — Generate automated tests (**partial**); `engineering_seven.py 081`
-082. [Performance Observatory](tools/082.md) — Measure application performance (**partial**); `engineering_seven.py 082`
-083. [Optimisation Laboratory](tools/083.md) — Benchmark alternative implementations (**partial**); `engineering_seven.py 083`
-084. [Regression Intelligence](tools/084.md) — Detect software regressions (**partial**); `engineering_next.py 084`
-085. [Defensive Code Auditor](tools/085.md) — Review authorised code for defensive improvements (**partial**); `engineering_four.py 085`
-086. [Supply Chain Guardian](tools/086.md) — Review dependency provenance (**partial**); `engineering_extra.py 086`
-087. [Permission Sandbox](tools/087.md) — Enforce scoped execution permissions (**partial**); `engineering_seven.py 087`
-088. [Reliability Simulator](tools/088.md) — Model isolated component failures (**partial**); `engineering_seven.py 088`
-089. [Accessibility Intelligence](tools/089.md) — Evaluate interface accessibility (**partial**); `engineering_next.py 089`
-090. [Formal Verification Lab](tools/090.md) — Verify selected mathematical properties (**partial**); `engineering_seven.py 090`
-091. [Mathematics Engine](tools/091.md) — Perform mathematical computation (**partial**); `engineering.py 091`
-092. [Scientific Simulation Studio](tools/092.md) — Run numerical simulations (**partial**); `engineering_next.py 092`
-093. [Robotics Digital Twin](tools/093.md) — Simulate virtual robotics systems (**partial**); `engineering_four.py 093`
-094. [Computer Vision Intelligence](tools/094.md) — Analyse images and spatial data (**partial**); `engineering_seven.py 094`
-095. [Data Intelligence Fabric](tools/095.md) — Transform and validate datasets (**partial**); `engineering_extra.py 095`
-096. [Workflow Compiler](tools/096.md) — Represent reproducible workflows (**partial**); `engineering_four.py 096`
-097. [Resource Intelligence](tools/097.md) — Measure computing resource requirements (**partial**); `engineering_seven.py 097`
-098. [Documentation Genesis](tools/098.md) — Generate project documentation (**partial**); `engineering_extra.py 098`
-099. [Project Recovery Engine](tools/099.md) — Manage recovery checkpoints (**partial**); `engineering_extra.py 099`
-100. [Universal Tool Foundry](tools/100.md) — Register and validate engineering plugins (**partial**); `engineering_extra.py 100`
+| ID | Current operation | Status |
+| --- | --- | --- |
+| 001 | [Local file metadata and SHA-256](tools/001.md) | partial |
+| 002 | [Top-level project file finder](tools/002.md) | partial |
+| 003 | [Python imports and definitions summary](tools/003.md) | partial |
+| 004 | [Source extension classifier](tools/004.md) | partial |
+| 005 | [Declared dependency inventory](tools/005.md) | partial |
+| 006 | [Requirement line extractor](tools/006.md) | partial |
+| 007 | [Keyed object diff](tools/007.md) | partial |
+| 008 | [Project manifest fingerprint](tools/008.md) | partial |
+| 009 | [Capability availability check](tools/009.md) | partial |
+| 010 | [Directed graph reachability](tools/010.md) | partial |
+| 011 | [Feature specification scaffold](tools/011.md) | partial |
+| 012 | [Static HTML page template](tools/012.md) | partial |
+| 013 | [Application module manifest](tools/013.md) | partial |
+| 014 | [Discrete character motion calculator](tools/014.md) | partial |
+| 015 | [ASCII PPM pixel comparison](tools/015.md) | partial |
+| 016 | [Sequence output comparison](tools/016.md) | partial |
+| 017 | [Arithmetic expression translator](tools/017.md) | partial |
+| 018 | [Framework migration metadata summary](tools/018.md) | partial |
+| 019 | [Porting metadata summary](tools/019.md) | partial |
+| 020 | [OpenAPI endpoint inventory](tools/020.md) | partial |
+| 021 | [Binary header classifier](tools/021.md) | partial |
+| 022 | [Python symbol inventory](tools/022.md) | partial |
+| 023 | [Python module opcode counts](tools/023.md) | partial |
+| 024 | [Crash log error marker scan](tools/024.md) | partial |
+| 025 | [Common file signature identifier](tools/025.md) | implemented |
+| 026 | [CSV and JSON record converter](tools/026.md) | partial |
+| 027 | [SHA-256 file list](tools/027.md) | partial |
+| 028 | [Local directory digest manifest](tools/028.md) | partial |
+| 029 | [Feature set coverage comparison](tools/029.md) | partial |
+| 030 | [Binary struct size calculator](tools/030.md) | partial |
+| 031 | [Health and shield damage calculator](tools/031.md) | partial |
+| 032 | [Constant acceleration calculator](tools/032.md) | partial |
+| 033 | [Seeded tile map generator](tools/033.md) | partial |
+| 034 | [NPC state transition lookup](tools/034.md) | partial |
+| 035 | [Scalar keyframe interpolation](tools/035.md) | partial |
+| 036 | [Packet sequence counters](tools/036.md) | partial |
+| 037 | [Fixed-rate game balance projection](tools/037.md) | partial |
+| 038 | [Grid shortest path](tools/038.md) | partial |
+| 039 | [Impact damage calculator](tools/039.md) | partial |
+| 040 | [Difficulty multiplier calculator](tools/040.md) | partial |
+| 041 | [Lambertian lighting calculator](tools/041.md) | partial |
+| 042 | [Asset reference validator](tools/042.md) | partial |
+| 043 | [Scene positional reference validator](tools/043.md) | partial |
+| 044 | [PBR factor validator](tools/044.md) | partial |
+| 045 | [Unlit GLSL template](tools/045.md) | partial |
+| 046 | [Abstract city block generator](tools/046.md) | partial |
+| 047 | [Procedural heightmap](tools/047.md) | partial |
+| 048 | [Atmospheric density and horizon approximation](tools/048.md) | partial |
+| 049 | [Exact duplicate mesh vertex removal](tools/049.md) | partial |
+| 050 | [Camera direction and field-of-view check](tools/050.md) | partial |
+| 051 | [GET endpoint contract scaffold](tools/051.md) | partial |
+| 052 | [Frontend component interface inventory](tools/052.md) | partial |
+| 053 | [SQLite schema reader](tools/053.md) | partial |
+| 054 | [OpenAPI contract scaffold](tools/054.md) | partial |
+| 055 | [Static node capacity allocation](tools/055.md) | partial |
+| 056 | [Time-window event counts](tools/056.md) | partial |
+| 057 | [Deterministic state reducer](tools/057.md) | partial |
+| 058 | [Role membership comparison](tools/058.md) | partial |
+| 059 | [Build variant matrix](tools/059.md) | partial |
+| 060 | [Dockerfile template](tools/060.md) | partial |
+| 061 | [Syscall number assignment scaffold](tools/061.md) | partial |
+| 062 | [Nominal hardware sizing calculator](tools/062.md) | partial |
+| 063 | [Arithmetic instruction interpreter](tools/063.md) | partial |
+| 064 | [Register map validator](tools/064.md) | partial |
+| 065 | [Hardware requirement comparison](tools/065.md) | partial |
+| 066 | [CPU vector dot product](tools/066.md) | partial |
+| 067 | [Memory footprint estimate](tools/067.md) | partial |
+| 068 | [Storage block allocation estimate](tools/068.md) | partial |
+| 069 | [Virtual machine configuration summary](tools/069.md) | partial |
+| 070 | [Single-qubit statevector simulator](tools/070.md) | partial |
+| 071 | [Goal-to-capability matching](tools/071.md) | partial |
+| 072 | [Round-robin task assignment](tools/072.md) | partial |
+| 073 | [Decision status counts](tools/073.md) | partial |
+| 074 | [Topological task ordering](tools/074.md) | partial |
+| 075 | [Local model file metadata](tools/075.md) | partial |
+| 076 | [Weighted vector combination](tools/076.md) | partial |
+| 077 | [Python symbol and line extraction](tools/077.md) | partial |
+| 078 | [Supplied source URL deduplication](tools/078.md) | partial |
+| 079 | [Weighted decision matrix](tools/079.md) | partial |
+| 080 | [Claim evidence presence check](tools/080.md) | partial |
+| 081 | [Test fixture formatter](tools/081.md) | partial |
+| 082 | [Performance sample percentiles](tools/082.md) | partial |
+| 083 | [Lowest provided score selection](tools/083.md) | partial |
+| 084 | [Scalar regression comparison](tools/084.md) | partial |
+| 085 | [Python AST defensive lint heuristics](tools/085.md) | partial |
+| 086 | [Requirements file inventory](tools/086.md) | partial |
+| 087 | [Workspace path containment check](tools/087.md) | partial |
+| 088 | [Independent series reliability estimate](tools/088.md) | partial |
+| 089 | [Basic HTML accessibility checks](tools/089.md) | partial |
+| 090 | [Bounded polynomial nonnegativity check](tools/090.md) | partial |
+| 091 | [Descriptive statistics](tools/091.md) | partial |
+| 092 | [Polynomial evaluation](tools/092.md) | partial |
+| 093 | [Differential-drive pose calculation](tools/093.md) | partial |
+| 094 | [Grayscale intensity statistics](tools/094.md) | partial |
+| 095 | [Numeric CSV column summary](tools/095.md) | partial |
+| 096 | [Dependency DAG stage planner](tools/096.md) | partial |
+| 097 | [Compute resource unit conversion](tools/097.md) | partial |
+| 098 | [Python docstring extraction](tools/098.md) | partial |
+| 099 | [Non-overwriting file backup](tools/099.md) | partial |
+| 100 | [JSON plugin manifest validation](tools/100.md) | partial |
