@@ -119,7 +119,7 @@ def inspect_file(path):
         elif header.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")):
             try:
                 details = inspect_zip(target)
-            except (zipfile.BadZipFile, OSError, ValueError) as exc:
+            except (zipfile.BadZipFile, NotImplementedError, OSError, ValueError) as exc:
                 details = {"format":"ZIP candidate","valid_header":False,"reason":str(exc)}
         elif header.startswith(b"%PDF-"):
             details = {"format":"PDF", "valid_header":True,
