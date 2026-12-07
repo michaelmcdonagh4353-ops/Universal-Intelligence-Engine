@@ -67,4 +67,3 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Installed investigation failed" }
           & "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts/uie.exe" scan-project "$env:RUNNER_TEMP/uie-skill-test/universal-intelligence-engine/scripts"
           if ($LASTEXITCODE -ne 0) { throw "Installed project scan failed" }
-          if ($LASTEXITCODE -ne 0) { throw "Installed project scan failed" }
