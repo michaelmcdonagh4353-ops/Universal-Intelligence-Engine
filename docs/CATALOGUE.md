@@ -1,51 +1,51 @@
 # Capability catalogue
 
-Each **partial** capability currently provides a narrow engineering operation, not its full proposed advanced implementation.
+A **partial** tool supplies a bounded executable operation, not the complete advanced engine described by its name.
 
 001. [Universal Product Resolver](tools/001.md) — Identify products from supplied names and metadata (**partial**); command: `engineering_extra.py 001`
 002. [Source Discovery Engine](tools/002.md) — Catalogue licensed source repositories and documentation (**partial**); command: `engineering_four.py 002`
 003. [Architecture Atlas](tools/003.md) — Map software components and relationships (**partial**); command: `engineering_extra.py 003`
-004. [Language Intelligence](tools/004.md) — Identify programming languages and frameworks (**planned**)
+004. [Language Intelligence](tools/004.md) — Identify programming languages and frameworks (**partial**); command: `engineering_five.py 004`
 005. [Dependency Genome](tools/005.md) — Catalogue project dependencies and licenses (**partial**); command: `engineering_extra.py 005`
 006. [Feature Intelligence](tools/006.md) — Convert documented features into requirements (**partial**); command: `engineering_next.py 006`
-007. [Software Evolution Tracker](tools/007.md) — Compare software versions (**planned**)
+007. [Software Evolution Tracker](tools/007.md) — Compare software versions (**partial**); command: `engineering_five.py 007`
 008. [Technology Fingerprint](tools/008.md) — Classify technologies from authorised project metadata (**partial**); command: `engineering_four.py 008`
 009. [Engineering Feasibility Engine](tools/009.md) — Assess engineering constraints (**partial**); command: `engineering_next.py 009`
 010. [Evidence Knowledge Graph](tools/010.md) — Connect findings and supporting evidence (**partial**); command: `engineering_extra.py 010`
-011. [CleanRoom Forge](tools/011.md) — Independent implementation from permitted specifications (**planned**)
-012. [Web Reconstruction Studio](tools/012.md) — Build original websites from requirements (**planned**)
-013. [Application Forge](tools/013.md) — Generate application architectures (**planned**)
-014. [Game Reconstruction Studio](tools/014.md) — Implement documented gameplay mechanics (**planned**)
+011. [CleanRoom Forge](tools/011.md) — Independent implementation from permitted specifications (**partial**); command: `engineering_five.py 011`
+012. [Web Reconstruction Studio](tools/012.md) — Build original websites from requirements (**partial**); command: `engineering_five.py 012`
+013. [Application Forge](tools/013.md) — Generate application architectures (**partial**); command: `engineering_five.py 013`
+014. [Game Reconstruction Studio](tools/014.md) — Implement documented gameplay mechanics (**partial**); command: `engineering_five.py 014`
 015. [Interface Fidelity Engine](tools/015.md) — Compare permitted interface references (**partial**); command: `engineering_extra.py 015`
 016. [Behaviour Equivalence Lab](tools/016.md) — Compare controlled functional tests (**partial**); command: `engineering_next.py 016`
-017. [Language Transmuter](tools/017.md) — Translate source languages (**planned**)
-018. [Framework Migration Engine](tools/018.md) — Migrate application frameworks (**planned**)
-019. [Platform Bridge](tools/019.md) — Port applications between platforms (**planned**)
+017. [Language Transmuter](tools/017.md) — Translate source languages (**partial**); command: `engineering_five.py 017`
+018. [Framework Migration Engine](tools/018.md) — Migrate application frameworks (**partial**); command: `engineering_five.py 018`
+019. [Platform Bridge](tools/019.md) — Port applications between platforms (**partial**); command: `engineering_five.py 019`
 020. [API Compatibility Forge](tools/020.md) — Implement documented interfaces (**partial**); command: `engineering_next.py 020`
-021. [Binary Observatory](tools/021.md) — Inspect authorised executable metadata (**planned**)
-022. [Symbol Intelligence](tools/022.md) — Organise supplied debugging symbols (**planned**)
+021. [Binary Observatory](tools/021.md) — Inspect authorised executable metadata (**partial**); command: `engineering_five.py 021`
+022. [Symbol Intelligence](tools/022.md) — Organise supplied debugging symbols (**partial**); command: `engineering_five.py 022`
 023. [Bytecode Explorer](tools/023.md) — Inspect supported intermediate representations (**partial**); command: `engineering_four.py 023`
 024. [Crash Reconstruction Lab](tools/024.md) — Analyse supplied crash reports (**partial**); command: `engineering_four.py 024`
 025. [File Genome](tools/025.md) — Recognise common file signatures (**implemented**)
-026. [Universal Format Bridge](tools/026.md) — Convert supported data formats (**planned**)
-027. [Digital Evidence Vault](tools/027.md) — Verify integrity of authorised evidence (**planned**)
+026. [Universal Format Bridge](tools/026.md) — Convert supported data formats (**partial**); command: `engineering_five.py 026`
+027. [Digital Evidence Vault](tools/027.md) — Verify integrity of authorised evidence (**partial**); command: `engineering_five.py 027`
 028. [Software Time Capsule](tools/028.md) — Preserve development environments (**partial**); command: `engineering_four.py 028`
 029. [Legacy Revival Engine](tools/029.md) — Restore legacy software compatibility (**partial**); command: `engineering_next.py 029`
 030. [Data Structure Observatory](tools/030.md) — Visualise documented data structures (**partial**); command: `engineering_extra.py 030`
-031. [Game Mechanics Forge](tools/031.md) — Build configurable gameplay systems (**planned**)
+031. [Game Mechanics Forge](tools/031.md) — Build configurable gameplay systems (**partial**); command: `engineering_five.py 031`
 032. [Physics Laboratory](tools/032.md) — Simulate physical systems (**partial**); command: `engineering.py 032`
 033. [World Architect](tools/033.md) — Generate procedural environments (**partial**); command: `engineering_extra.py 033`
-034. [NPC Intelligence Engine](tools/034.md) — Model virtual character behaviour (**planned**)
+034. [NPC Intelligence Engine](tools/034.md) — Model virtual character behaviour (**partial**); command: `engineering_five.py 034`
 035. [Animation Intelligence](tools/035.md) — Generate and retarget animations (**partial**); command: `engineering_next.py 035`
-036. [Multiplayer Fabric](tools/036.md) — Design multiplayer synchronisation (**planned**)
-037. [Game Economy Simulator](tools/037.md) — Model virtual economies (**planned**)
+036. [Multiplayer Fabric](tools/036.md) — Design multiplayer synchronisation (**partial**); command: `engineering_five.py 036`
+037. [Game Economy Simulator](tools/037.md) — Model virtual economies (**partial**); command: `engineering_five.py 037`
 038. [Navigation Intelligence](tools/038.md) — Generate virtual navigation systems (**partial**); command: `engineering_next.py 038`
-039. [Destruction Simulator](tools/039.md) — Model virtual environment destruction (**planned**)
-040. [Adaptive Game Director](tools/040.md) — Configure adaptive gameplay (**planned**)
+039. [Destruction Simulator](tools/039.md) — Model virtual environment destruction (**partial**); command: `engineering_five.py 039`
+040. [Adaptive Game Director](tools/040.md) — Configure adaptive gameplay (**partial**); command: `engineering_five.py 040`
 041. [Reality Renderer](tools/041.md) — Coordinate physically based rendering (**planned**)
 042. [Asset Genesis](tools/042.md) — Generate original digital assets (**planned**)
 043. [Spatial Reconstruction](tools/043.md) — Reconstruct permitted spatial references (**planned**)
-044. [Material Intelligence](tools/044.md) — Generate physically based materials (**planned**)
+044. [Material Intelligence](tools/044.md) — Generate physically based materials (**partial**); command: `engineering_five.py 044`
 045. [Shader Forge](tools/045.md) — Develop graphics shaders (**planned**)
 046. [City Genesis](tools/046.md) — Generate cities from licensed mapping data (**planned**)
 047. [Terrain Intelligence](tools/047.md) — Generate procedural terrain (**partial**); command: `engineering.py 047`
@@ -55,7 +55,7 @@ Each **partial** capability currently provides a narrow engineering operation, n
 051. [Backend Genesis](tools/051.md) — Design backend services (**partial**); command: `engineering_four.py 051`
 052. [Frontend Architect](tools/052.md) — Generate application interfaces (**planned**)
 053. [Database Intelligence](tools/053.md) — Design database schemas (**partial**); command: `engineering_extra.py 053`
-054. [API Architect](tools/054.md) — Generate documented APIs (**planned**)
+054. [API Architect](tools/054.md) — Generate documented APIs (**partial**); command: `engineering_five.py 054`
 055. [Distributed Fabric](tools/055.md) — Design distributed services (**planned**)
 056. [Event Stream Engine](tools/056.md) — Process application events (**planned**)
 057. [State Intelligence](tools/057.md) — Design state management (**partial**); command: `engineering_next.py 057`
