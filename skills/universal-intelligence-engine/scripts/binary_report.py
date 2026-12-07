@@ -131,6 +131,47 @@ def inspect_file(path):
             "analysis":details,
             "scope":"Local, read-only metadata inspection; not disassembly or executable validation"}
 
+
+def inspect_sections(path):
+    """Read-only, bounded PE section-header listing; no disassembly or execution."""
+    result = inspect_file(path)
+    analysis = result["analysis"]
+    if analysis.get("format") != "PE" or not analysis.get("valid_header"):
+        analysis["sections"] = []
+        analysis["section_note"] = "PE section table only; other formats not parsed"
+        return result
+    source, size = bounded_file(path)
+    with source.open("rb") as stream:
+        stream.seek(0x3c)
+        pe_offset = struct.unpack("<I", stream.read(4))[0]
+        stream.seek(pe_offset + 4)
+        coff = stream.read(20)
+        if len(coff) != 20:
+            raise ValueError("Truncated PE COFF header")
+        _, count, _, _, _, optional_size, _ = struct.unpack("<HHIIIHH", coff)
+        if count > 96:
+            raise ValueError("PE section count exceeds limit")
+        table = pe_offset + 24 + optional_size
+        if table > size or table + count * 40 > size:
+            analysis["sections"] = []
+            analysis["section_note"] = "Section table is truncated or outside file bounds"
+            return result
+        stream.seek(table)
+        entries = []
+        for index in range(count):
+            data = stream.read(40)
+            if len(data) != 40:
+                raise ValueError("Truncated PE section table")
+            name, virtual_size, virtual_address, raw_size, raw_offset, _, _, _, _, flags = struct.unpack("<8sIIIIIIHHI", data)
+            raw_name = name.split(b"\0", 1)[0].decode("ascii", errors="replace")
+            entries.append({"index": index, "name": raw_name, "virtual_address": virtual_address,
+                            "virtual_size": virtual_size, "raw_offset": raw_offset,
+                            "raw_size": raw_size, "characteristics": hex(flags),
+                            "raw_range_within_file": raw_size == 0 or (raw_offset <= size and raw_size <= size - raw_offset)})
+        analysis["sections"] = entries
+        analysis["section_note"] = "PE section headers only; not disassembly or validity proof"
+    return result
+
 def selftest():
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
