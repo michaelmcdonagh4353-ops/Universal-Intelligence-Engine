@@ -30,7 +30,9 @@ that policy is not an OS sandbox. Keep the workspace stable during inspection.
 
 SBOMs contain only caller-supplied packages; they do not establish provenance or license
 compliance. The HTTP summary is a metadata snapshot, not a website scanner. Dotenv tools
-support single-line assignments and do not expand variables. CSV sorting is text-based.
+support single-line assignments and do not expand variables. JSON field and URL query
+redaction match names case-insensitively; URL scrubbing also removes the entire fragment.
+CSV sorting is text-based.
 File digests are limited to 32 MiB per file and 128 MiB per set; CLI inputs are limited to
 2 MiB and results to 8 MiB. ZIP inspection returns metadata without extracting files.
 
