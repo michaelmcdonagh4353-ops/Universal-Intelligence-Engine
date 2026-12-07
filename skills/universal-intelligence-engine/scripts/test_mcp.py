@@ -302,3 +302,24 @@ with tempfile.TemporaryDirectory() as workspace:
     assert denied.returncode == 0
     assert json.loads(denied.stdout)["result"]["isError"]
 print("PASS: workspace-scoped JavaScript and Electron report")
+
+with tempfile.TemporaryDirectory() as workspace:
+    directory=pathlib.Path(workspace)
+    (directory/"package.json").write_text('{"name":"demo","devDependencies":{"electron":"35"}}',encoding="utf-8")
+    (directory/"main.js").write_text("ipcMain.handle('open-project',()=>{});\n",encoding="utf-8")
+    message={"jsonrpc":"2.0","id":50,"method":"tools/call",
+             "params":{"name":"uie_electron_report","arguments":{"arguments":[workspace]}}}
+    env=os.environ.copy()
+    env["UIE_WORKSPACE"]=workspace
+    accepted=subprocess.run([sys.executable,str(script)],input=json.dumps(message)+"\n",capture_output=True,text=True,timeout=15,env=env)
+    assert accepted.returncode==0,accepted.stderr
+    response=json.loads(accepted.stdout)["result"]
+    assert not response["isError"],response
+    data=json.loads(response["content"][0]["text"])
+    assert data["project"]["electron_dependency"]
+    assert data["source_files"][0]["ipc"][0]["channel"]=="open-project"
+    env["UIE_WORKSPACE"]=str(script.parent)
+    rejected=subprocess.run([sys.executable,str(script)],input=json.dumps(message)+"\n",capture_output=True,text=True,timeout=15,env=env)
+    assert rejected.returncode==0
+    assert json.loads(rejected.stdout)["result"]["isError"]
+print("PASS: Electron MCP IPC inventory and workspace restrictions")
