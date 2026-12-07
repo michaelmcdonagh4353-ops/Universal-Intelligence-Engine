@@ -5,7 +5,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "skills/universal-intelligence-engine/scripts"
-ENTRIES = ("uie_tools.py", "mcp_server.py")
+ENTRIES = ("uie_tools.py", "mcp_server.py", "toolbox.py")
 
 def required_modules():
     available = {p.stem for p in SRC.glob("*.py")}

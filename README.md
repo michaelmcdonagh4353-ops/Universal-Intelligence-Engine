@@ -155,3 +155,9 @@ Run `uie dependencies DIRECTORY` to inventory declared dependencies in `pyprojec
 
 For files recognized as PE or ELF, `uie investigate FILE` now attempts bounded section-table analysis in addition to header inspection. Invalid or incomplete section tables produce a warning rather than executing the file. Full assembly disassembly, decompilation and dynamic tracing remain out of scope.
 
+
+### Toolbox
+
+Run `uie toolbox list` to discover 50 offline tools for data conversion, artifact
+integrity, dependency and release work, build analysis, and privacy. See the
+[toolbox guide](docs/TOOLBOX.md) for commands, examples, and limits.
