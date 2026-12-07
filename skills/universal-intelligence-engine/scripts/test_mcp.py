@@ -193,3 +193,24 @@ with tempfile.TemporaryDirectory() as workspace:
     assert rejected.returncode == 0
     assert json.loads(rejected.stdout)["result"]["isError"]
 print("PASS: MCP ELF/PE section header access respects workspace scope")
+
+with tempfile.TemporaryDirectory() as workspace:
+    project = pathlib.Path(workspace)
+    (project / "example.py").write_text("def answer():\n    return 42\n")
+    request = {"jsonrpc":"2.0","id":21,"method":"tools/call",
+               "params":{"name":"uie_project_report","arguments":{"arguments":[workspace]}}}
+    env = os.environ.copy()
+    env["UIE_WORKSPACE"] = workspace
+    response = subprocess.run([sys.executable,str(script)],input=json.dumps(request)+"\n",
+                              capture_output=True,text=True,timeout=15,env=env)
+    assert response.returncode == 0, response.stderr
+    payload = json.loads(response.stdout)["result"]
+    assert not payload["isError"], payload
+    data = json.loads(payload["content"][0]["text"])
+    assert data["file_count"] == 1 and data["files"][0]["python"]["functions"] == 1
+    env["UIE_WORKSPACE"] = str(script.parent)
+    denied = subprocess.run([sys.executable,str(script)],input=json.dumps(request)+"\n",
+                            capture_output=True,text=True,timeout=15,env=env)
+    assert denied.returncode == 0, denied.stderr
+    assert json.loads(denied.stdout)["result"]["isError"]
+print("PASS: Project scan MCP workspace boundaries")
