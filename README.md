@@ -124,3 +124,9 @@ Run `uie scan-project DIRECTORY` to build a deterministic JSON inventory of a lo
 The project scanner does not analyse executable behaviour, run code, perform vulnerability exploitation or replace specialised reverse-engineering tools. The 100 registered capability areas are still mostly partial implementations.
 
 See [release readiness and outstanding acceptance criteria](docs/RELEASE_READINESS.md) before treating the platform as feature-complete.
+
+## Downloadable cross-platform skill bundles
+
+Successful GitHub Actions runs now upload the **installed and tested skill directory** as a build artifact, with separate macOS, Linux and Windows versions. Open the latest successful `Rust CI` run in the Actions tab and download the artifact named `uie-skill-<OS>-<ARCH>`. The archive contains the native `uie` executable, Python tools, the SKILL.md instructions and references. Python 3.11+ is required for the analysis operations; artifact availability follows the workflow retention settings.
+
+Artifacts are developer builds, not signed installers or production-ready universal applications. A green CI run proves the tested workflows passed, not parity with REA or full implementation of all advanced capabilities.
