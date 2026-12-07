@@ -92,6 +92,12 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("strings") => {
+            if args.len() != 3 { eprintln!("Usage: uie strings FILE"); std::process::exit(2); }
+            if let Err(error) = run_python("strings", &args[2..3]) {
+                eprintln!("String inspection failed: {error}"); std::process::exit(1);
+            }
+        }
         Some("sections") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie sections PE_OR_ELF_FILE");
