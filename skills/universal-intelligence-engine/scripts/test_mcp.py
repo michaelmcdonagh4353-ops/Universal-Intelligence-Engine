@@ -109,13 +109,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert json.loads(blocked.stdout)["result"]["isError"]
 with tempfile.TemporaryDirectory() as tmp:
     script_path = pathlib.Path(tmp) / "module.py"
-    script_path.write_text("def example():\\n    return 42\\n", encoding="utf-8")
+    script_path.write_text("def example():\n    return 42\n", encoding="utf-8")
     workspace_env["UIE_WORKSPACE"] = tmp
     structure_request = {"jsonrpc":"2.0","id":11,"method":"tools/call",
                          "params":{"name":"uie_source_report",
                                    "arguments":{"arguments":[str(script_path)]}}}
     allowed_structure = subprocess.run([sys.executable,str(script)],
-                                       input=json.dumps(structure_request)+"\\n",
+                                       input=json.dumps(structure_request)+"\n",
                                        capture_output=True,text=True,timeout=15,env=workspace_env)
     assert allowed_structure.returncode == 0, allowed_structure.stderr
     structure = json.loads(allowed_structure.stdout)["result"]
@@ -124,7 +124,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert data["metrics"]["functions"] == 1
     workspace_env["UIE_WORKSPACE"] = str(script.parent)
     denied_structure = subprocess.run([sys.executable,str(script)],
-                                      input=json.dumps(structure_request)+"\\n",
+                                      input=json.dumps(structure_request)+"\n",
                                       capture_output=True,text=True,timeout=15,env=workspace_env)
     assert denied_structure.returncode == 0
     assert json.loads(denied_structure.stdout)["result"]["isError"]
