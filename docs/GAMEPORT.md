@@ -42,3 +42,25 @@ For a reproducible gameplay check, save the following as `events.json` and run
 ```
 
 The report gives first_difference 2 (the third event). This compares recorded events; it does not play the game. These commands do not automatically rebuild an APK, recover the original source, or verify a complete game port.
+
+## AutomaticGameReconstruction (declarative scene export)
+
+Generate a new Rust/Macroquad project from an explicit JSON scene you own. This is
+a bounded 3D generator, not a general APK-to-source converter. It implements
+box geometry, flight, box collisions, pickups, scoring, and keyboard/touch input.
+
+```sh
+python3 skills/universal-intelligence-engine/scripts/game_reconstruct.py --example > scene.json
+uie gameport AutomaticGameReconstruction scene.json --out new-game
+cd new-game
+cargo test
+cargo run
+```
+
+The scene uses schema 1, an ASCII title, spawn position, min/max bounds, speed,
+blocks (position, size, rgba) and pickups (position, points). Coordinates are
+three-element arrays in world units. Output must be a new directory. The
+generator reports file hashes and explicitly marks compilation and equivalence
+as unverified. Android packaging requires the separately installed Rust Android
+toolchain. No arbitrary APK extraction, original source recovery, shader
+reconstruction, networking or complete game equivalence is provided.
