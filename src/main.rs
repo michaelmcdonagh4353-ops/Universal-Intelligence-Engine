@@ -78,6 +78,11 @@ fn run_python_script(script_name: &str, command: Option<&str>, extra: &[String])
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("gameport") => {
+            if let Err(error) = run_python_script("gameport.py", None, &args[2..]) {
+                eprintln!("Game porting command failed: {error}"); std::process::exit(1);
+            }
+        }
         Some("desktop") if args.len() == 2 => {
             if let Err(error) = run_python_script("desktop.py", None, &[]) {
                 eprintln!("Desktop failed: {error}"); std::process::exit(1);
@@ -251,7 +256,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  desktop\n  byte-diff LEFT RIGHT\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  gameport list\n  desktop\n  byte-diff LEFT RIGHT\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
     }
 }
 

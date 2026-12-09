@@ -31,6 +31,10 @@ proposal. Numeric IDs are unchanged. See the [agent guide](skills/universal-inte
 for command selection or run `python3 scripts/generate_catalogue.py --check` to verify
 the generated references.
 
+## Game porting tools
+
+Run `uie gameport list` for 20 commands covering package inspection, asset conversion, scene reconstruction, Android builds and port comparisons. See the [input formats and examples](docs/GAMEPORT.md).
+
 ## REA source code
 
 The complete [REA project](https://github.com/michaelmcdonagh4353-ops/rea) is included as a Git submodule at [vendor/rea](vendor/rea). To download its files into an existing checkout, run `git submodule update --init --recursive` from this repository. For a fresh checkout, use `git clone --recurse-submodules`. REA keeps its own Git history, setup instructions, MIT licence, and third-party notices. The UIE investigation report now uses REA for ELF and PNG header checks. Other REA tools retain their separate interface.
