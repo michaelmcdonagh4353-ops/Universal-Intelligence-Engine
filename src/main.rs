@@ -1,3 +1,4 @@
+mod byte_diff;
 use std::{env, fs::File, io::{self, Read}, path::PathBuf, process::Command};
 
 const REGISTRY: &str = include_str!("../registry/tools.json");
@@ -7,6 +8,10 @@ fn identify(data: &[u8]) -> &'static str {
         "PNG image"
     } else if data.starts_with(b"\xff\xd8\xff") {
         "JPEG image"
+    } else if data.starts_with(b"\x7fELF") {
+        "ELF binary"
+    } else if matches!(data.get(..4), Some([0xfe,0xed,0xfa,0xce] | [0xce,0xfa,0xed,0xfe] | [0xfe,0xed,0xfa,0xcf] | [0xcf,0xfa,0xed,0xfe])) {
+        "Mach-O binary"
     } else if data.starts_with(b"%PDF-") {
         "PDF document"
     } else if data.starts_with(b"PK\x03\x04") {
@@ -39,8 +44,9 @@ fn python_script(script_name: &str) -> io::Result<PathBuf> {
             return Ok(candidate.to_owned());
         }
     }
-    let source = PathBuf::from("skills/universal-intelligence-engine/scripts").join(script_name);
-    if source.is_file() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let source = root.join("skills/universal-intelligence-engine/scripts").join(script_name);
+    if env::current_exe()?.starts_with(root.join("target")) && source.is_file() {
         return Ok(source);
     }
     Err(io::Error::new(
@@ -72,6 +78,27 @@ fn run_python_script(script_name: &str, command: Option<&str>, extra: &[String])
 fn main() {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("desktop") if args.len() == 2 => {
+            if let Err(error) = run_python_script("desktop.py", None, &[]) {
+                eprintln!("Desktop failed: {error}"); std::process::exit(1);
+            }
+        }
+        Some("byte-diff") => {
+            if args.len() != 4 { eprintln!("Usage: uie byte-diff LEFT RIGHT"); std::process::exit(2); }
+            let result = (|| {
+                let a = File::open(&args[2])?;
+                let b = File::open(&args[3])?;
+                if !a.metadata()?.is_file() || !b.metadata()?.is_file() {
+                    return Err(io::Error::other("Expected two regular files"));
+                }
+                byte_diff::compare(io::BufReader::new(a), io::BufReader::new(b))
+            })();
+            match result {
+                Ok((count, first)) => println!("{{\"different_bytes\":{},\"first_offset\":{}}}", count,
+                    first.map_or_else(|| "null".to_owned(), |n| n.to_string())),
+                Err(error) => { eprintln!("Comparison failed: {error}"); std::process::exit(1); }
+            }
+        }
         Some("list") => println!("{}", REGISTRY),
         Some("status" | "test") => {
             let command = args[1].as_str();
@@ -224,7 +251,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  desktop\n  byte-diff LEFT RIGHT\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
     }
 }
 
@@ -250,6 +277,13 @@ mod tests {
     #[test]
     fn unknown_signature() {
         assert_eq!(identify(b"unknown"), "Unknown format");
+    }
+
+    #[test]
+    fn native_signatures() {
+        assert_eq!(identify(b"\x7fELF"), "ELF binary");
+        assert_eq!(identify(&[0xcf, 0xfa, 0xed, 0xfe]), "Mach-O binary");
+        assert_eq!(identify(&[0xcf, 0xfa, 0xed]), "Unknown format");
     }
 
     #[test]

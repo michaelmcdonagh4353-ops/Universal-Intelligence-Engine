@@ -23,7 +23,29 @@ the generated references.
 
 ## REA source code
 
-The complete [REA project](https://github.com/michaelmcdonagh4353-ops/rea) is included as a Git submodule at [vendor/rea](vendor/rea). To download its files into an existing checkout, run `git submodule update --init --recursive` from this repository. For a fresh checkout, use `git clone --recurse-submodules`. REA keeps its own Git history, setup instructions, MIT licence, and third-party notices. Its tools run separately from the UIE CLI.
+The complete [REA project](https://github.com/michaelmcdonagh4353-ops/rea) is included as a Git submodule at [vendor/rea](vendor/rea). To download its files into an existing checkout, run `git submodule update --init --recursive` from this repository. For a fresh checkout, use `git clone --recurse-submodules`. REA keeps its own Git history, setup instructions, MIT licence, and third-party notices. The UIE investigation report now uses REA for ELF and PNG header checks. Other REA tools retain their separate interface.
+
+## Investigate a file or open the desktop viewer
+
+From a source checkout, run `cargo run -- investigate FILE` for JSON, or
+`cargo run -- desktop` to choose a file in a local window (requires Python with Tk).
+You can also launch the viewer with `python3 skills/universal-intelligence-engine/scripts/desktop.py`.
+No upload or web service is involved.
+
+With Node.js 24 and the REA submodule present, ELF and PNG reports include
+`analyses.rea_header`. The pinned REA reader receives at most 64 bytes. For an
+ELF it reports fields such as OS ABI and machine. For a PNG it checks the IHDR
+checksum and dimensions. A valid header does not validate the complete file.
+If REA is unavailable the basic report still works. Installed skill copies
+without the checkout do not include the Node bridge. WebAssembly section
+reports work without Node. The MCP server does not start this optional bridge.
+
+For a quick native comparison, run `cargo run -- byte-diff LEFT RIGHT`.
+It counts byte positions that differ, including trailing bytes, and gives the
+first differing offset (starting at zero). This command streams both files in
+Rust and does not require Python. Use `uie compare` for the fuller hash report.
+
+See [running MCP in a container](docs/MCP_CONTAINER.md) for an optional restricted deployment.
 
 ## Quick start
 

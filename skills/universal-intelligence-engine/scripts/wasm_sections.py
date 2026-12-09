@@ -50,10 +50,11 @@ def section_report(path):
             custom_name,_=text(data,offset,end)
             item["custom_name"]=custom_name
         else:
-            if number<=last_standard:
+            rank = (1,2,3,4,5,6,7,8,9,12,10,11).index(number) + 1
+            if rank<=last_standard:
                 nonstandard+=1
                 item["order_warning"]="Repeated or out-of-order non-custom section"
-            last_standard=number
+            last_standard=rank
             if number in (1,2,3,4,5,6,7,9,10,11,12):
                 item["declared_items"],_=uleb(data,offset,end)
         sections.append(item)
