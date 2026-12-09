@@ -308,6 +308,13 @@ def ReconstructionVerifier(p, o):
     return {"matched":sum(a[k]==b[k] for k in common),"changed":sorted(k for k in common if a[k]!=b[k]),"missing":sorted(a.keys()-b.keys()),"extra":sorted(b.keys()-a.keys())}
 
 
+@tool
+def AutomaticGameReconstruction(p, o):
+    """Generate a Rust 3D game project from a source-owned declarative scene export."""
+    from game_reconstruct import reconstruct
+    return reconstruct(p, o)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tool",choices=["list",*TOOLS])
