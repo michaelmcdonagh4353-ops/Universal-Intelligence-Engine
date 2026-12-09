@@ -5,6 +5,16 @@ Start with archive metadata, byte-level comparisons, hashes, Python source repor
 or project inventory. The separate toolbox covers integrity manifests, lockfile diffs,
 test report summaries, and other engineering utilities.
 
+## One-command install on macOS and Linux
+
+With Git, curl, Python 3.11+ and Rust/Cargo installed, paste this line into Terminal:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/michaelmcdonagh4353-ops/Universal-Intelligence-Engine/8e0c112a59387b29767fce80e09f80c310b788fc/scripts/quick-install.sh || echo 'exit 1')"
+```
+
+This downloads a pinned installer, builds the latest `main`, runs the existing installer checks and prints the full path to `uie`. No sudo or shell profile changes are needed. Running it again updates the installed skill. Optional REA checkout features require the source installation described below.
+
 | If you want to… | Start with |
 | --- | --- |
 | Understand one file | `uie investigate FILE` |
