@@ -56,7 +56,13 @@ def EngineDetect(p, o):
     with zipfile.ZipFile(p) as z:
         check(len(z.filelist) <= 100000, "Too many archive entries")
         patterns = {"Unity": ("libunity.so",), "Godot": ("libgodot_android.so", "libgodot.so"), "Unreal": ("libue4.so", "libunreal.so")}
-        return {"matches": {k: hits for k, names in patterns.items() if (hits := [n for n in z.namelist() if n.lower().split("/")[-1] in names][:20])}, "version": None}
+        entries = z.namelist()
+        matches = {k: hits for k, names in patterns.items() if (hits := [n for n in entries if n.lower().split("/")[-1] in names][:20])}
+        data_markers = [n for n in entries if n.lower().startswith("assets/bin/data/")][:20]
+        if data_markers:
+            matches.setdefault("Unity", []).extend(data_markers)
+        backends = sorted({backend for n in entries for marker, backend in (("libil2cpp.so", "IL2CPP"), ("libmonobdwgc-2.0.so", "Mono")) if n.lower().rsplit("/", 1)[-1] == marker})
+        return {"matches": matches, "version": None, "backend_markers": backends}
 
 
 @tool
@@ -219,13 +225,20 @@ def ShaderTranslator(p, o):
 
 @tool
 def SceneRebuilder(p, o):
-    """Create a glTF 2 transform hierarchy from parent-first named nodes."""
+    """Create a glTF 2 transform hierarchy with translations, quaternion rotations and scales from parent-first named nodes."""
     nodes, roots = [], []
     for i,item in enumerate(obj(p)["nodes"]):
         parent=item.get("parent")
-        t=item.get("translation",[0,0,0])
-        check(len(t)==3 and all(type(v) in (int,float) and math.isfinite(v) for v in t),"Invalid translation")
-        nodes.append({"name":str(item["name"]),"translation":t})
+        def vector(key, default):
+            v = item.get(key, default)
+            check(isinstance(v, list) and len(v) == len(default) and all(type(x) in (int, float) and math.isfinite(x) for x in v), "Invalid " + key)
+            return v
+        t = vector("translation", [0, 0, 0])
+        r = vector("rotation", [0, 0, 0, 1])
+        scale = vector("scale", [1, 1, 1])
+        norm = math.hypot(*r)
+        check(norm > 0 and math.isfinite(norm), "Invalid rotation quaternion")
+        nodes.append({"name":str(item["name"]), "translation":t, "rotation":[x/norm for x in r], "scale":scale})
         if parent is None: roots.append(i)
         else:
             check(type(parent) is int and 0<=parent<i,"Parent must precede child")
