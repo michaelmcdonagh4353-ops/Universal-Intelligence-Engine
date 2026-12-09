@@ -41,6 +41,7 @@ python3 "$DEST/scripts/sections_report.py" --test
 python3 "$DEST/scripts/strings_report.py" --test
 python3 "$DEST/scripts/wasm_sections.py" --test
 
+python3 "$DEST/scripts/game_reconstruct.py" --test
 "$DEST/scripts/uie" list >/dev/null
 
 printf 'Skill installed: %s\n' "$DEST"
