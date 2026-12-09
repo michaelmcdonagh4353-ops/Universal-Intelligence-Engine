@@ -8,6 +8,7 @@ UIE provides bounded, offline static analysis; the table lists what its own test
 | --- | --- | --- |
 | ELF/PE/Mach-O header metadata | Local read-only reports | Limited import/export/relocation analysis |
 | PE/ELF section tables | Bounded section inspector | Full disassembly and control-flow reconstruction |
+| Mach-O symbol table | Native Rust listing of stored symbol names for thin and universal files | No decompilation, symbol server, or stripped-source recovery |
 | APK/ZIP safety | Metadata, path traversal, name collisions, symlinks | No resource decompilation, Android app behavioural tracing |
 | Binary comparisons | SHA-256, first differing byte, changed chunks | No semantic binary diff |
 | Python source | AST functions/classes/imports/call references | No full interprocedural alias/data-flow analysis |

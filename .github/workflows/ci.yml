@@ -15,6 +15,11 @@ jobs:
       - run: python3 scripts/generate_catalogue.py --check
       - run: cargo test
       - run: cargo build --release
+      - name: Inspect the real release binary on macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          target/release/uie native-symbols target/release/uie | python3 -c 'import json, sys; r = json.load(sys.stdin); assert r["format"] == "Mach-O" and r["read_only"]; assert any(s["architecture"] in ("arm64", "x86_64") and s["symbol_table_present"] for s in r["slices"])'
       - name: Test unified native CLI from checkout
         shell: bash
         run: |

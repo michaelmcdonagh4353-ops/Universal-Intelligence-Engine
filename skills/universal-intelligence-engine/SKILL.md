@@ -16,6 +16,7 @@ command that answers the question; don't run a numbered tool when a named report
 | --- | --- |
 | Overview of one file | `uie investigate FILE`; combines the relevant read-only analyses |
 | File format or binary metadata | `uie identify FILE` for signatures, `uie report FILE` for metadata, or `uie sections FILE` for PE/ELF sections |
+| Stored macOS executable symbols | `uie native-symbols FILE`; Mach-O only, no source recovery |
 | ZIP, APK, or wheel metadata | `uie audit-archive FILE`; does not extract files or prove that contents are safe |
 | Byte-level differences | `uie compare BEFORE AFTER` |
 | Python source structure | `uie source-report FILE.py` |

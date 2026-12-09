@@ -1,4 +1,5 @@
 mod byte_diff;
+mod native_symbols;
 use std::{env, fs::File, io::{self, Read}, path::PathBuf, process::Command};
 
 const REGISTRY: &str = include_str!("../registry/tools.json");
@@ -222,6 +223,19 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("native-symbols") => {
+            if args.len() != 3 {
+                eprintln!("Usage: uie native-symbols MACH_O_FILE");
+                std::process::exit(2);
+            }
+            match native_symbols::inspect(std::path::Path::new(&args[2])) {
+                Ok(report) => println!("{report}"),
+                Err(error) => {
+                    eprintln!("Native symbol inspection failed: {error}");
+                    std::process::exit(1);
+                }
+            }
+        }
         Some("report") => {
             if args.len() != 3 {
                 eprintln!("Usage: uie report FILE");
@@ -256,7 +270,7 @@ fn main() {
                 }
             }
         }
-        _ => println!("Universal Intelligence Engine\nCommands:\n  gameport list\n  desktop\n  byte-diff LEFT RIGHT\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
+        _ => println!("Universal Intelligence Engine\nCommands:\n  gameport list\n  desktop\n  byte-diff LEFT RIGHT\n  list\n  identify FILE\n  status\n  run TOOL_ID JSON_ARGUMENT_ARRAY\n  report FILE\n  native-symbols MACH_O_FILE\n  audit-archive ZIP_OR_APK\n  compare LEFT RIGHT\n  source-report PYTHON_FILE\n  investigate FILE\n  scan-project DIRECTORY\n  sections FILE\n  strings FILE\n  wasm-sections FILE\n  js-report PROJECT\n  electron-report PROJECT\n  dependencies PROJECT\n  toolbox TOOL [JSON_ARGUMENT_ARRAY | -]\n  test"),
     }
 }
 
