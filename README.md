@@ -8,6 +8,7 @@ test report summaries, and other engineering utilities.
 | If you want to… | Start with |
 | --- | --- |
 | Understand one file | `uie investigate FILE` |
+| Inspect Mach-O symbol names in an executable you’re authorised to analyse | `uie native-symbols FILE` |
 | Check archive metadata | `uie audit-archive FILE` |
 | Compare two binaries | `uie compare BEFORE AFTER` |
 | Inventory a project | `uie scan-project DIRECTORY` |
@@ -181,6 +182,19 @@ This is read-only string indexing, **not** disassembly, decompilation, DRM remov
 Run `uie wasm-sections MODULE.wasm` to inventory WebAssembly binary format v1 section IDs, names, offsets, sizes and declared item counts. It reports a SHA-256 fingerprint and rejects truncated or out-of-bounds section lengths. This remains a metadata parser: it does not disassemble Wasm instructions, recover original sources, or execute modules. The same function is exposed through workspace-scoped MCP as `uie_wasm_sections`.
 
 `python3 tests/test_static_parsers.py` runs a deterministic malformed-input corpus for binary, ELF/PE section and Wasm parsers. These tests supplement, but do not replace, fuzzing and a professional security review.
+
+## Native Mach-O symbol inventory
+
+Use `uie native-symbols FILE` on an authorised local macOS executable, library,
+or object file. If you have a macOS `.app` bundle, pass its executable under
+`Contents/MacOS/`, not the bundle directory. The command is implemented in Rust
+and does not require Python, external analysis tools, or a network connection.
+
+The JSON lists each architecture slice, whether it declares a symbol table, and up
+to 1,000 sampled entries per slice. It reports defined and undefined names when
+present. Stripped files may have no names to report. The command accepts thin and
+universal Mach-O files up to 128 MiB. It does not recover original source, attach
+a debugger, or run the file. For other binary formats, start with `uie report FILE`.
 
 ## Offline dependency inventory
 
