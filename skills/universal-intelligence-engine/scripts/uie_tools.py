@@ -137,7 +137,7 @@ def main():
         elif args.command == "sections":
             print(json.dumps(sections_report.section_report(args.path), indent=2, sort_keys=True))
         elif args.command == "investigate":
-            print(json.dumps(investigate.investigate(args.path), indent=2, sort_keys=True))
+            print(json.dumps(investigate.investigate(args.path, use_rea=True), indent=2, sort_keys=True))
         elif args.command == "source-report":
             print(json.dumps(source_report.report(args.path), indent=2, sort_keys=True))
         elif args.command == "compare":

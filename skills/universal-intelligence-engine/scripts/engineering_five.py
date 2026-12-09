@@ -51,7 +51,10 @@ def migrate(config,source,target):
  return {"from":source,"to":target,"preserved":{k:v for k,v in config.items() if k in ("name","version","license")},"manual_migration":True}
 def port(filename,platform):
  if platform not in ("macos","windows","linux"):raise ValueError("Unknown target")
- return {"source":pathlib.PurePath(filename).suffix.lower(),"target":platform,"recompilation_required":True}
+ ext=pathlib.PurePath(filename).suffix.lower()
+ runtime={".py":"Python interpreter",".js":"JavaScript runtime",".jar":"Java runtime",".wasm":"WebAssembly runtime"}.get(ext)
+ return {"source":ext,"target":platform,"recompilation_required":False if runtime else None,
+         "runtime":runtime,"basis":"Filename extension only. Native dependencies and runtime compatibility are unverified."}
 def binary(path):
  p=file(path);data=p.open("rb").read(64)
  kind="ELF" if data.startswith(b"\x7fELF") else "PE" if data.startswith(b"MZ") else "WASM" if data.startswith(b"\0asm") else "unknown"
@@ -61,22 +64,39 @@ def symbols(path):
  return {"symbols":[{"name":n.name,"line":n.lineno} for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))]}
 def convert(path):
  p=file(path)
+ if p.stat().st_size > 4*1024*1024:raise ValueError("Conversion input exceeds 4 MiB")
  if p.suffix==".csv":
-  with p.open(newline="",encoding="utf-8-sig") as f:records=list(csv.DictReader(f))
-  if len(records)>10000:raise ValueError("Too many records")
-  return {"format":"json","content":json.dumps(records)}
+  records=[];output_bytes=2
+  with p.open(newline="",encoding="utf-8-sig") as f:
+   reader=csv.DictReader(f)
+   names=reader.fieldnames or []
+   if len(names)!=len(set(names)):raise ValueError("Duplicate column names")
+   if len(names)>256:raise ValueError("Too many columns")
+   for row in reader:
+    if len(records)>=10000:raise ValueError("Too many records")
+    if None in row or None in row.values():raise ValueError("Row width differs from header")
+    encoded=json.dumps(row)
+    output_bytes+=len(encoded)+(2 if records else 0)
+    if output_bytes>4*1024*1024:raise ValueError('JSON output exceeds 4 MiB')
+    records.append(encoded)
+    if len(records)*len(names)>100000:raise ValueError("Too many cells")
+  return {"format":"json","content":"["+", ".join(records)+"]"}
  if p.suffix==".json":
   from io import StringIO
   rows=json.loads(p.read_text(encoding="utf-8"))
   if not isinstance(rows,list) or not rows or len(rows)>10000 or any(not isinstance(x,dict) for x in rows):raise ValueError("Expected record array")
   headers=list(dict.fromkeys(k for row in rows for k in row))
+  if len(headers)>256 or len(headers)*len(rows)>100000:raise ValueError("Too many columns or cells")
   stream=StringIO();writer=csv.DictWriter(stream,fieldnames=headers);writer.writeheader();writer.writerows(rows)
   return {"format":"csv","content":stream.getvalue()}
  raise ValueError("Only JSON records and CSV supported")
 def digest(paths):
+ if not isinstance(paths,list) or len(paths)>100:raise ValueError("Expected up to 100 file paths")
  entries=[]
  for p in paths:
-  q=file(p);entries.append({"filename":q.name,"sha256":hashlib.sha256(q.read_bytes()).hexdigest()})
+  q=file(p)
+  with q.open("rb") as f: checksum=hashlib.file_digest(f,"sha256").hexdigest()
+  entries.append({"filename":q.name,"sha256":checksum})
  return {"entries":entries,"scope":"Digest list only"}
 def hitpoints(health,damage,shield):
  if min(health,damage,shield)<0:raise ValueError("Nonnegative inputs required")
@@ -125,6 +145,13 @@ def selftest():
   assert binary(str(binaryfile))["kind"]=="ELF"
   csvfile=base/"data.csv";csvfile.write_text("name\nA\n")
   assert json.loads(convert(str(csvfile))["content"])[0]["name"]=="A"
+  for invalid in ("name,name\nA,B\n","name\nA,B\n","a,b\nA\n","name\n"+"x\n"*10001):
+   csvfile.write_text(invalid)
+   try:convert(str(csvfile))
+   except ValueError:pass
+   else:raise AssertionError("Malformed or excessive CSV accepted")
+  large=base/"large.bin";large.write_bytes(b"abc"*500000)
+  assert digest([str(large)])["entries"][0]["sha256"]==hashlib.sha256(b"abc"*500000).hexdigest()
   js=base/"data.json";js.write_text('[{"name":"A"}]')
   assert "name" in convert(str(js))["content"]
  assert evolution({"a":1},{"a":2})["changed"]==["a"]
@@ -134,7 +161,8 @@ def selftest():
  assert game_motion(0,1,0,1,.1)["final_speed"]>0
  assert "Math.pow" in translate("a ** 2")["javascript"]
  assert migrate({"name":"p"},"react","vue")["manual_migration"]
- assert port("a.exe","linux")["recompilation_required"]
+ assert port("a.exe","linux")["recompilation_required"] is None
+ assert port("app.py","macos")["runtime"]=="Python interpreter"
  assert hitpoints(100,50,10)["health"]==60
  assert npc(["idle","run"],{"idle":{"go":"run"}},"idle","go")["state"]=="run"
  assert packets([1,2,2])["duplicates"]==1

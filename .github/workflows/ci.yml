@@ -3,6 +3,7 @@ on: [push, pull_request]
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -108,3 +109,33 @@ jobs:
           path: ${{ runner.temp }}/uie-skill-test/universal-intelligence-engine/
           retention-days: 14
           if-no-files-found: error
+
+  investigation:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python3 tests/test_investigation_upgrade.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow
+      - run: python tests/test_gameport.py
+      - run: cargo run --locked -- gameport list
+      - name: Verify desktop startup with a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-tk xvfb xauth
+          xvfb-run -a /usr/bin/python3 tests/desktop_smoke.py
+      - name: Test containerised MCP over stdio
+        shell: bash
+        run: |
+          docker build -f packaging/mcp.Dockerfile -t uie-mcp .
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | docker run --rm -i --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 256m --pids-limit 32 uie-mcp > /tmp/uie-tools.json
+          python3 -c "import json; assert json.load(open('/tmp/uie-tools.json'))['result']['tools']"

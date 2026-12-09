@@ -4,6 +4,9 @@ import argparse
 import hashlib
 import json
 import pathlib
+import os
+import shutil
+import subprocess
 import struct
 import tempfile
 import zipfile
@@ -12,10 +15,36 @@ import archive_audit
 import binary_report
 import source_report
 import sections_report
+import wasm_sections
 
 MAX_FILE_SIZE = 1024 * 1024 * 1024
 
-def investigate(path, include_entries=False):
+def rea_header(prefix):
+    """Use only the fixed bridge in the trusted checkout. No target path goes to Node."""
+    here = pathlib.Path(__file__).resolve()
+    root = here.parent.parent.parent.parent
+    bridge = root / "scripts" / "rea-header.mjs"
+    # Installed copies lack the checkout layout and must never discover a bridge via cwd.
+    if (root / "skills/universal-intelligence-engine/scripts/investigate.py").resolve() != pathlib.Path(__file__).resolve() or not bridge.is_file():
+        return {"available": False, "reason": "REA bridge requires a source checkout"}
+    if not (root / "vendor/rea/src/domain/elfFixedHeader.ts").is_file():
+        return {"available": False, "reason": "REA submodule is missing"}
+    node = shutil.which("node")
+    if not node:
+        return {"available": False, "reason": "Node.js 24 is required for the REA bridge"}
+    try:
+        child = subprocess.run([node, "--experimental-transform-types", str(bridge)],
+                               input=prefix, capture_output=True, timeout=5, cwd=root,
+                               env={k:v for k,v in os.environ.items() if k.upper() not in {"NODE_OPTIONS", "NODE_PATH"}})
+        if child.returncode:
+            return {"available": False, "reason": "REA reader could not start. Check Node.js 24 and the pinned submodule."}
+        facts = json.loads(child.stdout)
+        return {"available": True, "provider": "REA", "bytes_examined": len(prefix), "result": facts}
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return {"available": False, "reason": "REA reader failed or timed out"}
+
+
+def investigate(path, include_entries=False, *, use_rea=False):
     target=pathlib.Path(path).expanduser().resolve(strict=True)
     if not target.is_file():
         raise ValueError("Expected a regular local file")
@@ -32,6 +61,16 @@ def investigate(path, include_entries=False):
         except ValueError as exc:
             analyses["python_source"]={"available":False,"reason":str(exc)}
     format_name=core["analysis"].get("format","")
+    if use_rea:
+        with target.open("rb") as stream:
+            prefix = stream.read(64)
+        if prefix.startswith((b"\x7fELF", b"\x89PNG\r\n\x1a\n")):
+            analyses["rea_header"] = rea_header(prefix)
+    if format_name == "WebAssembly":
+        try:
+            analyses["wasm_sections"] = wasm_sections.section_report(str(target))
+        except (OSError, ValueError) as exc:
+            analyses["wasm_sections"] = {"available": False, "reason": str(exc)[:200]}
     if format_name in ("ELF", "PE") and core["analysis"].get("valid_header"):
         try:
             analyses["sections"]=sections_report.section_report(str(target))["analysis"]

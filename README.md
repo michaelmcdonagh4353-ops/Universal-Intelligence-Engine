@@ -5,6 +5,16 @@ Start with archive metadata, byte-level comparisons, hashes, Python source repor
 or project inventory. The separate toolbox covers integrity manifests, lockfile diffs,
 test report summaries, and other engineering utilities.
 
+## One-command install on macOS and Linux
+
+With Git, curl, Python 3.11+ and Rust/Cargo installed, paste this line into Terminal:
+
+```bash
+(installer=$(curl -fsSL https://raw.githubusercontent.com/michaelmcdonagh4353-ops/Universal-Intelligence-Engine/8e0c112a59387b29767fce80e09f80c310b788fc/scripts/quick-install.sh) && bash -c "$installer")
+```
+
+This downloads a pinned installer, builds the latest `main`, runs the existing installer checks and prints the full path to `uie`. No sudo or shell profile changes are needed. Running it again updates the installed skill. Optional REA checkout features require the source installation described below.
+
 | If you want to… | Start with |
 | --- | --- |
 | Understand one file | `uie investigate FILE` |
@@ -21,6 +31,36 @@ callable for its stated scope; it is not a complete implementation of the origin
 proposal. Numeric IDs are unchanged. See the [agent guide](skills/universal-intelligence-engine/SKILL.md)
 for command selection or run `python3 scripts/generate_catalogue.py --check` to verify
 the generated references.
+
+## Game porting tools
+
+Run `uie gameport list` for 21 commands covering package inspection, asset conversion, scene reconstruction, Android builds and port comparisons. See the [input formats and examples](docs/GAMEPORT.md).
+
+## REA source code
+
+The complete [REA project](https://github.com/michaelmcdonagh4353-ops/rea) is included as a Git submodule at [vendor/rea](vendor/rea). To download its files into an existing checkout, run `git submodule update --init --recursive` from this repository. For a fresh checkout, use `git clone --recurse-submodules`. REA keeps its own Git history, setup instructions, MIT licence, and third-party notices. The UIE investigation report now uses REA for ELF and PNG header checks. Other REA tools retain their separate interface.
+
+## Investigate a file or open the desktop viewer
+
+From a source checkout, run `cargo run -- investigate FILE` for JSON, or
+`cargo run -- desktop` to choose a file in a local window (requires Python with Tk).
+You can also launch the viewer with `python3 skills/universal-intelligence-engine/scripts/desktop.py`.
+No upload or web service is involved.
+
+With Node.js 24 and the REA submodule present, ELF and PNG reports include
+`analyses.rea_header`. The pinned REA reader receives at most 64 bytes. For an
+ELF it reports fields such as OS ABI and machine. For a PNG it checks the IHDR
+checksum and dimensions. A valid header does not validate the complete file.
+If REA is unavailable the basic report still works. Installed skill copies
+without the checkout do not include the Node bridge. WebAssembly section
+reports work without Node. The MCP server does not start this optional bridge.
+
+For a quick native comparison, run `cargo run -- byte-diff LEFT RIGHT`.
+It counts byte positions that differ, including trailing bytes, and gives the
+first differing offset (starting at zero). This command streams both files in
+Rust and does not require Python. Use `uie compare` for the fuller hash report.
+
+See [running MCP in a container](docs/MCP_CONTAINER.md) for an optional restricted deployment.
 
 ## Quick start
 
