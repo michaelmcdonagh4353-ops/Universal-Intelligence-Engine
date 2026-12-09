@@ -31,6 +31,29 @@ class GamePort(unittest.TestCase):
         self.assertEqual(self.run_tool("DependencyMapper",{"name":"demo","dependencies":{"ui":"1.0"}})[0]["to"],"ui")
         self.assertEqual(self.run_tool("TypeRecovery",[{"x":1},{}])["x"]["missing"],1)
 
+    def test_split_engine_markers(self):
+        with zipfile.ZipFile(self.p, "w") as z:
+            z.writestr("assets/bin/Data/data.unity3d", b"")
+        result = g.EngineDetect(self.p, None)
+        self.assertIn("Unity", result["matches"])
+        self.assertEqual(result["backend_markers"], [])
+        with zipfile.ZipFile(self.p, "w") as z:
+            z.writestr("lib/arm64-v8a/libunity.so", b"")
+            z.writestr("lib/arm64-v8a/libil2cpp.so", b"")
+        self.assertEqual(g.EngineDetect(self.p, None)["backend_markers"], ["IL2CPP"])
+
+    def test_scene_trs(self):
+        self.run_tool("SceneRebuilder", {"nodes": [
+            {"name": "root", "translation": [1, 2, 3], "rotation": [0, 0, 0, 2], "scale": [2, 3, 4]},
+            {"name": "child", "parent": 0}]})
+        nodes = json.loads(self.out.read_text())["nodes"]
+        self.assertEqual(nodes[0]["rotation"], [0, 0, 0, 1])
+        self.assertEqual(nodes[0]["scale"], [2, 3, 4])
+        self.assertEqual(nodes[0]["translation"], [1, 2, 3])
+        self.assertEqual(nodes[0]["children"], [1])
+        with self.assertRaises(ValueError):
+            self.run_tool("SceneRebuilder", {"nodes": [{"name": "bad", "rotation": [0, 0, 0, 0]}]})
+
     def test_programs(self):
         code=bytes.fromhex("410241036a0b")
         self.assertEqual(self.run_tool("AssemblyAnalyzer",code)[2]["instruction"],"i32.add")
