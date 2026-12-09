@@ -99,7 +99,7 @@ class GamePort(unittest.TestCase):
         with patch("gameport.shutil.which",return_value="cargo"), patch("gameport.subprocess.run") as run:
             g.AndroidBuilder(p,None)
             self.assertEqual(run.call_args.args[0],["cargo","apk","build","--release"])
-            self.assertEqual(run.call_args.kwargs["cwd"],p.parent)
+            self.assertEqual(run.call_args.kwargs["cwd"],p.parent.resolve())
 
 
 if __name__=="__main__":unittest.main()
