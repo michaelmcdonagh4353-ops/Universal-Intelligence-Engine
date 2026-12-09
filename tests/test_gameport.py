@@ -24,7 +24,7 @@ class GamePort(unittest.TestCase):
         return g.TOOLS[name](self.p,self.out)
 
     def test_inventory(self):
-        self.assertEqual(len(g.TOOLS),20)
+        self.assertEqual(len(g.TOOLS),21)
         with zipfile.ZipFile(self.p,"w") as z:z.writestr("lib/arm64-v8a/libunity.so",b"")
         self.assertIn("Unity",g.EngineDetect(self.p,None)["matches"])
         self.assertIn("sha256",g.BinaryAnalyzer(self.p,None)["source"])
@@ -53,6 +53,16 @@ class GamePort(unittest.TestCase):
         self.assertEqual(nodes[0]["children"], [1])
         with self.assertRaises(ValueError):
             self.run_tool("SceneRebuilder", {"nodes": [{"name": "bad", "rotation": [0, 0, 0, 0]}]})
+
+    def test_automatic_reconstruction(self):
+        import game_reconstruct as r
+        self.assertTrue(r.self_test()["passed"])
+        self.p.write_text(json.dumps(r.EXAMPLE))
+        result = g.AutomaticGameReconstruction(self.p, self.out)
+        self.assertEqual(result["blocks"], 1)
+        self.assertFalse(result["compiled"])
+        self.assertFalse(result["source_equivalence_verified"])
+        self.assertTrue((self.out / "Cargo.toml").is_file())
 
     def test_programs(self):
         code=bytes.fromhex("410241036a0b")
