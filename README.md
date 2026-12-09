@@ -33,7 +33,7 @@ the generated references.
 
 ## Game porting tools
 
-Run `uie gameport list` for 20 commands covering package inspection, asset conversion, scene reconstruction, Android builds and port comparisons. See the [input formats and examples](docs/GAMEPORT.md).
+Run `uie gameport list` for 21 commands covering package inspection, asset conversion, scene reconstruction, Android builds and port comparisons. See the [input formats and examples](docs/GAMEPORT.md).
 
 ## REA source code
 
